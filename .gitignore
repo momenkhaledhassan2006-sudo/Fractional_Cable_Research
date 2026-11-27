@@ -1,0 +1,54 @@
+# Virtual environments
+.venv/
+.venv_*/
+.venv_verify/
+venv/
+env/
+
+# Python bytecode & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+src/*.egg-info/
+.eggs/
+
+# Testing & coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary verification, scratch, and backup folders
+results_verify/
+figures_verify/
+figures_backup*/
+logs_verify/
+tmp/
+temp/
+scratch/
+
+# Local handover archive bundle (generated submission package; source repo is root)
+professor_handover/
+
+# Copyrighted publisher PDF (preserve locally; do not redistribute publicly without permission)
+paper.pdf
+
+# Credentials, environment variables, and secrets
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*secret*
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~

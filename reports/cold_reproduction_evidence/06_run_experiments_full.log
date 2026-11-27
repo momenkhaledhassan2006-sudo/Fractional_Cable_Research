@@ -1,0 +1,322 @@
+﻿### START 2026-11-27T23:51:09.8189877+02:00  cwd=D:\Fractional_Cable_Research\tmp\cold_reproduction\workspace
+### pre-run file count in results/: 0
+### CMD (README 'Run Numerical Experiments', full): .\.venv\Scripts\python.exe -B scripts/run_experiments.py --output-dir results --log-dir logs
+2026-11-27 21:51:10,567Z | INFO | === Fractional Cable Experiment Suite Started ===
+2026-11-27 21:51:10,567Z | INFO | UTC Start: 2026-11-27T21:51:10.566612+00:00
+2026-11-27 21:51:10,567Z | INFO | Python: 3.14.6 (D:\Fractional_Cable_Research\tmp\cold_reproduction\workspace\.venv\Scripts\python.exe)
+2026-11-27 21:51:10,567Z | INFO | NumPy: 2.5.3 | SciPy: 1.18.1
+2026-11-27 21:51:10,586Z | INFO | Platform: Windows-11-10.0.26200-SP0 | Machine: AMD64 | Processor: Intel64 Family 6 Model 183 Stepping 1, GenuineIntel | Logical CPUs: 16 | RAM: 31.81 GB
+2026-11-27 21:51:10,586Z | INFO | Args: paper_config=configs\experiments_paper.json, conv_config=configs\convergence_studies.json, output_dir=results, only=None, skip_diagnostics=False, skip_convergence=False
+2026-11-27 21:51:10,587Z | INFO | Running paper_primary T1_2D_T3_a01_b01 (Table 3, alpha=0.1, beta=0.1, domain=rect_2d_01)
+2026-11-27 21:51:10,765Z | INFO |   [primary] T1_2D_T3_a01_b01 M=4 N=4 status=converged rms=1.9966e-03 l2=3.1707e-03 co_rms=- cpu=0.001s
+2026-11-27 21:51:10,765Z | INFO |   [primary] T1_2D_T3_a01_b01 M=8 N=8 status=converged rms=4.8453e-04 l2=7.2367e-04 co_rms=2.0429 cpu=0.001s
+2026-11-27 21:51:10,765Z | INFO |   [primary] T1_2D_T3_a01_b01 M=16 N=16 status=converged rms=1.1542e-04 l2=1.6691e-04 co_rms=2.0697 cpu=0.010s
+2026-11-27 21:51:10,765Z | INFO |   [primary] T1_2D_T3_a01_b01 M=32 N=32 status=converged rms=2.7302e-05 l2=3.8856e-05 co_rms=2.0798 cpu=0.147s
+2026-11-27 21:51:10,765Z | INFO | Running paper_primary T1_2D_T3_a05_b05 (Table 3, alpha=0.5, beta=0.5, domain=rect_2d_01)
+2026-11-27 21:51:10,945Z | INFO |   [primary] T1_2D_T3_a05_b05 M=4 N=4 status=converged rms=3.5267e-03 l2=5.6042e-03 co_rms=- cpu=0.000s
+2026-11-27 21:51:10,945Z | INFO |   [primary] T1_2D_T3_a05_b05 M=8 N=8 status=converged rms=8.4949e-04 l2=1.2694e-03 co_rms=2.0536 cpu=0.001s
+2026-11-27 21:51:10,945Z | INFO |   [primary] T1_2D_T3_a05_b05 M=16 N=16 status=converged rms=2.0709e-04 l2=2.9961e-04 co_rms=2.0363 cpu=0.005s
+2026-11-27 21:51:10,945Z | INFO |   [primary] T1_2D_T3_a05_b05 M=32 N=32 status=converged rms=5.0697e-05 l2=7.2182e-05 co_rms=2.0303 cpu=0.151s
+2026-11-27 21:51:10,945Z | INFO | Running paper_primary T1_2D_T3_a09_b09 (Table 3, alpha=0.9, beta=0.9, domain=rect_2d_01)
+2026-11-27 21:51:11,123Z | INFO |   [primary] T1_2D_T3_a09_b09 M=4 N=4 status=converged rms=7.5133e-03 l2=1.1941e-02 co_rms=- cpu=0.000s
+2026-11-27 21:51:11,124Z | INFO |   [primary] T1_2D_T3_a09_b09 M=8 N=8 status=converged rms=1.9665e-03 l2=2.9384e-03 co_rms=1.9338 cpu=0.001s
+2026-11-27 21:51:11,124Z | INFO |   [primary] T1_2D_T3_a09_b09 M=16 N=16 status=converged rms=5.0525e-04 l2=7.3088e-04 co_rms=1.9606 cpu=0.005s
+2026-11-27 21:51:11,124Z | INFO |   [primary] T1_2D_T3_a09_b09 M=32 N=32 status=converged rms=1.2800e-04 l2=1.8222e-04 co_rms=1.9808 cpu=0.151s
+2026-11-27 21:51:11,124Z | INFO | Running paper_primary T1_2D_T4_a01_b03 (Table 4, alpha=0.1, beta=0.3, domain=rect_2d_01)
+2026-11-27 21:51:11,311Z | INFO |   [primary] T1_2D_T4_a01_b03 M=4 N=4 status=converged rms=1.1439e-03 l2=1.8162e-03 co_rms=- cpu=0.000s
+2026-11-27 21:51:11,311Z | INFO |   [primary] T1_2D_T4_a01_b03 M=8 N=8 status=converged rms=2.3856e-04 l2=3.5628e-04 co_rms=2.2616 cpu=0.001s
+2026-11-27 21:51:11,311Z | INFO |   [primary] T1_2D_T4_a01_b03 M=16 N=16 status=converged rms=4.7996e-05 l2=6.9404e-05 co_rms=2.3134 cpu=0.006s
+2026-11-27 21:51:11,311Z | INFO |   [primary] T1_2D_T4_a01_b03 M=32 N=32 status=converged rms=9.3358e-06 l2=1.3288e-05 co_rms=2.3621 cpu=0.161s
+2026-11-27 21:51:11,311Z | INFO | Running paper_primary T1_2D_T4_a09_b05 (Table 4, alpha=0.9, beta=0.5, domain=rect_2d_01)
+2026-11-27 21:51:11,567Z | INFO |   [primary] T1_2D_T4_a09_b05 M=4 N=4 status=converged rms=7.7434e-03 l2=1.2313e-02 co_rms=- cpu=0.000s
+2026-11-27 21:51:11,568Z | INFO |   [primary] T1_2D_T4_a09_b05 M=8 N=8 status=converged rms=2.0020e-03 l2=2.9930e-03 co_rms=1.9515 cpu=0.001s
+2026-11-27 21:51:11,568Z | INFO |   [primary] T1_2D_T4_a09_b05 M=16 N=16 status=converged rms=5.1189e-04 l2=7.4088e-04 co_rms=1.9676 cpu=0.005s
+2026-11-27 21:51:11,568Z | INFO |   [primary] T1_2D_T4_a09_b05 M=32 N=32 status=converged rms=1.2935e-04 l2=1.8423e-04 co_rms=1.9846 cpu=0.228s
+2026-11-27 21:51:11,568Z | INFO | Running paper_primary T1_2D_T4_a04_b08 (Table 4, alpha=0.4, beta=0.8, domain=rect_2d_01)
+2026-11-27 21:51:11,716Z | INFO |   [primary] T1_2D_T4_a04_b08 M=4 N=4 status=converged rms=1.4367e-03 l2=2.2829e-03 co_rms=- cpu=0.000s
+2026-11-27 21:51:11,716Z | INFO |   [primary] T1_2D_T4_a04_b08 M=8 N=8 status=converged rms=2.7828e-04 l2=4.1595e-04 co_rms=2.3682 cpu=0.001s
+2026-11-27 21:51:11,716Z | INFO |   [primary] T1_2D_T4_a04_b08 M=16 N=16 status=converged rms=5.7075e-05 l2=8.2604e-05 co_rms=2.2856 cpu=0.005s
+2026-11-27 21:51:11,716Z | INFO |   [primary] T1_2D_T4_a04_b08 M=32 N=32 status=converged rms=1.2300e-05 l2=1.7520e-05 co_rms=2.2142 cpu=0.122s
+2026-11-27 21:51:11,716Z | INFO | Running paper_primary T1_3D_T5_a025_b025 (Table 5, alpha=0.25, beta=0.25, domain=rect_3d_01)
+2026-11-27 21:51:16,342Z | INFO |   [primary] T1_3D_T5_a025_b025 M=5 N=5 status=converged rms=8.5418e-04 l2=1.6185e-03 co_rms=- cpu=0.002s
+2026-11-27 21:51:16,342Z | INFO |   [primary] T1_3D_T5_a025_b025 M=10 N=10 status=converged rms=2.9081e-04 l2=5.1085e-04 co_rms=1.5544 cpu=0.036s
+2026-11-27 21:51:16,342Z | INFO |   [primary] T1_3D_T5_a025_b025 M=15 N=15 status=converged rms=1.4227e-04 l2=2.4351e-04 co_rms=1.7633 cpu=0.668s
+2026-11-27 21:51:16,342Z | INFO |   [primary] T1_3D_T5_a025_b025 M=20 N=20 status=converged rms=8.3840e-05 l2=1.4167e-04 co_rms=1.8381 cpu=3.857s
+2026-11-27 21:51:16,342Z | INFO | Running paper_primary T1_3D_T5_a05_b05 (Table 5, alpha=0.5, beta=0.5, domain=rect_3d_01)
+2026-11-27 21:51:21,077Z | INFO |   [primary] T1_3D_T5_a05_b05 M=5 N=5 status=converged rms=1.7510e-03 l2=3.3249e-03 co_rms=- cpu=0.001s
+2026-11-27 21:51:21,077Z | INFO |   [primary] T1_3D_T5_a05_b05 M=10 N=10 status=converged rms=4.5114e-04 l2=7.9399e-04 co_rms=1.9566 cpu=0.243s
+2026-11-27 21:51:21,078Z | INFO |   [primary] T1_3D_T5_a05_b05 M=15 N=15 status=converged rms=2.0223e-04 l2=3.4677e-04 co_rms=1.9789 cpu=0.420s
+2026-11-27 21:51:21,078Z | INFO |   [primary] T1_3D_T5_a05_b05 M=20 N=20 status=converged rms=1.1418e-04 l2=1.9327e-04 co_rms=1.9870 cpu=4.004s
+2026-11-27 21:51:21,078Z | INFO | Running paper_primary T1_3D_T5_a075_b075 (Table 5, alpha=0.75, beta=0.75, domain=rect_3d_01)
+2026-11-27 21:51:25,654Z | INFO |   [primary] T1_3D_T5_a075_b075 M=5 N=5 status=converged rms=3.7632e-03 l2=7.1460e-03 co_rms=- cpu=0.001s
+2026-11-27 21:51:25,655Z | INFO |   [primary] T1_3D_T5_a075_b075 M=10 N=10 status=converged rms=1.0106e-03 l2=1.7786e-03 co_rms=1.8967 cpu=0.150s
+2026-11-27 21:51:25,655Z | INFO |   [primary] T1_3D_T5_a075_b075 M=15 N=15 status=converged rms=4.6027e-04 l2=7.8925e-04 co_rms=1.9397 cpu=0.485s
+2026-11-27 21:51:25,655Z | INFO |   [primary] T1_3D_T5_a075_b075 M=20 N=20 status=converged rms=2.6204e-04 l2=4.4356e-04 co_rms=1.9581 cpu=3.881s
+2026-11-27 21:51:25,655Z | INFO | Running paper_primary T1_3D_T6_a02_b08 (Table 6, alpha=0.2, beta=0.8, domain=rect_3d_01)
+2026-11-27 21:51:30,990Z | INFO |   [primary] T1_3D_T6_a02_b08 M=5 N=5 status=converged rms=4.2006e-03 l2=7.9700e-03 co_rms=- cpu=0.001s
+2026-11-27 21:51:30,990Z | INFO |   [primary] T1_3D_T6_a02_b08 M=10 N=10 status=converged rms=1.2622e-03 l2=2.2197e-03 co_rms=1.7346 cpu=0.061s
+2026-11-27 21:51:30,990Z | INFO |   [primary] T1_3D_T6_a02_b08 M=15 N=15 status=converged rms=5.9577e-04 l2=1.0208e-03 co_rms=1.8517 cpu=1.027s
+2026-11-27 21:51:30,990Z | INFO |   [primary] T1_3D_T6_a02_b08 M=20 N=20 status=converged rms=3.4519e-04 l2=5.8383e-04 co_rms=1.8971 cpu=4.182s
+2026-11-27 21:51:30,990Z | INFO | Running paper_primary T1_3D_T6_a07_b03 (Table 6, alpha=0.7, beta=0.3, domain=rect_3d_01)
+2026-11-27 21:51:36,144Z | INFO |   [primary] T1_3D_T6_a07_b03 M=5 N=5 status=converged rms=5.6103e-03 l2=1.0652e-02 co_rms=- cpu=0.001s
+2026-11-27 21:51:36,144Z | INFO |   [primary] T1_3D_T6_a07_b03 M=10 N=10 status=converged rms=1.5319e-03 l2=2.6958e-03 co_rms=1.8728 cpu=0.086s
+2026-11-27 21:51:36,144Z | INFO |   [primary] T1_3D_T6_a07_b03 M=15 N=15 status=converged rms=7.0132e-04 l2=1.2025e-03 co_rms=1.9269 cpu=0.672s
+2026-11-27 21:51:36,144Z | INFO |   [primary] T1_3D_T6_a07_b03 M=20 N=20 status=converged rms=4.0029e-04 l2=6.7753e-04 co_rms=1.9493 cpu=4.335s
+2026-11-27 21:51:36,144Z | INFO | Running paper_primary T1_3D_T6_a06_b09 (Table 6, alpha=0.6, beta=0.9, domain=rect_3d_01)
+2026-11-27 21:51:41,285Z | INFO |   [primary] T1_3D_T6_a06_b09 M=5 N=5 status=converged rms=1.5231e-03 l2=2.8939e-03 co_rms=- cpu=0.001s
+2026-11-27 21:51:41,285Z | INFO |   [primary] T1_3D_T6_a06_b09 M=10 N=10 status=converged rms=3.8004e-04 l2=6.6924e-04 co_rms=2.0028 cpu=0.069s
+2026-11-27 21:51:41,285Z | INFO |   [primary] T1_3D_T6_a06_b09 M=15 N=15 status=converged rms=1.6843e-04 l2=2.8899e-04 co_rms=2.0069 cpu=0.704s
+2026-11-27 21:51:41,285Z | INFO |   [primary] T1_3D_T6_a06_b09 M=20 N=20 status=converged rms=9.4540e-05 l2=1.6012e-04 co_rms=2.0075 cpu=4.289s
+2026-11-27 21:51:41,285Z | INFO | Running paper_primary T2_2D_T7_a03_b03 (Table 7, alpha=0.3, beta=0.3, domain=rect_2d_0pi)
+2026-11-27 21:51:43,189Z | INFO |   [primary] T2_2D_T7_a03_b03 M=10 N=10 status=converged rms=3.6828e-03 l2=1.5398e-02 co_rms=- cpu=0.004s
+2026-11-27 21:51:43,189Z | INFO |   [primary] T2_2D_T7_a03_b03 M=20 N=20 status=converged rms=9.8295e-04 l2=4.0202e-03 co_rms=1.9056 cpu=0.114s
+2026-11-27 21:51:43,189Z | INFO |   [primary] T2_2D_T7_a03_b03 M=30 N=30 status=converged rms=4.4502e-04 l2=1.8051e-03 co_rms=1.9544 cpu=0.316s
+2026-11-27 21:51:43,189Z | INFO |   [primary] T2_2D_T7_a03_b03 M=40 N=40 status=converged rms=2.5272e-04 l2=1.0208e-03 co_rms=1.9669 cpu=1.402s
+2026-11-27 21:51:43,189Z | INFO | Running paper_primary T2_2D_T7_a06_b06 (Table 7, alpha=0.6, beta=0.6, domain=rect_2d_0pi)
+2026-11-27 21:51:45,178Z | INFO |   [primary] T2_2D_T7_a06_b06 M=10 N=10 status=converged rms=2.0043e-03 l2=8.3960e-03 co_rms=- cpu=0.004s
+2026-11-27 21:51:45,178Z | INFO |   [primary] T2_2D_T7_a06_b06 M=20 N=20 status=converged rms=5.3869e-04 l2=2.2052e-03 co_rms=1.8956 cpu=0.090s
+2026-11-27 21:51:45,178Z | INFO |   [primary] T2_2D_T7_a06_b06 M=30 N=30 status=converged rms=2.4370e-04 l2=9.8898e-04 co_rms=1.9562 cpu=0.364s
+2026-11-27 21:51:45,178Z | INFO |   [primary] T2_2D_T7_a06_b06 M=40 N=40 status=converged rms=1.3831e-04 l2=5.5887e-04 co_rms=1.9690 cpu=1.477s
+2026-11-27 21:51:45,178Z | INFO | Running paper_primary T2_2D_T7_a09_b09 (Table 7, alpha=0.9, beta=0.9, domain=rect_2d_0pi)
+2026-11-27 21:51:47,949Z | INFO |   [primary] T2_2D_T7_a09_b09 M=10 N=10 status=converged rms=8.8947e-04 l2=3.7215e-03 co_rms=- cpu=0.005s
+2026-11-27 21:51:47,949Z | INFO |   [primary] T2_2D_T7_a09_b09 M=20 N=20 status=converged rms=2.3928e-04 l2=9.7844e-04 co_rms=1.8943 cpu=0.133s
+2026-11-27 21:51:47,949Z | INFO |   [primary] T2_2D_T7_a09_b09 M=30 N=30 status=converged rms=1.0790e-04 l2=4.3736e-04 co_rms=1.9641 cpu=0.536s
+2026-11-27 21:51:47,949Z | INFO |   [primary] T2_2D_T7_a09_b09 M=40 N=40 status=converged rms=6.1133e-05 l2=2.4671e-04 co_rms=1.9750 cpu=2.040s
+2026-11-27 21:51:47,949Z | INFO | Running paper_primary T2_3D_T8_a01_b03 (Table 8, alpha=0.1, beta=0.3, domain=rect_3d_0pi)
+2026-11-27 21:52:04,799Z | INFO |   [primary] T2_3D_T8_a01_b03 M=5 N=5 status=converged rms=1.8769e-02 l2=1.7157e-01 co_rms=- cpu=0.003s
+2026-11-27 21:52:04,800Z | INFO |   [primary] T2_3D_T8_a01_b03 M=10 N=10 status=converged rms=5.0467e-03 l2=4.0176e-02 co_rms=1.8949 cpu=0.351s
+2026-11-27 21:52:04,800Z | INFO |   [primary] T2_3D_T8_a01_b03 M=15 N=15 status=converged rms=2.3985e-03 l2=1.8609e-02 co_rms=1.8346 cpu=1.830s
+2026-11-27 21:52:04,800Z | INFO |   [primary] T2_3D_T8_a01_b03 M=20 N=20 status=converged rms=1.3913e-03 l2=1.0654e-02 co_rms=1.8932 cpu=14.588s
+2026-11-27 21:52:04,800Z | INFO | Running paper_primary T2_3D_T8_a05_b06 (Table 8, alpha=0.5, beta=0.6, domain=rect_3d_0pi)
+2026-11-27 21:52:23,595Z | INFO |   [primary] T2_3D_T8_a05_b06 M=5 N=5 status=converged rms=9.7525e-03 l2=9.0822e-02 co_rms=- cpu=0.003s
+2026-11-27 21:52:23,595Z | INFO |   [primary] T2_3D_T8_a05_b06 M=10 N=10 status=converged rms=2.3583e-03 l2=1.9053e-02 co_rms=2.0480 cpu=0.140s
+2026-11-27 21:52:23,596Z | INFO |   [primary] T2_3D_T8_a05_b06 M=15 N=15 status=converged rms=1.1069e-03 l2=8.7201e-03 co_rms=1.8654 cpu=2.082s
+2026-11-27 21:52:23,596Z | INFO |   [primary] T2_3D_T8_a05_b06 M=20 N=20 status=converged rms=6.3803e-04 l2=4.9607e-03 co_rms=1.9152 cpu=16.506s
+2026-11-27 21:52:23,596Z | INFO | Running paper_primary T2_3D_T8_a075_b05 (Table 8, alpha=0.75, beta=0.5, domain=rect_3d_0pi)
+2026-11-27 21:52:44,467Z | INFO |   [primary] T2_3D_T8_a075_b05 M=5 N=5 status=converged rms=6.6431e-03 l2=6.2614e-02 co_rms=- cpu=0.003s
+2026-11-27 21:52:44,467Z | INFO |   [primary] T2_3D_T8_a075_b05 M=10 N=10 status=converged rms=1.5148e-03 l2=1.2352e-02 co_rms=2.1327 cpu=0.153s
+2026-11-27 21:52:44,467Z | INFO |   [primary] T2_3D_T8_a075_b05 M=15 N=15 status=converged rms=7.0908e-04 l2=5.6362e-03 co_rms=1.8721 cpu=2.167s
+2026-11-27 21:52:44,467Z | INFO |   [primary] T2_3D_T8_a075_b05 M=20 N=20 status=converged rms=4.0751e-04 l2=3.1963e-03 co_rms=1.9254 cpu=18.488s
+2026-11-27 21:52:44,467Z | INFO | Running paper_primary T3_2D_Omega1_T9_a02_b05 (Table 9, alpha=0.2, beta=0.5, domain=omega1)
+2026-11-27 21:52:54,037Z | INFO |   [primary] T3_2D_Omega1_T9_a02_b05 M=4 N=4 status=converged rms=1.8590e-02 l2=5.3942e-02 co_rms=- cpu=0.002s
+2026-11-27 21:52:54,037Z | INFO |   [primary] T3_2D_Omega1_T9_a02_b05 M=8 N=8 status=converged rms=5.3927e-03 l2=1.4774e-02 co_rms=1.7854 cpu=1.332s
+2026-11-27 21:52:54,037Z | INFO |   [primary] T3_2D_Omega1_T9_a02_b05 M=16 N=16 status=converged rms=1.4545e-03 l2=3.8607e-03 co_rms=1.8905 cpu=0.596s
+2026-11-27 21:52:54,037Z | INFO |   [primary] T3_2D_Omega1_T9_a02_b05 M=32 N=32 status=converged rms=3.7734e-04 l2=9.8602e-04 co_rms=1.9465 cpu=7.287s
+2026-11-27 21:52:54,037Z | INFO | Running paper_primary T3_2D_Omega1_T9_a04_b08 (Table 9, alpha=0.4, beta=0.8, domain=omega1)
+2026-11-27 21:53:02,824Z | INFO |   [primary] T3_2D_Omega1_T9_a04_b08 M=4 N=4 status=converged rms=1.3582e-02 l2=3.9150e-02 co_rms=- cpu=0.002s
+2026-11-27 21:53:02,824Z | INFO |   [primary] T3_2D_Omega1_T9_a04_b08 M=8 N=8 status=converged rms=3.8624e-03 l2=1.0580e-02 co_rms=1.8141 cpu=0.477s
+2026-11-27 21:53:02,824Z | INFO |   [primary] T3_2D_Omega1_T9_a04_b08 M=16 N=16 status=converged rms=1.0361e-03 l2=2.7498e-03 co_rms=1.8984 cpu=0.254s
+2026-11-27 21:53:02,824Z | INFO |   [primary] T3_2D_Omega1_T9_a04_b08 M=32 N=32 status=converged rms=2.6810e-04 l2=7.0049e-04 co_rms=1.9503 cpu=7.729s
+2026-11-27 21:53:02,824Z | INFO | Running paper_primary T3_2D_Omega2_T10_a05_b05 (Table 10, alpha=0.5, beta=0.5, domain=omega2)
+2026-11-27 21:53:04,822Z | INFO |   [primary] T3_2D_Omega2_T10_a05_b05 M=4 N=4 status=converged rms=1.4399e-02 l2=3.2377e-02 co_rms=- cpu=0.001s
+2026-11-27 21:53:04,822Z | INFO |   [primary] T3_2D_Omega2_T10_a05_b05 M=8 N=8 status=converged rms=4.1031e-03 l2=8.6243e-03 co_rms=1.8112 cpu=0.097s
+2026-11-27 21:53:04,822Z | INFO |   [primary] T3_2D_Omega2_T10_a05_b05 M=16 N=16 status=converged rms=1.0988e-03 l2=2.2368e-03 co_rms=1.9008 cpu=0.063s
+2026-11-27 21:53:04,822Z | INFO |   [primary] T3_2D_Omega2_T10_a05_b05 M=32 N=32 status=converged rms=2.8410e-04 l2=5.6922e-04 co_rms=1.9515 cpu=1.681s
+2026-11-27 21:53:04,822Z | INFO | Running paper_primary T3_2D_Omega2_T10_a03_b06 (Table 10, alpha=0.3, beta=0.6, domain=omega2)
+2026-11-27 21:53:06,835Z | INFO |   [primary] T3_2D_Omega2_T10_a03_b06 M=4 N=4 status=converged rms=2.0104e-02 l2=4.5200e-02 co_rms=- cpu=0.001s
+2026-11-27 21:53:06,835Z | INFO |   [primary] T3_2D_Omega2_T10_a03_b06 M=8 N=8 status=converged rms=5.8095e-03 l2=1.2218e-02 co_rms=1.7910 cpu=0.133s
+2026-11-27 21:53:06,835Z | INFO |   [primary] T3_2D_Omega2_T10_a03_b06 M=16 N=16 status=converged rms=1.5637e-03 l2=3.1850e-03 co_rms=1.8934 cpu=0.074s
+2026-11-27 21:53:06,835Z | INFO |   [primary] T3_2D_Omega2_T10_a03_b06 M=32 N=32 status=converged rms=4.0530e-04 l2=8.1250e-04 co_rms=1.9479 cpu=1.647s
+2026-11-27 21:53:06,835Z | INFO | Running paper_primary T3_2D_Omega3_T11_a05_b075 (Table 11, alpha=0.5, beta=0.75, domain=omega3)
+2026-11-27 21:53:11,109Z | INFO |   [primary] T3_2D_Omega3_T11_a05_b075 M=4 N=4 status=converged rms=9.7523e-03 l2=1.0045e-02 co_rms=- cpu=0.001s
+2026-11-27 21:53:11,109Z | INFO |   [primary] T3_2D_Omega3_T11_a05_b075 M=8 N=8 status=converged rms=2.5218e-03 l2=2.5675e-03 co_rms=1.9513 cpu=0.101s
+2026-11-27 21:53:11,110Z | INFO |   [primary] T3_2D_Omega3_T11_a05_b075 M=16 N=16 status=converged rms=6.6006e-04 l2=6.6383e-04 co_rms=1.9338 cpu=0.117s
+2026-11-27 21:53:11,110Z | INFO |   [primary] T3_2D_Omega3_T11_a05_b075 M=32 N=32 status=converged rms=1.6894e-04 l2=1.6882e-04 co_rms=1.9661 cpu=3.819s
+2026-11-27 21:53:11,110Z | INFO | Running paper_primary T3_2D_Omega3_T11_a025_b075 (Table 11, alpha=0.25, beta=0.75, domain=omega3)
+2026-11-27 21:53:15,361Z | INFO |   [primary] T3_2D_Omega3_T11_a025_b075 M=4 N=4 status=converged rms=1.4791e-02 l2=1.5277e-02 co_rms=- cpu=0.001s
+2026-11-27 21:53:15,361Z | INFO |   [primary] T3_2D_Omega3_T11_a025_b075 M=8 N=8 status=converged rms=3.9347e-03 l2=4.0056e-03 co_rms=1.9104 cpu=0.106s
+2026-11-27 21:53:15,361Z | INFO |   [primary] T3_2D_Omega3_T11_a025_b075 M=16 N=16 status=converged rms=1.0370e-03 l2=1.0428e-03 co_rms=1.9239 cpu=0.258s
+2026-11-27 21:53:15,362Z | INFO |   [primary] T3_2D_Omega3_T11_a025_b075 M=32 N=32 status=converged rms=2.6627e-04 l2=2.6605e-04 co_rms=1.9614 cpu=3.655s
+2026-11-27 21:53:15,362Z | INFO | Running paper_primary T3_2D_Omega4_T12_a015_b045 (Table 12, alpha=0.15, beta=0.45, domain=omega4)
+2026-11-27 21:53:44,867Z | INFO |   [primary] T3_2D_Omega4_T12_a015_b045 M=4 N=4 status=converged rms=1.7034e-02 l2=2.3972e-02 co_rms=- cpu=0.134s
+2026-11-27 21:53:44,868Z | INFO |   [primary] T3_2D_Omega4_T12_a015_b045 M=8 N=8 status=converged rms=1.0674e-03 l2=2.7497e-03 co_rms=3.9963 cpu=0.368s
+2026-11-27 21:53:44,868Z | INFO |   [primary] T3_2D_Omega4_T12_a015_b045 M=16 N=16 status=converged rms=2.8831e-04 l2=7.2011e-04 co_rms=1.8884 cpu=1.252s
+2026-11-27 21:53:44,868Z | INFO |   [primary] T3_2D_Omega4_T12_a015_b045 M=32 N=32 status=converged rms=7.4708e-05 l2=1.8403e-04 co_rms=1.9483 cpu=27.004s
+2026-11-27 21:53:44,868Z | INFO | Running paper_primary T3_2D_Omega4_T12_a05_b025 (Table 12, alpha=0.5, beta=0.25, domain=omega4)
+2026-11-27 21:54:18,567Z | INFO |   [primary] T3_2D_Omega4_T12_a05_b025 M=4 N=4 status=converged rms=1.6142e-02 l2=2.1765e-02 co_rms=- cpu=0.041s
+2026-11-27 21:54:18,567Z | INFO |   [primary] T3_2D_Omega4_T12_a05_b025 M=8 N=8 status=converged rms=6.2037e-04 l2=1.6011e-03 co_rms=4.7015 cpu=0.055s
+2026-11-27 21:54:18,567Z | INFO |   [primary] T3_2D_Omega4_T12_a05_b025 M=16 N=16 status=converged rms=1.6633e-04 l2=4.1543e-04 co_rms=1.8990 cpu=1.092s
+2026-11-27 21:54:18,567Z | INFO |   [primary] T3_2D_Omega4_T12_a05_b025 M=32 N=32 status=converged rms=4.2900e-05 l2=1.0567e-04 co_rms=1.9550 cpu=31.741s
+2026-11-27 21:54:18,567Z | INFO | Running paper_primary T4_3D_Omega5_T13_a02_b08 (Table 13, alpha=0.2, beta=0.8, domain=omega5_hollow_fig15_inferred)
+2026-11-27 21:55:22,195Z | INFO |   [primary] T4_3D_Omega5_T13_a02_b08 M=5 N=5 status=converged rms=2.4597e-03 l2=3.1092e-03 co_rms=- cpu=0.312s
+2026-11-27 21:55:22,195Z | INFO |   [primary] T4_3D_Omega5_T13_a02_b08 M=10 N=10 status=converged rms=4.8547e-04 l2=7.5378e-04 co_rms=2.3410 cpu=0.856s
+2026-11-27 21:55:22,195Z | INFO |   [primary] T4_3D_Omega5_T13_a02_b08 M=15 N=15 status=converged rms=2.2601e-04 l2=3.4291e-04 co_rms=1.8856 cpu=7.052s
+2026-11-27 21:55:22,195Z | INFO |   [primary] T4_3D_Omega5_T13_a02_b08 M=20 N=20 status=converged rms=1.3009e-04 l2=1.9511e-04 co_rms=1.9200 cpu=52.827s
+2026-11-27 21:55:22,195Z | INFO | Running paper_primary T4_3D_Omega5_T13_a075_b075 (Table 13, alpha=0.75, beta=0.75, domain=omega5_hollow_fig15_inferred)
+2026-11-27 21:56:28,789Z | INFO |   [primary] T4_3D_Omega5_T13_a075_b075 M=5 N=5 status=converged rms=1.5873e-03 l2=1.4070e-03 co_rms=- cpu=0.517s
+2026-11-27 21:56:28,789Z | INFO |   [primary] T4_3D_Omega5_T13_a075_b075 M=10 N=10 status=converged rms=1.4181e-04 l2=2.2005e-04 co_rms=3.4846 cpu=1.037s
+2026-11-27 21:56:28,789Z | INFO |   [primary] T4_3D_Omega5_T13_a075_b075 M=15 N=15 status=converged rms=6.5437e-05 l2=9.9251e-05 co_rms=1.9074 cpu=7.622s
+2026-11-27 21:56:28,789Z | INFO |   [primary] T4_3D_Omega5_T13_a075_b075 M=20 N=20 status=converged rms=3.7511e-05 l2=5.6241e-05 co_rms=1.9343 cpu=54.689s
+2026-11-27 21:56:28,789Z | INFO | Running paper_primary T4_3D_Omega6_T14_a05_b08 (Table 14, alpha=0.5, beta=0.8, domain=omega6_single_block_inferred)
+2026-11-27 21:56:50,782Z | INFO |   [primary] T4_3D_Omega6_T14_a05_b08 M=5 N=5 status=converged rms=4.3114e-03 l2=6.0668e-03 co_rms=- cpu=0.004s
+2026-11-27 21:56:50,783Z | INFO |   [primary] T4_3D_Omega6_T14_a05_b08 M=10 N=10 status=converged rms=1.2372e-03 l2=1.6139e-03 co_rms=1.8011 cpu=3.901s
+2026-11-27 21:56:50,783Z | INFO |   [primary] T4_3D_Omega6_T14_a05_b08 M=15 N=15 status=converged rms=5.7527e-04 l2=7.3135e-04 co_rms=1.8885 cpu=2.487s
+2026-11-27 21:56:50,783Z | INFO |   [primary] T4_3D_Omega6_T14_a05_b08 M=20 N=20 status=converged rms=3.3090e-04 l2=4.1533e-04 co_rms=1.9224 cpu=14.129s
+2026-11-27 21:56:50,783Z | INFO | Running paper_primary T4_3D_Omega6_T14_a04_b04 (Table 14, alpha=0.4, beta=0.4, domain=omega6_single_block_inferred)
+2026-11-27 21:57:06,820Z | INFO |   [primary] T4_3D_Omega6_T14_a04_b04 M=5 N=5 status=converged rms=5.3773e-03 l2=7.5692e-03 co_rms=- cpu=0.003s
+2026-11-27 21:57:06,820Z | INFO |   [primary] T4_3D_Omega6_T14_a04_b04 M=10 N=10 status=converged rms=1.5510e-03 l2=2.0234e-03 co_rms=1.7937 cpu=0.506s
+2026-11-27 21:57:06,820Z | INFO |   [primary] T4_3D_Omega6_T14_a04_b04 M=15 N=15 status=converged rms=7.2232e-04 l2=9.1835e-04 co_rms=1.8847 cpu=2.591s
+2026-11-27 21:57:06,820Z | INFO |   [primary] T4_3D_Omega6_T14_a04_b04 M=20 N=20 status=converged rms=4.1579e-04 l2=5.2191e-04 co_rms=1.9197 cpu=11.614s
+2026-11-27 21:57:06,820Z | INFO | Running diagnostic T2_2D_T7_a03_b03 [forcing_lhs_phi]
+2026-11-27 21:57:06,950Z | INFO |   [diag] T2_2D_T7_a03_b03/forcing_lhs_phi M=10 N=10 status=converged rms=3.6828e-03 res_rhs_pr=1.703e+03 cpu=0.004s
+2026-11-27 21:57:06,950Z | INFO |   [diag] T2_2D_T7_a03_b03/forcing_lhs_phi M=20 N=20 status=converged rms=9.8295e-04 res_rhs_pr=1.703e+03 cpu=0.121s
+2026-11-27 21:57:06,951Z | INFO | Running diagnostic T2_2D_T7_a03_b03 [forcing_rhs_phi_printed]
+2026-11-27 21:57:10,570Z | INFO |   [diag] T2_2D_T7_a03_b03/forcing_rhs_phi_printed M=10 N=10 status=max_iter_reached rms=2.0015e+01 res_rhs_pr=1.703e+03 cpu=0.005s
+2026-11-27 21:57:10,571Z | INFO |   [diag] T2_2D_T7_a03_b03/forcing_rhs_phi_printed M=20 N=20 status=max_iter_reached rms=3.5290e+02 res_rhs_pr=1.703e+03 cpu=3.610s
+2026-11-27 21:57:10,571Z | INFO | Running diagnostic T2_2D_T7_a03_b03 [forcing_rhs_phi_consistent]
+2026-11-27 21:57:10,681Z | INFO |   [diag] T2_2D_T7_a03_b03/forcing_rhs_phi_consistent M=10 N=10 status=max_iter_reached rms=6.4366e+00 res_rhs_pr=1.703e+03 cpu=0.004s
+2026-11-27 21:57:10,681Z | INFO |   [diag] T2_2D_T7_a03_b03/forcing_rhs_phi_consistent M=20 N=20 status=max_iter_reached rms=3.2979e-01 res_rhs_pr=1.703e+03 cpu=0.100s
+2026-11-27 21:57:10,681Z | INFO | Running diagnostic T2_3D_T8_a01_b03 [forcing_lhs_phi]
+2026-11-27 21:57:11,128Z | INFO |   [diag] T2_3D_T8_a01_b03/forcing_lhs_phi M=5 N=5 status=converged rms=1.8769e-02 res_rhs_pr=1.703e+03 cpu=0.003s
+2026-11-27 21:57:11,128Z | INFO |   [diag] T2_3D_T8_a01_b03/forcing_lhs_phi M=10 N=10 status=converged rms=5.0467e-03 res_rhs_pr=1.703e+03 cpu=0.436s
+2026-11-27 21:57:11,128Z | INFO | Running diagnostic T2_3D_T8_a01_b03 [forcing_rhs_phi_printed]
+2026-11-27 21:57:11,756Z | INFO |   [diag] T2_3D_T8_a01_b03/forcing_rhs_phi_printed M=5 N=5 status=max_iter_reached rms=4.8477e+00 res_rhs_pr=1.703e+03 cpu=0.003s
+2026-11-27 21:57:11,756Z | INFO |   [diag] T2_3D_T8_a01_b03/forcing_rhs_phi_printed M=10 N=10 status=max_iter_reached rms=3.1313e+00 res_rhs_pr=1.703e+03 cpu=0.617s
+2026-11-27 21:57:11,756Z | INFO | Running diagnostic T2_3D_T8_a01_b03 [forcing_rhs_phi_consistent]
+2026-11-27 21:57:12,198Z | INFO |   [diag] T2_3D_T8_a01_b03/forcing_rhs_phi_consistent M=5 N=5 status=converged rms=8.0417e-01 res_rhs_pr=1.703e+03 cpu=0.003s
+2026-11-27 21:57:12,199Z | INFO |   [diag] T2_3D_T8_a01_b03/forcing_rhs_phi_consistent M=10 N=10 status=converged rms=9.2123e-02 res_rhs_pr=1.703e+03 cpu=0.432s
+2026-11-27 21:57:12,199Z | INFO | Running diagnostic T3_2D_Omega1_T9_a04_b08 [forcing_lhs_phi]
+2026-11-27 21:57:14,188Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/forcing_lhs_phi M=8 N=8 status=converged rms=3.8624e-03 res_rhs_pr=3.983e+00 cpu=1.217s
+2026-11-27 21:57:14,188Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/forcing_lhs_phi M=16 N=16 status=converged rms=1.0361e-03 res_rhs_pr=3.990e+00 cpu=0.742s
+2026-11-27 21:57:14,188Z | INFO | Running diagnostic T3_2D_Omega1_T9_a04_b08 [forcing_rhs_phi_printed]
+2026-11-27 21:57:16,238Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/forcing_rhs_phi_printed M=8 N=8 status=converged rms=1.4097e-02 res_rhs_pr=3.983e+00 cpu=1.321s
+2026-11-27 21:57:16,238Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/forcing_rhs_phi_printed M=16 N=16 status=converged rms=1.5110e-02 res_rhs_pr=3.990e+00 cpu=0.697s
+2026-11-27 21:57:16,238Z | INFO | Running diagnostic T3_2D_Omega1_T9_a04_b08 [forcing_rhs_phi_consistent]
+2026-11-27 21:57:18,294Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/forcing_rhs_phi_consistent M=8 N=8 status=converged rms=3.6745e-03 res_rhs_pr=3.983e+00 cpu=1.363s
+2026-11-27 21:57:18,294Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/forcing_rhs_phi_consistent M=16 N=16 status=converged rms=9.8361e-04 res_rhs_pr=3.990e+00 cpu=0.661s
+2026-11-27 21:57:18,294Z | INFO | Running diagnostic T3_2D_Omega3_T11_a05_b075 [forcing_lhs_phi]
+2026-11-27 21:57:19,316Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/forcing_lhs_phi M=8 N=8 status=converged rms=2.5218e-03 res_rhs_pr=5.000e-01 cpu=0.464s
+2026-11-27 21:57:19,316Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/forcing_lhs_phi M=16 N=16 status=converged rms=6.6006e-04 res_rhs_pr=5.000e-01 cpu=0.534s
+2026-11-27 21:57:19,316Z | INFO | Running diagnostic T3_2D_Omega3_T11_a05_b075 [forcing_rhs_phi_printed]
+2026-11-27 21:57:20,333Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/forcing_rhs_phi_printed M=8 N=8 status=converged rms=2.0868e-03 res_rhs_pr=5.000e-01 cpu=0.541s
+2026-11-27 21:57:20,334Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/forcing_rhs_phi_printed M=16 N=16 status=converged rms=4.0464e-03 res_rhs_pr=5.000e-01 cpu=0.456s
+2026-11-27 21:57:20,334Z | INFO | Running diagnostic T3_2D_Omega3_T11_a05_b075 [forcing_rhs_phi_consistent]
+2026-11-27 21:57:21,296Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/forcing_rhs_phi_consistent M=8 N=8 status=converged rms=2.5092e-03 res_rhs_pr=5.000e-01 cpu=0.535s
+2026-11-27 21:57:21,296Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/forcing_rhs_phi_consistent M=16 N=16 status=converged rms=6.5523e-04 res_rhs_pr=5.000e-01 cpu=0.404s
+2026-11-27 21:57:21,296Z | INFO | Running diagnostic T4_3D_Omega5_T13_a02_b08 [forcing_lhs_phi]
+2026-11-27 21:57:22,461Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/forcing_lhs_phi M=5 N=5 status=converged rms=2.4597e-03 res_rhs_pr=9.092e-01 cpu=0.307s
+2026-11-27 21:57:22,461Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/forcing_lhs_phi M=10 N=10 status=converged rms=4.8547e-04 res_rhs_pr=1.228e+00 cpu=0.769s
+2026-11-27 21:57:22,461Z | INFO | Running diagnostic T4_3D_Omega5_T13_a02_b08 [forcing_rhs_phi_printed]
+2026-11-27 21:57:23,779Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/forcing_rhs_phi_printed M=5 N=5 status=converged rms=2.5190e-03 res_rhs_pr=9.092e-01 cpu=0.337s
+2026-11-27 21:57:23,780Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/forcing_rhs_phi_printed M=10 N=10 status=converged rms=5.5984e-04 res_rhs_pr=1.228e+00 cpu=0.891s
+2026-11-27 21:57:23,780Z | INFO | Running diagnostic T4_3D_Omega5_T13_a02_b08 [forcing_rhs_phi_consistent]
+2026-11-27 21:57:25,100Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/forcing_rhs_phi_consistent M=5 N=5 status=converged rms=2.4620e-03 res_rhs_pr=9.092e-01 cpu=0.280s
+2026-11-27 21:57:25,100Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/forcing_rhs_phi_consistent M=10 N=10 status=converged rms=4.8632e-04 res_rhs_pr=1.228e+00 cpu=0.952s
+2026-11-27 21:57:25,100Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [forcing_lhs_phi]
+2026-11-27 21:57:25,580Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/forcing_lhs_phi M=5 N=5 status=converged rms=4.3114e-03 res_rhs_pr=1.081e+00 cpu=0.003s
+2026-11-27 21:57:25,580Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/forcing_lhs_phi M=10 N=10 status=converged rms=1.2372e-03 res_rhs_pr=2.000e+00 cpu=0.431s
+2026-11-27 21:57:25,580Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [forcing_rhs_phi_printed]
+2026-11-27 21:57:26,126Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/forcing_rhs_phi_printed M=5 N=5 status=converged rms=6.2258e-03 res_rhs_pr=1.081e+00 cpu=0.003s
+2026-11-27 21:57:26,126Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/forcing_rhs_phi_printed M=10 N=10 status=converged rms=2.9628e-03 res_rhs_pr=2.000e+00 cpu=0.498s
+2026-11-27 21:57:26,126Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [forcing_rhs_phi_consistent]
+2026-11-27 21:57:26,630Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/forcing_rhs_phi_consistent M=5 N=5 status=converged rms=4.4264e-03 res_rhs_pr=1.081e+00 cpu=0.003s
+2026-11-27 21:57:26,630Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/forcing_rhs_phi_consistent M=10 N=10 status=converged rms=1.2667e-03 res_rhs_pr=2.000e+00 cpu=0.457s
+2026-11-27 21:57:26,630Z | INFO | Running diagnostic T1_2D_T3_a05_b05 [step1_linear_full_weight]
+2026-11-27 21:57:26,633Z | INFO |   [diag] T1_2D_T3_a05_b05/step1_linear_full_weight M=4 N=4 status=converged rms=3.5267e-03 res_rhs_pr=0.000e+00 cpu=0.000s
+2026-11-27 21:57:26,633Z | INFO |   [diag] T1_2D_T3_a05_b05/step1_linear_full_weight M=8 N=8 status=converged rms=8.4949e-04 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:26,633Z | INFO | Running diagnostic T1_3D_T5_a05_b05 [step1_linear_full_weight]
+2026-11-27 21:57:26,992Z | INFO |   [diag] T1_3D_T5_a05_b05/step1_linear_full_weight M=5 N=5 status=converged rms=1.7510e-03 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:26,992Z | INFO |   [diag] T1_3D_T5_a05_b05/step1_linear_full_weight M=10 N=10 status=converged rms=4.5114e-04 res_rhs_pr=0.000e+00 cpu=0.350s
+2026-11-27 21:57:26,992Z | INFO | Running diagnostic T1_3D_T5_a025_b025 [step1_linear_full_weight]
+2026-11-27 21:57:27,346Z | INFO |   [diag] T1_3D_T5_a025_b025/step1_linear_full_weight M=5 N=5 status=converged rms=8.5418e-04 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:27,346Z | INFO |   [diag] T1_3D_T5_a025_b025/step1_linear_full_weight M=10 N=10 status=converged rms=2.9081e-04 res_rhs_pr=0.000e+00 cpu=0.344s
+2026-11-27 21:57:27,346Z | INFO | Running diagnostic T1_2D_T3_a05_b05 [step1_printed_half_weight_cn_midpoint]
+2026-11-27 21:57:27,349Z | INFO |   [diag] T1_2D_T3_a05_b05/step1_printed_half_weight_cn_midpoint M=4 N=4 status=converged rms=1.5077e-03 res_rhs_pr=0.000e+00 cpu=0.000s
+2026-11-27 21:57:27,349Z | INFO |   [diag] T1_2D_T3_a05_b05/step1_printed_half_weight_cn_midpoint M=8 N=8 status=converged rms=4.7031e-04 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:27,349Z | INFO | Running diagnostic T1_3D_T5_a05_b05 [step1_printed_half_weight_cn_midpoint]
+2026-11-27 21:57:27,749Z | INFO |   [diag] T1_3D_T5_a05_b05/step1_printed_half_weight_cn_midpoint M=5 N=5 status=converged rms=1.2702e-03 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:27,749Z | INFO |   [diag] T1_3D_T5_a05_b05/step1_printed_half_weight_cn_midpoint M=10 N=10 status=converged rms=3.7767e-04 res_rhs_pr=0.000e+00 cpu=0.391s
+2026-11-27 21:57:27,749Z | INFO | Running diagnostic T1_3D_T5_a025_b025 [step1_printed_half_weight_cn_midpoint]
+2026-11-27 21:57:28,187Z | INFO |   [diag] T1_3D_T5_a025_b025/step1_printed_half_weight_cn_midpoint M=5 N=5 status=converged rms=1.1481e-03 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:28,187Z | INFO |   [diag] T1_3D_T5_a025_b025/step1_printed_half_weight_cn_midpoint M=10 N=10 status=converged rms=3.4560e-04 res_rhs_pr=0.000e+00 cpu=0.429s
+2026-11-27 21:57:28,187Z | INFO | Running diagnostic T1_2D_T3_a05_b05 [step1_printed_half_weight_cn_avg]
+2026-11-27 21:57:28,189Z | INFO |   [diag] T1_2D_T3_a05_b05/step1_printed_half_weight_cn_avg M=4 N=4 status=converged rms=1.9629e-03 res_rhs_pr=0.000e+00 cpu=0.000s
+2026-11-27 21:57:28,190Z | INFO |   [diag] T1_2D_T3_a05_b05/step1_printed_half_weight_cn_avg M=8 N=8 status=converged rms=5.7650e-04 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:28,190Z | INFO | Running diagnostic T1_3D_T5_a05_b05 [step1_printed_half_weight_cn_avg]
+2026-11-27 21:57:28,509Z | INFO |   [diag] T1_3D_T5_a05_b05/step1_printed_half_weight_cn_avg M=5 N=5 status=converged rms=1.4134e-03 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:28,509Z | INFO |   [diag] T1_3D_T5_a05_b05/step1_printed_half_weight_cn_avg M=10 N=10 status=converged rms=4.0751e-04 res_rhs_pr=0.000e+00 cpu=0.310s
+2026-11-27 21:57:28,509Z | INFO | Running diagnostic T1_3D_T5_a025_b025 [step1_printed_half_weight_cn_avg]
+2026-11-27 21:57:28,839Z | INFO |   [diag] T1_3D_T5_a025_b025/step1_printed_half_weight_cn_avg M=5 N=5 status=converged rms=1.2849e-03 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:28,839Z | INFO |   [diag] T1_3D_T5_a025_b025/step1_printed_half_weight_cn_avg M=10 N=10 status=converged rms=3.4747e-04 res_rhs_pr=0.000e+00 cpu=0.321s
+2026-11-27 21:57:28,839Z | INFO | Running diagnostic T2_2D_T7_a03_b03 [step1_linear_full_weight]
+2026-11-27 21:57:28,844Z | INFO |   [diag] T2_2D_T7_a03_b03/step1_linear_full_weight M=10 N=10 status=converged rms=3.6828e-03 res_rhs_pr=1.703e+03 cpu=0.004s
+2026-11-27 21:57:28,844Z | INFO | Running diagnostic T2_2D_T7_a03_b03 [step1_implicit_newton_full_weight]
+2026-11-27 21:57:28,848Z | INFO |   [diag] T2_2D_T7_a03_b03/step1_implicit_newton_full_weight M=10 N=10 status=converged rms=3.6889e-03 res_rhs_pr=1.703e+03 cpu=0.004s
+2026-11-27 21:57:28,848Z | INFO | Running diagnostic T1_3D_T5_a025_b025 [nodes_M]
+2026-11-27 21:57:29,071Z | INFO |   [diag] T1_3D_T5_a025_b025/nodes_M M=5 N=5 status=converged rms=8.2441e-04 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:29,071Z | INFO |   [diag] T1_3D_T5_a025_b025/nodes_M M=10 N=10 status=converged rms=2.8830e-04 res_rhs_pr=0.000e+00 cpu=0.215s
+2026-11-27 21:57:29,071Z | INFO | Running diagnostic T1_3D_T5_a025_b025 [nodes_Mp1]
+2026-11-27 21:57:29,538Z | INFO |   [diag] T1_3D_T5_a025_b025/nodes_Mp1 M=5 N=5 status=converged rms=8.5418e-04 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:29,538Z | INFO |   [diag] T1_3D_T5_a025_b025/nodes_Mp1 M=10 N=10 status=converged rms=2.9081e-04 res_rhs_pr=0.000e+00 cpu=0.458s
+2026-11-27 21:57:29,538Z | INFO | Running diagnostic T1_3D_T5_a05_b05 [nodes_M]
+2026-11-27 21:57:29,776Z | INFO |   [diag] T1_3D_T5_a05_b05/nodes_M M=5 N=5 status=converged rms=1.6931e-03 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:29,777Z | INFO |   [diag] T1_3D_T5_a05_b05/nodes_M M=10 N=10 status=converged rms=4.4724e-04 res_rhs_pr=0.000e+00 cpu=0.230s
+2026-11-27 21:57:29,777Z | INFO | Running diagnostic T1_3D_T5_a05_b05 [nodes_Mp1]
+2026-11-27 21:57:30,027Z | INFO |   [diag] T1_3D_T5_a05_b05/nodes_Mp1 M=5 N=5 status=converged rms=1.7510e-03 res_rhs_pr=0.000e+00 cpu=0.001s
+2026-11-27 21:57:30,027Z | INFO |   [diag] T1_3D_T5_a05_b05/nodes_Mp1 M=10 N=10 status=converged rms=4.5114e-04 res_rhs_pr=0.000e+00 cpu=0.241s
+2026-11-27 21:57:30,027Z | INFO | Running diagnostic T2_3D_T8_a01_b03 [nodes_M]
+2026-11-27 21:57:30,219Z | INFO |   [diag] T2_3D_T8_a01_b03/nodes_M M=5 N=5 status=converged rms=7.3564e-03 res_rhs_pr=1.703e+03 cpu=0.002s
+2026-11-27 21:57:30,219Z | INFO |   [diag] T2_3D_T8_a01_b03/nodes_M M=10 N=10 status=converged rms=5.0279e-03 res_rhs_pr=1.703e+03 cpu=0.183s
+2026-11-27 21:57:30,219Z | INFO | Running diagnostic T2_3D_T8_a01_b03 [nodes_Mp1]
+2026-11-27 21:57:30,572Z | INFO |   [diag] T2_3D_T8_a01_b03/nodes_Mp1 M=5 N=5 status=converged rms=1.8769e-02 res_rhs_pr=1.703e+03 cpu=0.003s
+2026-11-27 21:57:30,572Z | INFO |   [diag] T2_3D_T8_a01_b03/nodes_Mp1 M=10 N=10 status=converged rms=5.0467e-03 res_rhs_pr=1.703e+03 cpu=0.343s
+2026-11-27 21:57:30,573Z | INFO | Running diagnostic T3_2D_Omega1_T9_a02_b05 [nodes_M]
+2026-11-27 21:57:43,329Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/nodes_M M=4 N=4 status=converged rms=1.5289e-02 res_rhs_pr=2.691e+00 cpu=0.001s
+2026-11-27 21:57:43,329Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/nodes_M M=8 N=8 status=converged rms=5.3443e-03 res_rhs_pr=3.680e+00 cpu=6.769s
+2026-11-27 21:57:43,329Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/nodes_M M=16 N=16 status=converged rms=1.4514e-03 res_rhs_pr=3.923e+00 cpu=5.956s
+2026-11-27 21:57:43,329Z | INFO | Running diagnostic T3_2D_Omega1_T9_a02_b05 [nodes_Mp1]
+2026-11-27 21:57:58,751Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/nodes_Mp1 M=4 N=4 status=converged rms=1.8590e-02 res_rhs_pr=3.991e+00 cpu=0.002s
+2026-11-27 21:57:58,751Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/nodes_Mp1 M=8 N=8 status=converged rms=5.3927e-03 res_rhs_pr=3.983e+00 cpu=10.460s
+2026-11-27 21:57:58,751Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/nodes_Mp1 M=16 N=16 status=converged rms=1.4545e-03 res_rhs_pr=3.990e+00 cpu=4.899s
+2026-11-27 21:57:58,751Z | INFO | Running diagnostic T3_2D_Omega3_T11_a05_b075 [nodes_M]
+2026-11-27 21:58:02,085Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/nodes_M M=4 N=4 status=converged rms=1.5926e-02 res_rhs_pr=4.874e-01 cpu=0.001s
+2026-11-27 21:58:02,085Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/nodes_M M=8 N=8 status=converged rms=2.5174e-03 res_rhs_pr=4.986e-01 cpu=0.178s
+2026-11-27 21:58:02,085Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/nodes_M M=16 N=16 status=converged rms=6.5956e-04 res_rhs_pr=5.000e-01 cpu=3.135s
+2026-11-27 21:58:02,085Z | INFO | Running diagnostic T3_2D_Omega3_T11_a05_b075 [nodes_Mp1]
+2026-11-27 21:58:05,439Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/nodes_Mp1 M=4 N=4 status=converged rms=9.7523e-03 res_rhs_pr=5.000e-01 cpu=0.001s
+2026-11-27 21:58:05,439Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/nodes_Mp1 M=8 N=8 status=converged rms=2.5218e-03 res_rhs_pr=5.000e-01 cpu=2.706s
+2026-11-27 21:58:05,439Z | INFO |   [diag] T3_2D_Omega3_T11_a05_b075/nodes_Mp1 M=16 N=16 status=converged rms=6.6006e-04 res_rhs_pr=5.000e-01 cpu=0.615s
+2026-11-27 21:58:05,439Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [nodes_M]
+2026-11-27 21:58:05,761Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/nodes_M M=5 N=5 status=converged rms=4.2293e-03 res_rhs_pr=2.000e+00 cpu=0.002s
+2026-11-27 21:58:05,761Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/nodes_M M=10 N=10 status=converged rms=1.2265e-03 res_rhs_pr=1.620e+00 cpu=0.282s
+2026-11-27 21:58:05,761Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [nodes_Mp1]
+2026-11-27 21:58:08,912Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/nodes_Mp1 M=5 N=5 status=converged rms=4.3114e-03 res_rhs_pr=1.081e+00 cpu=0.003s
+2026-11-27 21:58:08,912Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/nodes_Mp1 M=10 N=10 status=converged rms=1.2372e-03 res_rhs_pr=2.000e+00 cpu=3.092s
+2026-11-27 21:58:08,912Z | INFO | Running diagnostic T2_3D_T8_a01_b03 [newton_N7_inf_abs]
+2026-11-27 21:58:11,232Z | INFO |   [diag] T2_3D_T8_a01_b03/newton_N7_inf_abs M=5 N=5 status=converged rms=1.8769e-02 res_rhs_pr=1.703e+03 cpu=0.004s
+2026-11-27 21:58:11,232Z | INFO |   [diag] T2_3D_T8_a01_b03/newton_N7_inf_abs M=10 N=10 status=converged rms=5.0467e-03 res_rhs_pr=1.703e+03 cpu=2.303s
+2026-11-27 21:58:11,232Z | INFO | Running diagnostic T2_3D_T8_a01_b03 [newton_N10_inf_abs]
+2026-11-27 21:58:11,597Z | INFO |   [diag] T2_3D_T8_a01_b03/newton_N10_inf_abs M=5 N=5 status=converged rms=1.8769e-02 res_rhs_pr=1.703e+03 cpu=0.003s
+2026-11-27 21:58:11,597Z | INFO |   [diag] T2_3D_T8_a01_b03/newton_N10_inf_abs M=10 N=10 status=converged rms=5.0467e-03 res_rhs_pr=1.703e+03 cpu=0.353s
+2026-11-27 21:58:11,597Z | INFO | Running diagnostic T2_3D_T8_a01_b03 [newton_N10_inf_rel]
+2026-11-27 21:58:14,481Z | INFO |   [diag] T2_3D_T8_a01_b03/newton_N10_inf_rel M=5 N=5 status=converged rms=1.8769e-02 res_rhs_pr=1.703e+03 cpu=0.003s
+2026-11-27 21:58:14,481Z | INFO |   [diag] T2_3D_T8_a01_b03/newton_N10_inf_rel M=10 N=10 status=converged rms=5.0467e-03 res_rhs_pr=1.703e+03 cpu=2.873s
+2026-11-27 21:58:14,481Z | INFO | Running diagnostic T3_2D_Omega1_T9_a04_b08 [newton_N8_inf_abs]
+2026-11-27 21:58:17,338Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/newton_N8_inf_abs M=8 N=8 status=converged rms=3.8624e-03 res_rhs_pr=3.983e+00 cpu=1.671s
+2026-11-27 21:58:17,338Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/newton_N8_inf_abs M=16 N=16 status=converged rms=1.0361e-03 res_rhs_pr=3.990e+00 cpu=1.136s
+2026-11-27 21:58:17,338Z | INFO | Running diagnostic T3_2D_Omega1_T9_a04_b08 [newton_N10_inf_abs]
+2026-11-27 21:58:25,808Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/newton_N10_inf_abs M=8 N=8 status=converged rms=3.8624e-03 res_rhs_pr=3.983e+00 cpu=5.662s
+2026-11-27 21:58:25,808Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/newton_N10_inf_abs M=16 N=16 status=converged rms=1.0361e-03 res_rhs_pr=3.990e+00 cpu=2.646s
+2026-11-27 21:58:25,808Z | INFO | Running diagnostic T3_2D_Omega1_T9_a04_b08 [newton_N10_inf_rel]
+2026-11-27 21:58:30,231Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/newton_N10_inf_rel M=8 N=8 status=converged rms=3.8624e-03 res_rhs_pr=3.983e+00 cpu=1.833s
+2026-11-27 21:58:30,231Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/newton_N10_inf_rel M=16 N=16 status=converged rms=1.0361e-03 res_rhs_pr=3.990e+00 cpu=2.546s
+2026-11-27 21:58:30,231Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [newton_N5_inf_abs]
+2026-11-27 21:58:33,232Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/newton_N5_inf_abs M=5 N=5 status=converged rms=4.3114e-03 res_rhs_pr=1.081e+00 cpu=0.007s
+2026-11-27 21:58:33,232Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/newton_N5_inf_abs M=10 N=10 status=converged rms=1.2372e-03 res_rhs_pr=2.000e+00 cpu=2.889s
+2026-11-27 21:58:33,232Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [newton_N10_inf_abs]
+2026-11-27 21:58:36,496Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/newton_N10_inf_abs M=5 N=5 status=converged rms=4.3114e-03 res_rhs_pr=1.081e+00 cpu=0.004s
+2026-11-27 21:58:36,496Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/newton_N10_inf_abs M=10 N=10 status=converged rms=1.2372e-03 res_rhs_pr=2.000e+00 cpu=3.186s
+2026-11-27 21:58:36,496Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [newton_N10_inf_rel]
+2026-11-27 21:58:39,778Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/newton_N10_inf_rel M=5 N=5 status=converged rms=4.3114e-03 res_rhs_pr=1.081e+00 cpu=0.004s
+2026-11-27 21:58:39,778Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/newton_N10_inf_rel M=10 N=10 status=converged rms=1.2372e-03 res_rhs_pr=2.000e+00 cpu=3.171s
+2026-11-27 21:58:39,778Z | INFO | Running diagnostic T3_2D_Omega1_T9_a02_b05 [topology_single_block]
+2026-11-27 21:59:00,497Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/topology_single_block M=4 N=4 status=converged rms=8.0153e-03 res_rhs_pr=3.156e+00 cpu=0.001s
+2026-11-27 21:59:00,498Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/topology_single_block M=8 N=8 status=converged rms=6.0384e-03 res_rhs_pr=3.398e+00 cpu=0.002s
+2026-11-27 21:59:00,498Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/topology_single_block M=16 N=16 status=converged rms=1.6317e-03 res_rhs_pr=3.949e+00 cpu=20.050s
+2026-11-27 21:59:00,498Z | INFO |   [diag] T3_2D_Omega1_T9_a02_b05/topology_single_block M=32 N=32 status=converged rms=4.2360e-04 res_rhs_pr=3.957e+00 cpu=0.560s
+2026-11-27 21:59:00,498Z | INFO | Running diagnostic T3_2D_Omega1_T9_a04_b08 [topology_single_block]
+2026-11-27 21:59:02,377Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/topology_single_block M=4 N=4 status=converged rms=3.9697e-03 res_rhs_pr=3.156e+00 cpu=0.002s
+2026-11-27 21:59:02,378Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/topology_single_block M=8 N=8 status=converged rms=4.3233e-03 res_rhs_pr=3.398e+00 cpu=0.002s
+2026-11-27 21:59:02,378Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/topology_single_block M=16 N=16 status=converged rms=1.1619e-03 res_rhs_pr=3.949e+00 cpu=1.049s
+2026-11-27 21:59:02,378Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/topology_single_block M=32 N=32 status=converged rms=3.0087e-04 res_rhs_pr=3.957e+00 cpu=0.731s
+2026-11-27 21:59:02,378Z | INFO | Running diagnostic T3_2D_Omega2_T10_a05_b05 [topology_single_block]

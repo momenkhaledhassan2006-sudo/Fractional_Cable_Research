@@ -1,205 +1,157 @@
-# Independent Numerical Reproduction: BDF2–WSGD Legendre Finite Block Method
+# Independent Computational Reproduction: BDF2–WSGD Legendre Finite Block Method for Time-Fractional Cable Equations
 
-An independent, clean-room Python reproduction of the numerical method in:
-> A. Ghoreyshi, M. Abbaszadeh, M. Dehghan, *"A BDF–WSGD Legendre finite block method for time-fractional cable equations on rectangular and nonrectangular domains"*, *Engineering Analysis with Boundary Elements* **194** (2027) 107117 (`paper.pdf`).
+An independently implemented, clean-room Python reproduction and scientific audit of the numerical method published in:
 
-This repository strictly separates verified paper specifications (`paper.pdf` and `research/`), calibrated 2D rectangular inferences (`Tables 3, 4, 7`), independent finite-block reconstructions (`reconstructed_blocked`), and explicitly `BLOCKED` items (`Tables 5, 6, 8–14`, $\Omega_1$–$\Omega_6$ exact geometries) where essential specifications in `paper.pdf` are missing or contradictory.
+> A. Ghoreyshi, M. Abbaszadeh, and M. Dehghan, *"A BDF–WSGD Legendre finite block method for time-fractional cable equations on rectangular and nonrectangular domains,"* *Engineering Analysis with Boundary Elements*, vol. 194, article 107117, pp. 1–24, 2027. DOI: `10.1016/j.enganabound.2026.107117`.
 
 ---
 
-## Repository Layout
+## Primary Scientific & Verification Reports
+
+Start with the three main technical and audit documents in [`reports/`](reports/):
+
+1. **[Main Technical Report (`reports/01_main_technical_report.md`)](reports/01_main_technical_report.md)** — Academic overview of the fractional cable PDE formulation, BDF2–WSGD Legendre finite block discretization, 11-module software architecture, mathematical validation, decoupled temporal/spatial convergence studies, and comparison against Tables 3–14.
+2. **[Paper Errata & Reproducibility Findings (`reports/paper_errata_and_reproducibility_findings.md`)](reports/paper_errata_and_reproducibility_findings.md)** — 20-entry scientific issue register (`ERR-A01`–`ERR-E04`) documenting confirmed mathematical errors, notational slips, the nonlinear $\Phi(v)$ forcing contradiction, the $n=1$ starter discrepancy, the $\Omega_5$ solid-vs-hollow domain contradiction, and missing implementation details in the published article.
+3. **[Verification & Reproducibility Report (`reports/03_verification_and_reproducibility_report.md`)](reports/03_verification_and_reproducibility_report.md)** — Consolidated isolated-environment test logs (`126 passed`), live PDE solver re-execution results, raw `.npz`/CSV provenance checks, and exact reproduction commands.
+4. **[Figure Provenance & Verification (`reports/figure_provenance_and_verification.md`)](reports/figure_provenance_and_verification.md)** — 21-figure lineage audit, fresh clean-directory regeneration proof, and `21 / 21` byte-for-byte PNG SHA-256 hash comparisons.
+
+---
+
+## What This Project Does & Numerical Methods Implemented
+
+This repository solves two- and three-dimensional linear and nonlinear time-fractional cable equations involving two independent Riemann–Liouville fractional derivatives (${}_0^{RL}\mathcal{D}_t^{1-\alpha}\Delta v$ and ${}_0^{RL}\mathcal{D}_t^{1-\beta}v$, $0 < \alpha, \beta < 1$) on both Cartesian boxes ($[0,1]^d$, $[0,\pi]^d$) and curved/nonconvex multi-block domains ($\Omega_1$–$\Omega_6$):
+
+- **Temporal Discretization (`wsgd.py`, `bdf2.py`):** Second-order two-step Backward Differentiation Formula (BDF2) for $\partial_t v$ coupled with $(p,q)=(1,0)$ Weighted and Shifted Grünwald Difference (WSGD) convolution weights for Riemann–Liouville fractional operators, initialized by a calibrated full-weight linear Step-1 starter (`linear_full_weight`) alongside diagnostic Crank–Nicolson variants.
+- **Spatial Discretization (`lgl.py`, `rectangular.py`, `fbm_2d.py`, `fbm_3d.py`):** Tensor-product Legendre–Gauss–Lobatto (LGL) collocation on $[-1, 1]^d$, affine-scaled Kronecker Laplacians on rectangular domains, and quadratic isoparametric finite block mappings (8-node serendipity quadrilaterals in 2D; 20-node serendipity hexahedra in 3D) with exact Jacobian/cofactor metrics and strong inter-block $\mathcal{C}^0$ value + normal-flux ($\nabla v \cdot \mathbf{n}$) patching.
+- **Nonlinear Solver (`solver.py`):** Cached dense (`scipy.linalg.lu_factor`) and sparse (`scipy.sparse.linalg.splu`) linear LHS factorizations with Newton–Raphson iteration and Sherman–Morrison–Woodbury GMRES acceleration for 3D nonlinear systems.
+- **Clean-Room Implementation Guarantee:** Core runtime modules (`src/fractional_cable/`) use only Python standard library, `numpy`, `scipy`, and `matplotlib` (no external fractional calculus, spectral collocation, FBM, or 3D isosurface meshing libraries; `sympy` and `mpmath` are restricted strictly to `tests/`).
+
+---
+
+## Project Structure
 
 ```text
-d:\Fractional_Cable_Research\
-├── paper.pdf                   # Reference paper (READ-ONLY)
-├── research\                   # Six verified reference specification files (READ-ONLY unless logged)
+Fractional_Cable_Research/
+├── README.md                                        # Project overview and reproduction guide
+├── .gitignore                                       # Excludes venvs, caches, secrets, and paper.pdf
+├── pyproject.toml                                   # PEP 621 package metadata & pytest config
+├── requirements.txt                                 # Pinned runtime & test dependencies
+├── requirements-dev.txt                             # Pinned symbolic verification dependencies
+├── research/                                        # Six preserved baseline specification documents
 │   ├── equation_audit.md
 │   ├── experiment_manifest.csv
 │   ├── figure_manifest.csv
 │   ├── reproduction_checklist.md
 │   ├── reproduction_spec.md
 │   └── unresolved_questions.md
-├── pyproject.toml              # Package metadata (fractional-cable) & pytest configuration
-├── requirements.txt            # Pinned runtime & test core dependencies
-├── requirements-dev.txt        # Verification/audit dependencies (includes sympy)
-├── README.md                   # Repository guide & clean-environment reproduction instructions
-├── src\fractional_cable\       # 11-module independent numerical package + shared types (13 .py files)
+├── src/fractional_cable/                            # 11 numerical modules + types.py + __init__.py
 │   ├── __init__.py
-│   ├── types.py                # Shared locked dataclasses, enums, and provenance tags
-│   ├── manufactured.py         # Module 1
-│   ├── bdf2.py                 # Module 2
-│   ├── wsgd.py                 # Module 3
-│   ├── lgl.py                  # Module 4
-│   ├── rectangular.py          # Module 5
-│   ├── fbm_2d.py               # Module 6
-│   ├── fbm_3d.py               # Module 7
-│   ├── solver.py               # Module 8
-│   ├── experiments.py          # Module 9
-│   ├── metrics.py              # Module 10
-│   └── figures_export.py       # Module 11
-├── configs\                    # JSON configs (3 files)
-│   ├── experiments_paper.json
-│   ├── convergence_studies.json
-│   └── reconstructed_geometries.json
-├── scripts\                    # Reproducible CLI entry points (3 files)
-│   ├── run_experiments.py
-│   ├── generate_figures.py
-│   └── run_all.py
-├── tests\                      # 11 test modules (126 unit, symbolic, calibration, and integration tests)
-├── results\                    # 19 top-level CSV/JSON files + 27 .npz field snapshots in results\fields\
-├── figures\                    # 43 files: Fig01..Fig16, Fig15b, Fig16b, FigS1..FigS3 (PNG+PDF) + manifest JSON
-├── logs\                       # Timestamped run logs + latest_experiments.log & latest_figures.log
-└── reports\                    # Governance logs & beginner-friendly milestone progress reports
-    ├── decision_log.md
-    ├── deviations.md
-    ├── geometry_status.md
-    └── milestone_{0..5}_progress.md
+│   ├── types.py                                     # Shared dataclasses and provenance enums
+│   ├── manufactured.py                              # Module 1: Exact solutions, forcing & residuals
+│   ├── bdf2.py                                      # Module 2: BDF2 & Step-1 temporal schemes
+│   ├── wsgd.py                                      # Module 3: GL/WSGD weights & history convolution
+│   ├── lgl.py                                       # Module 4: 1D LGL nodes, weights & diff matrices
+│   ├── rectangular.py                               # Module 5: 2D/3D scaled Kronecker Laplacians
+│   ├── fbm_2d.py                                    # Module 6: 2D 8-node serendipity FBM (Omega_1..4)
+│   ├── fbm_3d.py                                    # Module 7: 3D 20-node serendipity FBM (Omega_5..6)
+│   ├── solver.py                                    # Module 8: Unified 2D/3D linear & Newton solver
+│   ├── experiments.py                               # Module 9: Manifest, diagnostic & conv. runners
+│   ├── metrics.py                                   # Module 10: RMS, L2_LGL, L2_norm, Linf & CO
+│   └── figures_export.py                            # Module 11: Deterministic 21-figure generator
+├── configs/                                         # Declarative JSON configurations
+│   ├── experiments_paper.json                       # Tables 3–14 + diagnostic ablation configs
+│   ├── convergence_studies.json                     # Decoupled temporal-only & spatial-only studies
+│   └── reconstructed_geometries.json                # Documented seeds & blocks for Omega_1..Omega_6
+├── scripts/                                         # Reproducible CLI entry points
+│   ├── run_experiments.py                           # Run PDE benchmarks, diagnostics & conv. studies
+│   ├── generate_figures.py                          # Generate all 21 figures (PNG + PDF + manifest)
+│   └── run_all.py                                   # End-to-end pipeline (pytest -> solves -> figures)
+├── tests/                                           # 11 automated test modules (126 tests total)
+├── results/                                         # 19 CSV/JSON summary tables + 27 .npz fields
+├── figures/                                         # 21 PNGs (300 DPI) + 21 vector PDFs + manifest
+├── logs/                                            # Timestamped execution & figure-generation logs
+└── reports/                                         # Main technical, errata, verification & governance docs
 ```
 
----
-
-## 11-Module Architecture (`src/fractional_cable/`)
-
-| Module # | File | Responsibility |
-|---:|---|---|
-| Shared | `types.py` | Locked dataclasses, type aliases, parameter enums, and provenance tags |
-| 1 | `manufactured.py` | Manufactured solutions, $\Phi/\Phi'$, printed vs. consistent forcing, continuous residuals |
-| 2 | `bdf2.py` | BDF2 temporal discretization & separate Step 1 starting schemes |
-| 3 | `wsgd.py` | Grünwald–Letnikov & 2nd-order WSGD weights and cached convolution history |
-| 4 | `lgl.py` | Descending LGL nodes ($x_0=+1 > \dots > x_M=-1$), quadrature weights, and reference $\mathbf{D}$ |
-| 5 | `rectangular.py` | 2D/3D scaled tensor-product $\mathbf{D}_k$, Laplacian $\Delta^{(2)}$, and `SpatialOperator` |
-| 6 | `fbm_2d.py` | 2D 8-node serendipity mappings, Jacobians, cofactors, physical operators, $\Omega_1$–$\Omega_4$ |
-| 7 | `fbm_3d.py` | 3D 20-node serendipity mappings, Jacobians, cofactors, physical operators, $\Omega_5$–$\Omega_6$ |
-| 8 | `solver.py` | Pre-condensed linear/Newton-GMRES solver, Dirichlet BC/interface row enforcement |
-| 9 | `experiments.py` | Config-driven execution of Tests 1–4 ($N=M$), diagnostics, and separate $t$-only/$p$-only convergence studies |
-| 10 | `metrics.py` | Plain RMS, Jacobian-weighted LGL $L^2$, area-normalized $L^2$, $L^\infty$, and CO calculations |
-| 11 | `figures_export.py` | Generation of `Fig01`–`Fig16`, companions, supplementary plots (PNG + PDF), and pure-NumPy marching tetrahedra |
+> **Note on `paper.pdf` and Licensing:** The publisher PDF (`paper.pdf`) is preserved locally for reference and excluded via [`.gitignore`](.gitignore) from public repository uploads because copyright/redistribution permission from Elsevier is not assumed. No software license file has been added; consult the repository owner before redistributing.
 
 ---
 
-## Python Version, Pinned Dependencies & Clean-Room Rule
+## Supported Python Version & Clean Installation
 
-- **Verified Python runtime:** `Python 3.14.6` (`requires-python >= 3.11`).
-- **Core runtime & test dependencies (`requirements.txt`):**
-  - `numpy==2.5.3`
-  - `scipy==1.18.1` *(generic linear algebra, special functions, root finding, quadrature, and sparse operations only)*
-  - `matplotlib==3.11.2`
-  - `pytest==9.1.1`
-- **Verification-only dependencies (`requirements-dev.txt`):**
-  - `sympy==1.14.0` (`mpmath==1.3.0`) — permitted **only** in symbolic verification tests/audits, never imported in `src/fractional_cable/` or `scripts/`.
-- **Clean-room rule:** No third-party packages implementing BDF2, WSGD, fractional PDE solvers, LGL differentiation matrices, spectral collocation, finite block methods, mapped Laplacians, or external 3D isosurface meshing (`skimage`, `pyvista`, `vtk`, `mpl_toolkits`). Enforced automatically by AST import scans in `tests/test_milestone0_contract.py`, `tests/test_m3_integration.py`, and `tests/test_figures_export.py`.
+- **Verified Python Version:** `Python 3.14.6` (`requires-python >= 3.11`).
+- **Pinned Dependencies:** `numpy==2.5.3`, `scipy==1.18.1`, `matplotlib==3.11.2`, `pytest==9.1.1`, `sympy==1.14.0`, `mpmath==1.3.0`.
 
----
-
-## Calibrated vs. `BLOCKED` Reproduction Status
-
-Every result, domain, and figure is tagged with explicit provenance (`reports/decision_log.md`, `reports/deviations.md`, `reports/geometry_status.md`):
-
-| Scope | Paper Reference | Governance Tag | Status & Key Findings |
-|---|---|---|---|
-| **2D Rectangular** ($[0,1]^2$, $[0,\pi]^2$) | Tests 1–2 (**Tables 3, 4, 7**; Figs. 5, 6, 9) | `CALIBRATED_INFERENCE` (`calibrated_pass`) | All **36** primary rows match `paper.pdf` (`max_rel_diff <= 3.31e-05`) using calibrated defaults: $M+1$ descending LGL nodes/axis, $\frac{2}{b_k-a_k}$ scaling, $\Phi$ on LHS (`lhs_phi`) with $f_{\text{paper}}$, linear full-weight Step 1 (`DEV-02`), and plain RMS at $t=T$. Authors' own Step 1 code remains unconfirmed. |
-| **3D Rectangular** ($[0,1]^3$, $[0,\pi]^3$) | Tests 1–2 (**Tables 5, 6, 8**; Figs. 7, 8, 10) | `BLOCKED` (`blocked_unresolved`) | **36** primary rows run and export all 4 candidate norms (`rms`, `l2_lgl`, `l2_area_normalized`, `linf`) and $M$ vs. $M+1$ diagnostics, but exact reproduction is **`BLOCKED`** due to unresolved 3D discrete norm / temporal offset (`DEV-03`) and omitted $M$ in Figs. 7, 8, 10 right (`DEV-09`). |
-| **2D Nonrectangular** ($\Omega_1$–$\Omega_4$) | Test 3 (**Tables 9–12**; Figs. 11–14) | `BLOCKED` (`reconstructed_blocked`) | **24** primary rows run on documented reconstructions (`configs/reconstructed_geometries.json`). Exact reproduction is **`BLOCKED`**: `paper.pdf` omits block counts, seed points, algebraic interface coupling (`DEV-06`), FBM discrete norm, and Table 9 `CPU(s)` group ownership (`DEV-09`). |
-| **3D Nonrectangular** ($\Omega_5$–$\Omega_6$) | Test 4 (**Tables 13–14**; Figs. 15–16) | `BLOCKED` (`reconstructed_blocked`) | **24** primary rows run. Exact reproduction is **`BLOCKED`**: missing block topologies/seeds/coupling/norms, unstated Fig. 15/16 $M$, and **`DEV-04`** contradiction on $\Omega_5$ (Sec. 3.4/Fig. 4 solid $0 \le r \le 1$ vs. Fig. 15 hollow $1 \le r^2 \le 2$). Both `omega5_solid_stated` (`Fig15b`) and `omega5_hollow_fig15_inferred` (`Fig15`) are computed and plotted. |
-| **Separate Convergence & Diagnostics** | Requirement R3 & `DEV-01`–`DEV-07` | `exact_paper` / Diagnostic | **10** separate temporal-only ($O(\tau^2)$ confirmed) and spatial-only studies (`FigS1`, `FigS2`) + **59** diagnostic runs (`133` rows) verifying continuous residuals for both LHS and RHS $\Phi$ conventions (`FigS3`). |
-
-*Workstation feasibility note (`D-007`):* `omega6_7block_cubed_sphere` runs cleanly at $M=5$ (`1,512` DOFs) and $M=10$ (`9,317` DOFs; `Fig16b_omega6_7block_M10`); $M=15, 20$ (`28,672` / `64,827` DOFs, `>25 GB` dense LU) are omitted cleanly while `omega6_single_block_inferred` runs across full $M=5, 10, 15, 20$.
-
----
-
-## Clean-Environment Setup & Reproduction Commands
-
-### 1. Environment Setup (Fresh Virtualenv or Provisioned Local Python 3.14.6)
-
-To create an isolated clean environment from scratch (requires Python 3.14.6 / `>=3.11`):
-
+### Windows PowerShell
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-python -m pip install -e . --no-build-isolation --no-deps
+python -m pip install -r requirements-dev.txt "setuptools>=68"
+python -m pip install --no-build-isolation --no-deps -e .
+python -m pip check
 ```
 
-*(If running in an already-provisioned environment with pinned dependencies installed, run `python -m pip install -e . --no-build-isolation --no-deps` or invoke scripts directly—all `scripts/*.py` prepend `src/` automatically.)*
-
-### 2. Full Test Suite (`126` Tests, Zero Skipped/Mocked)
-
-```powershell
-python -B -m pytest -p no:cacheprovider -v tests/
+### Linux / macOS
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt "setuptools>=68"
+python -m pip install --no-build-isolation --no-deps -e .
+python -m pip check
 ```
-
-Expected result: `126 passed` (`0` failed, `0` skipped). Run individual contract or module tests quickly, e.g.:
-
-```powershell
-python -B -m pytest -p no:cacheprovider -v tests/test_milestone0_contract.py tests/test_figures_export.py
-```
-
-### 3. Fast Clean-Environment Verification (Isolated Temp Directories — Does Not Overwrite Committed Artifacts)
-
-Use `--output-dir`, `--results-dir`, `--figures-dir`, `--log-dir`, and `--only` to verify live execution cleanly in a temporary directory without mutating `results/`, `figures/`, or `logs/`:
-
-```powershell
-# 1) Fast subset of experiments + separate temporal convergence to a temporary directory
-python -B scripts/run_experiments.py `
-  --only T1_2D_T3_a01_b01,conv_t_2d_rect_t1 `
-  --skip-diagnostics `
-  --output-dir "$env:TEMP\fc_verify_results" `
-  --log-dir "$env:TEMP\fc_verify_logs"
-
-# 2) Regenerate representative figures from existing results/ into a temporary directory
-python -B scripts/generate_figures.py `
-  --results-dir results `
-  --figures-dir "$env:TEMP\fc_verify_figures" `
-  --log-dir "$env:TEMP\fc_verify_logs" `
-  --only Fig01,Fig05,Fig11,Fig15,Fig16,FigS3_forcing_diagnostics
-
-# 3) Or regenerate all 21 figures (43 files) from existing results/ into a temporary directory (~45s)
-python -B scripts/generate_figures.py `
-  --results-dir results `
-  --figures-dir "$env:TEMP\fc_verify_figures" `
-  --log-dir "$env:TEMP\fc_verify_logs"
-
-# 4) Or run pytest + figure regeneration via the top-level orchestrator without re-running the 45-min PDE sweep
-python -B scripts/run_all.py `
-  --skip-experiments `
-  --results-dir results `
-  --figures-dir "$env:TEMP\fc_verify_figures" `
-  --log-dir "$env:TEMP\fc_verify_logs"
-```
-
-*(Remove `$env:TEMP\fc_verify_*` after verification.)*
-
-### 4. Full End-to-End Reproduction (`pytest` -> All Experiments -> All Figures)
-
-To regenerate the entire repository from scratch (runs all `126` tests, all `30` primary manifest configurations + `59` diagnostics + `10` convergence studies, and all `21` figures / `43` figure files):
-
-```powershell
-python -B scripts/run_all.py
-```
-
-Equivalent standalone steps:
-
-```powershell
-python -B -m pytest -p no:cacheprovider -v tests/
-python -B scripts/run_experiments.py --output-dir results --log-dir logs
-python -B scripts/generate_figures.py --results-dir results --figures-dir figures --log-dir logs
-```
-
-*Expected runtime on an Intel Core i5-14400F (16 logical CPUs, 31.8 GB RAM):* `pytest` `~2–3 min`, `run_experiments.py` `~45 min` (`2694.28s` logged in `logs/latest_experiments.log`), `generate_figures.py` `~45s` (`44.82s` logged in `logs/latest_figures.log`).
 
 ---
 
-## Generated Artifacts Overview
+## Running Automated Tests, Experiments, and Figure Generation
 
-- **`results/` (`19` top-level files + `27` `.npz` files in `results/fields/`):**
-  - `table_03.csv`..`table_14.csv` and `paper_tables_summary.{csv,json}` (`120` primary $N=M$ rows across Tests 1–4)
-  - `diagnostics_summary.{csv,json}` (`133` diagnostic rows covering `DEV-01`, `DEV-02`, `DEV-03`, `DEV-04`, `DEV-07`, and coupling/topology variants)
-  - `convergence_temporal.csv`, `convergence_spatial.csv`, and `convergence_studies.json` (`22` temporal + `30` spatial rows across 2D/3D rectangular and nonrectangular domains)
-  - `results/fields/*.npz` (`27` solution/coordinate/block-ID snapshots)
-- **`figures/` (`43` files):**
-  - `Fig01`–`Fig16` (`.png` at 300 DPI + vector `.pdf`, `32` files)
-  - `Fig15b_omega5_solid_stated.{png,pdf}` ($\Omega_5$ solid-vs-hollow contradiction companion) and `Fig16b_omega6_7block_M10.{png,pdf}` (7-block cubed-sphere companion)
-  - `FigS1_temporal_convergence.{png,pdf}`, `FigS2_spatial_convergence.{png,pdf}`, and `FigS3_forcing_diagnostics.{png,pdf}`
-  - `figures_manifest_report.json` (provenance, source paths, and exact `plotted_stats` per figure)
-- **`reports/`:**
-  - `decision_log.md` (`D-001`–`D-008`), `deviations.md` (`DEV-01`–`DEV-10`), `geometry_status.md`, and `milestone_0_progress.md`–`milestone_5_progress.md`
+### 1. Run the Full Automated Test Suite (`126` Tests)
+```powershell
+python -B -m pytest -p no:cacheprovider -v tests/
+```
+Expected result: `126 passed` (`0` failed, `0` skipped) in `~70 s`.
+
+### 2. Run Numerical Experiments
+To run a fast verification subset (~45 s) into an isolated directory without overwriting committed `results/`:
+```powershell
+python -B scripts/run_experiments.py `
+  --only T1_2D_T3_a05_b05,T2_2D_T7_a03_b03,T3_2D_Omega2_T10_a05_b05,T1_3D_T5_a05_b05,conv_t_2d_rect_t1,conv_t_3d_rect_t1,conv_p_3d_rect_t1 `
+  --skip-diagnostics `
+  --output-dir results_verify `
+  --log-dir logs_verify
+```
+
+To regenerate all `305` solver records (`120` primary table rows + `133` diagnostic rows + `52` decoupled temporal/spatial convergence rows, ~45 min wall time):
+```powershell
+python -B scripts/run_experiments.py --output-dir results --log-dir logs
+```
+
+### 3. Regenerate All 21 Figures (`42` PNG/PDF Files + JSON Manifest)
+```powershell
+# Into a clean verification folder (~36 s):
+python -B scripts/generate_figures.py --results-dir results --figures-dir figures_verify --log-dir logs_verify
+
+# Or update figures/ in place:
+python -B scripts/generate_figures.py --results-dir results --figures-dir figures --log-dir logs
+```
+
+---
+
+## Where to Find Numerical Results & GitHub File-Size Summary
+
+- **Per-table CSVs (`Tables 3–14`):** [`results/table_03.csv`](results/table_03.csv) through [`results/table_14.csv`](results/table_14.csv), consolidated in [`results/paper_tables_summary.csv`](results/paper_tables_summary.csv) and [`results/paper_tables_summary.json`](results/paper_tables_summary.json).
+- **Diagnostic Ablations (`133` rows):** [`results/diagnostics_summary.csv`](results/diagnostics_summary.csv) and [`results/diagnostics_summary.json`](results/diagnostics_summary.json).
+- **Decoupled Convergence Studies (`52` rows):** [`results/convergence_temporal.csv`](results/convergence_temporal.csv), [`results/convergence_spatial.csv`](results/convergence_spatial.csv), and [`results/convergence_studies.json`](results/convergence_studies.json).
+- **Raw 2D/3D Solution Snapshots (`27` files):** [`results/fields/`](results/fields/) (`*.npz`, `3.50 MB` total).
+- **Repository Size Check for GitHub:** Across all tracked source, config, test, result, figure, log, and report files (excluding `paper.pdf`, virtual environments, and caches), the entire repository totals **`~26.9 MB` across `151` files**, and the single largest tracked file is [`figures/Fig07.pdf`](figures/Fig07.pdf) (`2.18 MB`)—well below GitHub's `50 MB` warning and `100 MB` file limits. All raw `.npz` numerical archives and vector/raster figures can be committed directly without Git LFS or file truncation.
+
+---
+
+## Known Limitations and Blocked Exact-Reproduction Cases
+
+| Benchmark Scope | Status | Summary of Findings & Limitations |
+| :--- | :--- | :--- |
+| **Tables 3, 4, 7** (2D Rectangular, Figs. 5, 6, 9) | **`calibrated_pass`** | **36 / 36 rows match published tables** (`max_rel_diff <= 3.31e-5`) using plain nodal RMS, `lhs_phi` (`ERR-A01`), and `linear_full_weight` Step 1 (`ERR-B01`). |
+| **Decoupled Temporal & Spatial Studies** (`FigS1`, `FigS2`) | **Verified** | Independently confirms $\mathcal{O}(\tau^2)$ temporal convergence (`CO ~ 1.97–2.04`) and exponential spectral spatial $p$-convergence. |
+| **Tables 5, 6, 8** (3D Rectangular, Figs. 7, 8, 10) | **`blocked_unresolved`** | Clean $\mathcal{O}(\tau^2)$ convergence achieved, but exact matching of the published `"L^2 error"` numbers is **blocked** by an unspecified 3D discrete norm / node-count convention in the paper (`ERR-E01`). |
+| **Tables 9–14** ($\Omega_1$–$\Omega_6$ FBM, Figs. 11–16) | **`reconstructed_blocked`** | Clean $\mathcal{O}(\tau^2)$ convergence on documented reconstructions ([`configs/reconstructed_geometries.json`](configs/reconstructed_geometries.json)), including both hollow (`Fig15`) and solid (`Fig15b`) variants of $\Omega_5$ (`ERR-D04`) and 1-block (`Fig16`) vs. 7-block (`Fig16b`) variants of $\Omega_6$; exact matching is **blocked** because the paper omits seed points, block counts, and interface equations (`ERR-D03`). |
+| **7-Block $\Omega_6$ Companion at $M=15, 20$** | **Workstation Limit** | `omega6_7block_cubed_sphere` is solved at $M=5$ (`1,512` DOFs) and $M=10$ (`9,317` DOFs); $M=15, 20$ (`28,672` / `64,827` DOFs) exceed workstation direct-LU memory budgets and are omitted cleanly. |

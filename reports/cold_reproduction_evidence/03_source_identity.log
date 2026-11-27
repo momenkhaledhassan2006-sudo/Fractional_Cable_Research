@@ -1,0 +1,27 @@
+﻿### 2026-11-27T23:49:13.2788509+02:00 .\.venv\Scripts\python.exe -B 03_source_identity.py d:\Fractional_Cable_Research .
+original input files: 57 | workspace input files: 57
+missing in workspace: []
+extra in workspace:   []
+content mismatches:   []
+  833E05735E2F41F1  configs/convergence_studies.json
+  BAC469206269F674  configs/experiments_paper.json
+  7EE2541D7D2C16D1  configs/reconstructed_geometries.json
+  4BB766CA185339AA  scripts/generate_figures.py
+  19B3FC5BF4B2748B  scripts/run_all.py
+  437E6A168AA0EEFF  scripts/run_experiments.py
+  2E4785A212D72EB1  src/fractional_cable/__init__.py
+  A6BD8B8BB25F7AEA  src/fractional_cable/bdf2.py
+  027FD1FFB6672875  src/fractional_cable/experiments.py
+  C6EB337854AA5417  src/fractional_cable/fbm_2d.py
+  1F730A5541CC567F  src/fractional_cable/fbm_3d.py
+  304080DAAC5877FE  src/fractional_cable/figures_export.py
+  27CC2879BC81C90D  src/fractional_cable/lgl.py
+  1C257F1467EE724C  src/fractional_cable/manufactured.py
+  75603A93CA911AE2  src/fractional_cable/metrics.py
+  639D18AFAE04DCF0  src/fractional_cable/rectangular.py
+  A571B3DBEB7C846B  src/fractional_cable/solver.py
+  05E06A8FF933E2A0  src/fractional_cable/types.py
+  CB9E9639EDEFC2CF  src/fractional_cable/wsgd.py
+pre-run generated outputs present in workspace (npz/png or anything in results|figures|logs): []
+SOURCE_IDENTITY: PASS
+exit=0

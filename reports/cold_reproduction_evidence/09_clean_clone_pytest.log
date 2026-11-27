@@ -1,0 +1,156 @@
+﻿### TEST A: Clean GitHub clone (151 publishable files; paper.pdf excluded per .gitignore; committed results/ & figures/ present)
+### CMD: .\.venv\Scripts\python.exe -B -m pytest -p no:cacheprovider -v tests/
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.1.1, pluggy-1.7.0 -- D:\Fractional_Cable_Research\tmp\cold_reproduction\clean_clone\.venv\Scripts\python.exe
+rootdir: D:\Fractional_Cable_Research\tmp\cold_reproduction\clean_clone
+configfile: pyproject.toml
+collecting ... collected 126 items
+
+tests/test_bdf2_wsgd.py::test_gl_and_wsgd_weights_exact_recurrence_and_sum_to_zero[0.1] PASSED [  0%]
+tests/test_bdf2_wsgd.py::test_gl_and_wsgd_weights_exact_recurrence_and_sum_to_zero[0.5] PASSED [  1%]
+tests/test_bdf2_wsgd.py::test_gl_and_wsgd_weights_exact_recurrence_and_sum_to_zero[0.9] PASSED [  2%]
+tests/test_bdf2_wsgd.py::test_wsgd_fourier_symbol_and_bdf2_limit PASSED  [  3%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[2.5-0.1] PASSED [  3%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[2.5-0.5] PASSED [  4%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[2.5-0.9] PASSED [  5%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[3.0-0.1] PASSED [  6%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[3.0-0.5] PASSED [  7%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[3.0-0.9] PASSED [  7%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[3.25-0.1] PASSED [  8%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[3.25-0.5] PASSED [  9%]
+tests/test_bdf2_wsgd.py::test_wsgd_second_order_convergence_on_monomials[3.25-0.9] PASSED [ 10%]
+tests/test_bdf2_wsgd.py::test_wsgd_toeplitz_convolution_positivity_lemma3 PASSED [ 11%]
+tests/test_bdf2_wsgd.py::test_wsgd_history_convolution_exact_indexing_and_bounds PASSED [ 11%]
+tests/test_bdf2_wsgd.py::test_bdf2_exactness_on_quadratics PASSED        [ 12%]
+tests/test_bdf2_wsgd.py::test_bdf2_wsgd_scalar_cable_ode_second_order_convergence[0.1-0.5] PASSED [ 13%]
+tests/test_bdf2_wsgd.py::test_bdf2_wsgd_scalar_cable_ode_second_order_convergence[0.5-0.5] PASSED [ 14%]
+tests/test_bdf2_wsgd.py::test_bdf2_wsgd_scalar_cable_ode_second_order_convergence[0.9-0.2] PASSED [ 15%]
+tests/test_bdf2_wsgd.py::test_step1_schemes_distinct_and_separate_from_bdf2 PASSED [ 15%]
+tests/test_bdf2_wsgd.py::test_sparse_and_dense_bdf2_and_step1_parity PASSED [ 16%]
+tests/test_experiments.py::test_solver_precondensed_gmres_newton_exact_parity_with_direct_lu[rect2d_gmres] PASSED [ 17%]
+tests/test_experiments.py::test_solver_precondensed_gmres_newton_exact_parity_with_direct_lu[rect3d_gmres] PASSED [ 18%]
+tests/test_experiments.py::test_solver_precondensed_gmres_newton_exact_parity_with_direct_lu[fbm2d_omega1_gmres] PASSED [ 19%]
+tests/test_experiments.py::test_experiment_configs_completeness_and_schema PASSED [ 19%]
+tests/test_experiments.py::test_run_single_experiment_2d_3d_fbm_and_continuous_residuals PASSED [ 20%]
+tests/test_experiments.py::test_run_experiment_suite_end_to_end_outputs PASSED [ 21%]
+tests/test_fbm_2d.py::test_shape_functions_2d_partition_kronecker_sympy_and_completeness PASSED [ 22%]
+tests/test_fbm_2d.py::test_single_block_affine_and_curved_differentiation_and_jacobian_validation PASSED [ 23%]
+tests/test_fbm_2d.py::test_domain_2d_presets_jacobian_area_and_interfaces[omega1-default_reconstructed-4-3.0-1e-12] PASSED [ 23%]
+tests/test_fbm_2d.py::test_domain_2d_presets_jacobian_area_and_interfaces[omega1-single_block-1-3.0-1e-12] PASSED [ 24%]
+tests/test_fbm_2d.py::test_domain_2d_presets_jacobian_area_and_interfaces[omega2-default_reconstructed-2-1.884319769668-1e-11] PASSED [ 25%]
+tests/test_fbm_2d.py::test_domain_2d_presets_jacobian_area_and_interfaces[omega2-single_block-1-1.884319769668-1e-11] PASSED [ 26%]
+tests/test_fbm_2d.py::test_domain_2d_presets_jacobian_area_and_interfaces[omega3-default_reconstructed-3-0.75-1e-12] PASSED [ 26%]
+tests/test_fbm_2d.py::test_domain_2d_presets_jacobian_area_and_interfaces[omega4-default_reconstructed-8-3.141592653589793-0.003] PASSED [ 27%]
+tests/test_fbm_2d.py::test_domain_2d_presets_jacobian_area_and_interfaces[omega4-8_block_octant-8-3.141592653589793-0.003] PASSED [ 28%]
+tests/test_fbm_2d.py::test_domain_2d_presets_jacobian_area_and_interfaces[omega4-4_block_quadrant-4-3.141592653589793-0.04] PASSED [ 29%]
+tests/test_fbm_2d.py::test_multiblock_dense_sparse_parity_and_validation PASSED [ 30%]
+tests/test_fbm_2d.py::test_omega3_fbm_2d_test3_convergence_and_omega1_omega2_omega4_solve PASSED [ 30%]
+tests/test_fbm_3d.py::test_reference_seeds_3d_matches_fig1 PASSED        [ 31%]
+tests/test_fbm_3d.py::test_shape_functions_3d_properties_and_sympy_derivatives PASSED [ 32%]
+tests/test_fbm_3d.py::test_shape_functions_3d_validation PASSED          [ 33%]
+tests/test_fbm_3d.py::test_single_block_affine_matches_rectangular_and_sparse_dense_parity PASSED [ 34%]
+tests/test_fbm_3d.py::test_single_block_curved_cofactor_identity_and_polynomial_exactness PASSED [ 34%]
+tests/test_fbm_3d.py::test_single_block_rejects_inverted_and_singular_blocks PASSED [ 35%]
+tests/test_fbm_3d.py::test_single_block_curved_spectral_convergence PASSED [ 36%]
+tests/test_fbm_3d.py::test_presets_omega6_single_block_positive_jacobian_and_bbox PASSED [ 37%]
+tests/test_fbm_3d.py::test_all_3d_presets_jacobian_volume_and_provenance[omega5_solid_stated] PASSED [ 38%]
+tests/test_fbm_3d.py::test_all_3d_presets_jacobian_volume_and_provenance[omega5_hollow_fig15_inferred] PASSED [ 38%]
+tests/test_fbm_3d.py::test_all_3d_presets_jacobian_volume_and_provenance[omega6_single_block_inferred] PASSED [ 39%]
+tests/test_fbm_3d.py::test_all_3d_presets_jacobian_volume_and_provenance[omega6_7block_cubed_sphere] PASSED [ 40%]
+tests/test_fbm_3d.py::test_omega6_7block_higher_fidelity_than_single_block PASSED [ 41%]
+tests/test_fbm_3d.py::test_multiblock_interface_pairing_normals_boundary_and_junctions PASSED [ 42%]
+tests/test_fbm_3d.py::test_multiblock_dense_sparse_parity_and_validation PASSED [ 42%]
+tests/test_fbm_3d.py::test_multiblock_3d_end_to_end_pde_solve_smoke PASSED [ 43%]
+tests/test_figures_export.py::test_figures_export_clean_room_ast_and_no_hardcoded_benchmarks PASSED [ 44%]
+tests/test_figures_export.py::test_marching_tetrahedra_isosurface_sphere_accuracy PASSED [ 45%]
+tests/test_figures_export.py::test_generate_schematics_and_representative_computed_figures_to_tmp PASSED [ 46%]
+tests/test_figures_export.py::test_all_16_generated_figures_and_manifest_present_on_disk PASSED [ 46%]
+tests/test_lgl_rectangular.py::test_lgl_nodes_descending_symmetry_weights_and_quadrature_exactness[1] PASSED [ 47%]
+tests/test_lgl_rectangular.py::test_lgl_nodes_descending_symmetry_weights_and_quadrature_exactness[2] PASSED [ 48%]
+tests/test_lgl_rectangular.py::test_lgl_nodes_descending_symmetry_weights_and_quadrature_exactness[3] PASSED [ 49%]
+tests/test_lgl_rectangular.py::test_lgl_nodes_descending_symmetry_weights_and_quadrature_exactness[4] PASSED [ 50%]
+tests/test_lgl_rectangular.py::test_lgl_nodes_descending_symmetry_weights_and_quadrature_exactness[6] PASSED [ 50%]
+tests/test_lgl_rectangular.py::test_lgl_nodes_descending_symmetry_weights_and_quadrature_exactness[8] PASSED [ 51%]
+tests/test_lgl_rectangular.py::test_lgl_nodes_descending_symmetry_weights_and_quadrature_exactness[16] PASSED [ 52%]
+tests/test_lgl_rectangular.py::test_lgl_nodes_descending_symmetry_weights_and_quadrature_exactness[32] PASSED [ 53%]
+tests/test_lgl_rectangular.py::test_lgl_closed_form_small_degrees_and_validation PASSED [ 53%]
+tests/test_lgl_rectangular.py::test_legendre_diff_matrix_def21_and_polynomial_exactness[1] PASSED [ 54%]
+tests/test_lgl_rectangular.py::test_legendre_diff_matrix_def21_and_polynomial_exactness[2] PASSED [ 55%]
+tests/test_lgl_rectangular.py::test_legendre_diff_matrix_def21_and_polynomial_exactness[4] PASSED [ 56%]
+tests/test_lgl_rectangular.py::test_legendre_diff_matrix_def21_and_polynomial_exactness[8] PASSED [ 57%]
+tests/test_lgl_rectangular.py::test_legendre_diff_matrix_def21_and_polynomial_exactness[16] PASSED [ 57%]
+tests/test_lgl_rectangular.py::test_legendre_diff_matrix_def21_and_polynomial_exactness[32] PASSED [ 58%]
+tests/test_lgl_rectangular.py::test_legendre_diff_matrix_validation_and_conditioning_scaling PASSED [ 59%]
+tests/test_lgl_rectangular.py::test_rectangular_2d_coordinate_layout_boundary_and_quadrature PASSED [ 60%]
+tests/test_lgl_rectangular.py::test_rectangular_3d_coordinate_layout_boundary_and_diagnostic_node_count PASSED [ 61%]
+tests/test_lgl_rectangular.py::test_rectangular_2d_spectral_derivatives_and_laplacian_accuracy[bounds0-16] PASSED [ 61%]
+tests/test_lgl_rectangular.py::test_rectangular_2d_spectral_derivatives_and_laplacian_accuracy[bounds1-16] PASSED [ 62%]
+tests/test_lgl_rectangular.py::test_rectangular_3d_spectral_derivatives_laplacian_and_quadrature[bounds0-12] PASSED [ 63%]
+tests/test_lgl_rectangular.py::test_rectangular_3d_spectral_derivatives_laplacian_and_quadrature[bounds1-16] PASSED [ 64%]
+tests/test_lgl_rectangular.py::test_rectangular_dense_vs_sparse_parity[bounds0] PASSED [ 65%]
+tests/test_lgl_rectangular.py::test_rectangular_dense_vs_sparse_parity[bounds1] PASSED [ 65%]
+tests/test_lgl_rectangular.py::test_proposition_1_non_symmetry_and_positivity_m6 PASSED [ 66%]
+tests/test_lgl_rectangular.py::test_rectangular_input_validation PASSED  [ 67%]
+tests/test_m3_integration.py::test_package_exports_fbm_2d_and_fbm_3d_public_apis PASSED [ 68%]
+tests/test_m3_integration.py::test_reconstructed_geometries_json_exists_and_matches_2d_presets PASSED [ 69%]
+tests/test_m3_integration.py::test_reconstructed_geometries_json_matches_3d_presets PASSED [ 69%]
+tests/test_m3_integration.py::test_geometry_status_report_and_workspace_governance PASSED [ 70%]
+tests/test_manufactured.py::test_symbolic_exact_solutions_rl_derivatives_laplacians_and_residuals[test1_2d-alpha_rat0-beta_rat0] PASSED [ 71%]
+tests/test_manufactured.py::test_symbolic_exact_solutions_rl_derivatives_laplacians_and_residuals[test1_3d-alpha_rat1-beta_rat1] PASSED [ 72%]
+tests/test_manufactured.py::test_symbolic_exact_solutions_rl_derivatives_laplacians_and_residuals[test2_2d-alpha_rat2-beta_rat2] PASSED [ 73%]
+tests/test_manufactured.py::test_symbolic_exact_solutions_rl_derivatives_laplacians_and_residuals[test2_3d-alpha_rat3-beta_rat3] PASSED [ 73%]
+tests/test_manufactured.py::test_symbolic_exact_solutions_rl_derivatives_laplacians_and_residuals[test3_2d-alpha_rat4-beta_rat4] PASSED [ 74%]
+tests/test_manufactured.py::test_symbolic_exact_solutions_rl_derivatives_laplacians_and_residuals[test4_3d-alpha_rat5-beta_rat5] PASSED [ 75%]
+tests/test_manufactured.py::test_test4_laplacian_and_printed_coefficients_exact PASSED [ 76%]
+tests/test_manufactured.py::test_t_zero_behavior_and_input_validation PASSED [ 76%]
+tests/test_metrics_export.py::test_public_exports_present PASSED         [ 77%]
+tests/test_metrics_export.py::test_compute_error_metrics_2d_rectangular_and_exact_l2_integral PASSED [ 78%]
+tests/test_metrics_export.py::test_compute_error_metrics_3d_rectangular_and_constant_error_identity PASSED [ 79%]
+tests/test_metrics_export.py::test_compute_error_metrics_without_jacobian_det_and_validation PASSED [ 80%]
+tests/test_metrics_export.py::test_compute_convergence_orders_exact_and_validation PASSED [ 80%]
+tests/test_milestone0_contract.py::test_reference_files_present FAILED   [ 81%]
+tests/test_milestone0_contract.py::test_governance_logs_and_packaging_files_present PASSED [ 82%]
+tests/test_milestone0_contract.py::test_clean_import_without_sympy_or_prohibited_packages PASSED [ 83%]
+tests/test_milestone0_contract.py::test_python_and_core_dependency_versions PASSED [ 84%]
+tests/test_milestone0_contract.py::test_matrix_like_supports_dense_and_scipy_sparse PASSED [ 84%]
+tests/test_milestone0_contract.py::test_locked_dataclasses_instantiate_with_expected_defaults PASSED [ 85%]
+tests/test_solver_2d_calibration.py::test_table3_test1_2d_equal_orders_calibration[0.1-0.1-expected_rms0-expected_co0] PASSED [ 86%]
+tests/test_solver_2d_calibration.py::test_table3_test1_2d_equal_orders_calibration[0.5-0.5-expected_rms1-expected_co1] PASSED [ 87%]
+tests/test_solver_2d_calibration.py::test_table3_test1_2d_equal_orders_calibration[0.9-0.9-expected_rms2-expected_co2] PASSED [ 88%]
+tests/test_solver_2d_calibration.py::test_table4_test1_2d_unequal_orders_calibration[0.1-0.3-expected_rms0-expected_co0] PASSED [ 88%]
+tests/test_solver_2d_calibration.py::test_table4_test1_2d_unequal_orders_calibration[0.9-0.5-expected_rms1-expected_co1] PASSED [ 89%]
+tests/test_solver_2d_calibration.py::test_table4_test1_2d_unequal_orders_calibration[0.4-0.8-expected_rms2-expected_co2] PASSED [ 90%]
+tests/test_solver_2d_calibration.py::test_table7_test2_2d_nonlinear_calibration[0.3-0.3-expected_rms0-expected_co0] PASSED [ 91%]
+tests/test_solver_2d_calibration.py::test_table7_test2_2d_nonlinear_calibration[0.6-0.6-expected_rms1-expected_co1] PASSED [ 92%]
+tests/test_solver_2d_calibration.py::test_table7_test2_2d_nonlinear_calibration[0.9-0.9-expected_rms2-expected_co2] PASSED [ 92%]
+tests/test_solver_2d_calibration.py::test_diagnostic_step1_and_rhs_phi_variants PASSED [ 93%]
+tests/test_solver_2d_calibration.py::test_dense_vs_sparse_solver_parity_2d_and_3d[test1_2d-bounds0-6] PASSED [ 94%]
+tests/test_solver_2d_calibration.py::test_dense_vs_sparse_solver_parity_2d_and_3d[test2_2d-bounds1-6] PASSED [ 95%]
+tests/test_solver_2d_calibration.py::test_dense_vs_sparse_solver_parity_2d_and_3d[test1_3d-bounds2-4] PASSED [ 96%]
+tests/test_solver_2d_calibration.py::test_dense_vs_sparse_solver_parity_2d_and_3d[test2_3d-bounds3-4] PASSED [ 96%]
+tests/test_solver_2d_calibration.py::test_multiblock_c0_value_normal_flux_and_corner_junction[False] PASSED [ 97%]
+tests/test_solver_2d_calibration.py::test_multiblock_c0_value_normal_flux_and_corner_junction[True] PASSED [ 98%]
+tests/test_solver_2d_calibration.py::test_decoupled_exact_dirichlet_and_solver_validation PASSED [ 99%]
+tests/test_solver_2d_calibration.py::test_open_4_node_junction_chain_and_boundary_mask_validation PASSED [100%]
+
+================================== FAILURES ===================================
+________________________ test_reference_files_present _________________________
+
+    def test_reference_files_present() -> None:
+>       assert (REPO_ROOT / "paper.pdf").is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = (WindowsPath('D:/Fractional_Cable_Research/tmp/cold_reproduction/clean_clone') / 'paper.pdf').is_file
+
+tests\test_milestone0_contract.py:48: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_milestone0_contract.py::test_reference_files_present - Asse...
+================== 1 failed, 125 passed in 167.83s (0:02:47) ==================
+### TEST A exit=1
+
+### TEST B: Same clean clone with previous generated outputs (results/, figures/, logs/) emptied
+files in results/figures/logs now: 0
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.1.1, pluggy-1.7.0 -- D:\Fractional_Cable_Research\tmp\cold_reproduction\clean_clone\.venv\Scripts\python.exe
+rootdir: D:\Fractional_Cable_Research\tmp\cold_reproduction\clean_clone
+configfile: pyproject.toml
