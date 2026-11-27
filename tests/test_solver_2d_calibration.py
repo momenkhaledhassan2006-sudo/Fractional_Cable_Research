@@ -492,3 +492,145 @@ def test_decoupled_exact_dirichlet_and_solver_validation() -> None:
         solve_fractional_cable(
             prob2d, op2d, n_steps=4, config=SolverConfig(newton_tol=0.0)
         )
+
+
+def test_open_4_node_junction_chain_and_boundary_mask_validation() -> None:
+    # 1. Direct adversarial open 4-node junction chain (0,1)-(2,3)-(0,2) without closing (1,3)
+    coords4 = np.zeros((4, 2), dtype=np.float64)
+    grad_x = np.diag([1.0, 2.0, 3.0, 4.0])
+    grad_y = np.diag([0.5, -0.5, 0.25, -0.25])
+    chain_pairs = (
+        InterfacePair(
+            node_a=np.array([0], dtype=np.int64),
+            node_b=np.array([1], dtype=np.int64),
+            normal=np.array([[1.0, 0.0]], dtype=np.float64),
+            is_junction=np.array([True], dtype=np.bool_),
+        ),
+        InterfacePair(
+            node_a=np.array([2], dtype=np.int64),
+            node_b=np.array([3], dtype=np.int64),
+            normal=np.array([[1.0, 0.0]], dtype=np.float64),
+            is_junction=np.array([True], dtype=np.bool_),
+        ),
+        InterfacePair(
+            node_a=np.array([0], dtype=np.int64),
+            node_b=np.array([2], dtype=np.int64),
+            normal=np.array([[0.0, 1.0]], dtype=np.float64),
+            is_junction=np.array([True], dtype=np.bool_),
+        ),
+    )
+    op_chain = SpatialOperator(
+        name="open_4_node_chain",
+        dim=2,
+        degree=1,
+        n_nodes_per_axis=2,
+        coords=coords4,
+        laplacian=np.eye(4, dtype=np.float64),
+        grad_mats=(grad_x, grad_y),
+        boundary_mask=np.zeros(4, dtype=np.bool_),
+        lgl_weights_nd=np.ones(4, dtype=np.float64),
+        jacobian_det=np.ones(4, dtype=np.float64),
+        block_ids=np.array([0, 1, 2, 3], dtype=np.int64),
+        block_shapes=((2, 2),) * 4,
+        interface=InterfaceSpec(mode="c0_value_and_normal_flux", pairs=chain_pairs),
+        geometry_status="reconstructed_blocked",
+        is_reconstructed=True,
+        provenance_note="Open 4-node junction chain regression test",
+    )
+    a_chain, rhs_chain = apply_dirichlet_and_interface_rows(
+        np.eye(4, dtype=np.float64),
+        np.zeros(4, dtype=np.float64),
+        op_chain,
+        np.zeros(4, dtype=np.float64),
+    )
+    a_dense = np.asarray(a_chain, dtype=np.float64)
+    value_count = 0
+    flux_count = 0
+    for row in a_dense:
+        nz = np.flatnonzero(np.abs(row) > 1e-14)
+        if nz.size == 2 and np.allclose(np.sort(row[nz]), [-1.0, 1.0]):
+            value_count += 1
+        else:
+            flux_count += 1
+    assert value_count == 3
+    assert flux_count == 1
+    assert rhs_chain.shape == (4,)
+    assert np.linalg.cond(a_dense) < 1e3
+
+    # 2. Full 2x2 PDE solve with open chain at (0.5, 0.5) (remove junction node from pair (1, 3))
+    op_full = _build_synthetic_2x2_multiblock_unit_square(
+        degree=6, mode="c0_value_and_normal_flux", use_sparse=False
+    )
+    assert op_full.interface is not None
+    p01, p23, p02, p13 = op_full.interface.pairs
+    keep_p13 = ~p13.is_junction | (
+        (np.abs(op_full.coords[p13.node_a, 0] - 0.5) > 1e-11)
+        | (np.abs(op_full.coords[p13.node_a, 1] - 0.5) > 1e-11)
+    )
+    p13_open = InterfacePair(
+        node_a=p13.node_a[keep_p13],
+        node_b=p13.node_b[keep_p13],
+        normal=p13.normal[keep_p13],
+        is_junction=p13.is_junction[keep_p13],
+    )
+    op_open_2x2 = SpatialOperator(
+        name="rect_2x2_open_chain",
+        dim=op_full.dim,
+        degree=op_full.degree,
+        n_nodes_per_axis=op_full.n_nodes_per_axis,
+        coords=op_full.coords,
+        laplacian=op_full.laplacian,
+        grad_mats=op_full.grad_mats,
+        boundary_mask=op_full.boundary_mask,
+        lgl_weights_nd=op_full.lgl_weights_nd,
+        jacobian_det=op_full.jacobian_det,
+        block_ids=op_full.block_ids,
+        block_shapes=op_full.block_shapes,
+        interface=InterfaceSpec(mode="c0_value_and_normal_flux", pairs=(p01, p23, p02, p13_open)),
+        geometry_status=op_full.geometry_status,
+        is_reconstructed=op_full.is_reconstructed,
+        provenance_note=op_full.provenance_note,
+    )
+    j_nodes = np.flatnonzero(
+        (np.abs(op_open_2x2.coords[:, 0] - 0.5) < 1e-11)
+        & (np.abs(op_open_2x2.coords[:, 1] - 0.5) < 1e-11)
+    )
+    assert j_nodes.shape == (4,)
+    prob = get_problem_spec("test1_2d", 0.5, 0.5)
+    res = solve_fractional_cable(prob, op_open_2x2, n_steps=8)
+    j_vals = res.v_final[j_nodes]
+    assert np.max(np.abs(j_vals - j_vals[0])) < 1e-12
+    metrics = compute_error_metrics(prob.exact_fn(op_open_2x2.coords, prob.t_final), res.v_final, op_open_2x2)
+    assert metrics.rms < 2e-3
+
+    # 3. boundary_mask shape validation in apply_dirichlet_and_interface_rows & solve_fractional_cable
+    prob2d = get_problem_spec("test1_2d", 0.5, 0.5)
+    op2d = build_rectangular_operator([(0.0, 1.0), (0.0, 1.0)], degree=4)
+    n_dof = op2d.coords.shape[0]
+    bad_spatial = SpatialOperator(
+        name="bad_mask",
+        dim=op2d.dim,
+        degree=op2d.degree,
+        n_nodes_per_axis=op2d.n_nodes_per_axis,
+        coords=op2d.coords,
+        laplacian=op2d.laplacian,
+        grad_mats=op2d.grad_mats,
+        boundary_mask=np.zeros(n_dof - 1, dtype=np.bool_),
+        lgl_weights_nd=op2d.lgl_weights_nd,
+        jacobian_det=op2d.jacobian_det,
+        block_ids=op2d.block_ids,
+        block_shapes=op2d.block_shapes,
+        interface=None,
+        geometry_status="exact_paper",
+        is_reconstructed=False,
+        provenance_note="Invalid boundary_mask shape test",
+    )
+    with pytest.raises(ValueError, match="boundary_mask"):
+        apply_dirichlet_and_interface_rows(
+            np.eye(n_dof, dtype=np.float64),
+            np.zeros(n_dof, dtype=np.float64),
+            bad_spatial,
+            np.zeros(n_dof, dtype=np.float64),
+        )
+    with pytest.raises(ValueError, match="boundary_mask"):
+        solve_fractional_cable(prob2d, bad_spatial, n_steps=4)

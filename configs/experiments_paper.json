@@ -1,0 +1,4081 @@
+{
+  "schema_version": "1.0",
+  "source_manifest": "research/experiment_manifest.csv",
+  "feasibility_notes": [
+    "omega6_7block_cubed_sphere is run at M=5 (1,512 DOFs) and M=10 (9,317 DOFs); M=15 (28,672 DOFs, 14.2M nnz) and M=20 (64,827 DOFs, 61.4M nnz, >25 GB dense) are computationally infeasible for direct LU on standard workstations and omitted cleanly.",
+    "Table 9 prints one CPU(s) column under two (alpha, beta) groups; paper does not establish group ownership (DEV-09)."
+  ],
+  "paper_experiments": [
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_2D_T3_a01_b01",
+      "variant_id": "primary",
+      "table_ref": "Table 3",
+      "figure_ref": "None",
+      "test_id": "test1_2d",
+      "alpha": 0.1,
+      "beta": 0.1,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0019966,
+        0.00048453,
+        0.00011542,
+        2.7302e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        2.0429,
+        2.0697,
+        2.0798
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): deg M, M+1 nodes, plain RMS at t=T, default linear Step 1"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_2D_T3_a05_b05",
+      "variant_id": "primary",
+      "table_ref": "Table 3",
+      "figure_ref": "Figs. 5, 6",
+      "test_id": "test1_2d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0035267,
+        0.00084949,
+        0.00020709,
+        5.0697e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        2.0536,
+        2.0363,
+        2.0303
+      ],
+      "benchmark_cpu_seconds_note": "Not tabulated (plotted in Fig. 6 left; ~2.1 s at M=32)",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): deg M, M+1 nodes, plain RMS at t=T, default linear Step 1 (printed half-weight Step 1 fails: 1.51e-3 with f(tau/2), 1.96e-3 with avg f at M=4)",
+      "save_fields_for_degrees": [
+        32
+      ],
+      "field_keys": {
+        "32": "T1_2D_T3_a05_b05_M32"
+      }
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_2D_T3_a09_b09",
+      "variant_id": "primary",
+      "table_ref": "Table 3",
+      "figure_ref": "None",
+      "test_id": "test1_2d",
+      "alpha": 0.9,
+      "beta": 0.9,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0075133,
+        0.0019665,
+        0.00050525,
+        0.000128
+      ],
+      "benchmark_co_values": [
+        null,
+        1.9338,
+        1.9606,
+        1.9808
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): deg M, M+1 nodes, plain RMS at t=T, default linear Step 1"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_2D_T4_a01_b03",
+      "variant_id": "primary",
+      "table_ref": "Table 4",
+      "figure_ref": "None",
+      "test_id": "test1_2d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0011439,
+        0.00023856,
+        4.7996e-05,
+        9.3358e-06
+      ],
+      "benchmark_co_values": [
+        null,
+        2.2616,
+        2.3134,
+        2.3621
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): deg M, M+1 nodes, plain RMS at t=T, default linear Step 1 (note CO > 2)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_2D_T4_a09_b05",
+      "variant_id": "primary",
+      "table_ref": "Table 4",
+      "figure_ref": "None",
+      "test_id": "test1_2d",
+      "alpha": 0.9,
+      "beta": 0.5,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0077434,
+        0.002002,
+        0.00051189,
+        0.00012935
+      ],
+      "benchmark_co_values": [
+        null,
+        1.9515,
+        1.9676,
+        1.9846
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): deg M, M+1 nodes, plain RMS at t=T, default linear Step 1"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_2D_T4_a04_b08",
+      "variant_id": "primary",
+      "table_ref": "Table 4",
+      "figure_ref": "None",
+      "test_id": "test1_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0014367,
+        0.00027828,
+        5.7075e-05,
+        1.23e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        2.3682,
+        2.2856,
+        2.2142
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): deg M, M+1 nodes, plain RMS at t=T, default linear Step 1 (note CO > 2)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_3D_T5_a025_b025",
+      "variant_id": "primary",
+      "table_ref": "Table 5",
+      "figure_ref": "None",
+      "test_id": "test1_3d",
+      "alpha": 0.25,
+      "beta": 0.25,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.001037,
+        0.00034096,
+        0.00016156,
+        9.3221e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        1.6048,
+        1.8421,
+        1.9115
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates at M>=5 (M vs M+1 alone is not the cause); full/half Step 1 and M/M+1 give plain RMS in [8.24e-4, 1.15e-3] at M=5 (2D settings: 8.54e-4, 2.91e-4, 1.42e-4; LGL L2: 1.62e-3, 5.11e-4, 2.44e-4; p=2+(a+b)/2: 2.50e-4)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_3D_T5_a05_b05",
+      "variant_id": "primary",
+      "table_ref": "Table 5",
+      "figure_ref": "None",
+      "test_id": "test1_3d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.001095,
+        0.00035105,
+        0.00016991,
+        9.9845e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        1.6412,
+        1.7897,
+        1.8481
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates at M>=5 (M vs M+1 alone is not the cause); full/half Step 1 and M/M+1 give plain RMS in [1.23e-3, 1.75e-3] at M=5 (2D settings: 1.75e-3, 4.51e-4, 2.02e-4; LGL L2: 3.32e-3, 7.94e-4, 3.47e-4; p=2+(a+b)/2: 7.47e-4)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_3D_T5_a075_b075",
+      "variant_id": "primary",
+      "table_ref": "Table 5",
+      "figure_ref": "None",
+      "test_id": "test1_3d",
+      "alpha": 0.75,
+      "beta": 0.75,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0032726,
+        0.00094283,
+        0.00043941,
+        0.00025303
+      ],
+      "benchmark_co_values": [
+        null,
+        1.7954,
+        1.8829,
+        1.9186
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates at M>=5 (M vs M+1 alone is not the cause); under 2D settings plain RMS is 3.76e-3 (+15.0%), 1.01e-3 (+7.2%), 4.60e-4 (+4.8%), LGL L2 is 7.15e-3, 1.78e-3, 7.89e-4, and p=2+(a+b)/2 at M=5 gives 2.52e-3"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_3D_T6_a02_b08",
+      "variant_id": "primary",
+      "table_ref": "Table 6",
+      "figure_ref": "None",
+      "test_id": "test1_3d",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0034696,
+        0.0012018,
+        0.00058334,
+        0.00034156
+      ],
+      "benchmark_co_values": [
+        null,
+        1.5296,
+        1.7827,
+        1.8605
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates at M>=5; 3D conventions for Tables 5-6 unresolved (not reproduced)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_3D_T6_a07_b03",
+      "variant_id": "primary",
+      "table_ref": "Table 6",
+      "figure_ref": "None",
+      "test_id": "test1_3d",
+      "alpha": 0.7,
+      "beta": 0.3,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0047872,
+        0.0014261,
+        0.00066957,
+        0.00038679
+      ],
+      "benchmark_co_values": [
+        null,
+        1.7471,
+        1.8647,
+        1.9075
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates at M>=5; 3D conventions for Tables 5-6 unresolved (not reproduced)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T1_3D_T6_a06_b09",
+      "variant_id": "primary",
+      "table_ref": "Table 6",
+      "figure_ref": "Figs. 7, 8",
+      "test_id": "test1_3d",
+      "alpha": 0.6,
+      "beta": 0.9,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "N/A",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0010156,
+        0.00029903,
+        0.00014203,
+        8.2776e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        1.764,
+        1.8363,
+        1.8766
+      ],
+      "benchmark_cpu_seconds_note": "Not tabulated (plotted in Fig. 8 left; ~185 s at M=20)",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates at M>=5; 3D conventions for Tables 5-6 unresolved (not reproduced); right-panel M for Figs. 7-8 unstated",
+      "save_fields_for_degrees": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "field_key_prefix": "T1_3D_T6_a06_b09"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T2_2D_T7_a03_b03",
+      "variant_id": "primary",
+      "table_ref": "Table 7",
+      "figure_ref": "Fig. 9",
+      "test_id": "test2_2d",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "t_final": 2.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "N_values": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "10",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0036828,
+        0.00098295,
+        0.00044502,
+        0.00025272
+      ],
+      "benchmark_co_values": [
+        null,
+        1.9056,
+        1.9544,
+        1.9669
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): LHS Phi, printed f, deg M, M+1 nodes, plain RMS at t=T, default linear Step 1 with Phi frozen at V0 (implicit Newton Step 1 diagnostic gives 0.17% error at M=10)",
+      "save_fields_for_degrees": [
+        40
+      ],
+      "field_keys": {
+        "40": "T2_2D_T7_a03_b03_M40"
+      }
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T2_2D_T7_a06_b06",
+      "variant_id": "primary",
+      "table_ref": "Table 7",
+      "figure_ref": "None",
+      "test_id": "test2_2d",
+      "alpha": 0.6,
+      "beta": 0.6,
+      "t_final": 2.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "N_values": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "10",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0020043,
+        0.00053869,
+        0.0002437,
+        0.00013831
+      ],
+      "benchmark_co_values": [
+        null,
+        1.8956,
+        1.9562,
+        1.969
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): LHS Phi, printed f, deg M, M+1 nodes, plain RMS at t=T, default linear Step 1 with Phi frozen at V0 (implicit Step 1 kept as labelled diagnostic)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T2_2D_T7_a09_b09",
+      "variant_id": "primary",
+      "table_ref": "Table 7",
+      "figure_ref": "None",
+      "test_id": "test2_2d",
+      "alpha": 0.9,
+      "beta": 0.9,
+      "t_final": 2.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "N_values": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "10",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.00088947,
+        0.00023928,
+        0.0001079,
+        6.1133e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        1.8943,
+        1.9641,
+        1.975
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "calibrated_pass",
+      "manifest_reproducibility_note": "PASS (2D rectangular calibrated; authors' own code unconfirmed): LHS Phi, printed f, deg M, M+1 nodes, plain RMS at t=T, default linear Step 1 with Phi frozen at V0 (implicit Step 1 kept as labelled diagnostic)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "primary",
+      "table_ref": "Table 8",
+      "figure_ref": "Fig. 10",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "t_final": 2.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.4,
+        0.2,
+        0.133333,
+        0.1
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "7 (p. 18); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.015445,
+        0.0047361,
+        0.002315,
+        0.0013587
+      ],
+      "benchmark_co_values": [
+        null,
+        1.7054,
+        1.7654,
+        1.8523
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates; 3D conventions for Table 8 unresolved (not reproduced); Newton N conflict (7 vs 10); right-panel M for Fig. 10 unstated",
+      "save_fields_for_degrees": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "field_key_prefix": "T2_3D_T8_a01_b03"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T2_3D_T8_a05_b06",
+      "variant_id": "primary",
+      "table_ref": "Table 8",
+      "figure_ref": "None",
+      "test_id": "test2_3d",
+      "alpha": 0.5,
+      "beta": 0.6,
+      "t_final": 2.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.4,
+        0.2,
+        0.133333,
+        0.1
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "7 (p. 18); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0088048,
+        0.002289,
+        0.0010894,
+        0.00063141
+      ],
+      "benchmark_co_values": [
+        null,
+        1.9436,
+        1.8312,
+        1.8959
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates; 3D conventions for Table 8 unresolved (not reproduced); Newton N conflict (7 vs 10)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T2_3D_T8_a075_b05",
+      "variant_id": "primary",
+      "table_ref": "Table 8",
+      "figure_ref": "None",
+      "test_id": "test2_3d",
+      "alpha": 0.75,
+      "beta": 0.5,
+      "t_final": 2.0,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.4,
+        0.2,
+        0.133333,
+        0.1
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "7 (p. 18); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0062557,
+        0.0014885,
+        0.0007024,
+        0.00040498
+      ],
+      "benchmark_co_values": [
+        null,
+        2.0713,
+        1.8522,
+        1.9141
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: temporal error dominates; 3D conventions for Table 8 unresolved (not reproduced); Newton N conflict (7 vs 10)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T3_2D_Omega1_T9_a02_b05",
+      "variant_id": "primary",
+      "table_ref": "Table 9",
+      "figure_ref": "None",
+      "test_id": "test3_2d",
+      "alpha": 0.2,
+      "beta": 0.5,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "8 (p. 19); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.14834,
+        0.0071879,
+        0.0019557,
+        0.00050857
+      ],
+      "benchmark_co_values": [
+        null,
+        4.3671,
+        1.8779,
+        1.9431
+      ],
+      "benchmark_cpu_seconds_note": "Ambiguous: single CPU(s) column (1.1940e-2; 7.8738e-3; 5.6040e-2; 1.2845) under two (alpha,beta) groups; paper does not establish group",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: Fig. 11 shows dark cross at (1,1) (2x2 4-block candidate and/or nodal zero-lines); single natural 8-node block gives errors ~17% low for M>=8 and far off at M=4; M vs M+1, norm, seeds, coupling, and CPU-column group unresolved"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "variant_id": "primary",
+      "table_ref": "Table 9",
+      "figure_ref": "Fig. 11",
+      "test_id": "test3_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "8 (p. 19); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.13663,
+        0.0051503,
+        0.0013935,
+        0.00036144
+      ],
+      "benchmark_co_values": [
+        null,
+        4.7294,
+        1.886,
+        1.9469
+      ],
+      "benchmark_cpu_seconds_note": "Ambiguous: single CPU(s) column (1.1940e-2; 7.8738e-3; 5.6040e-2; 1.2845) under two (alpha,beta) groups; paper does not establish group",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: Fig. 11 shows dark cross at (1,1) (2x2 4-block candidate and/or nodal zero-lines); single natural 8-node block gives errors ~17% low for M>=8 and far off at M=4; M vs M+1, norm, seeds, coupling, and CPU-column group unresolved",
+      "save_fields_for_degrees": [
+        32
+      ],
+      "field_keys": {
+        "32": "T3_2D_Omega1_default_reconstructed_a04_b08_M32"
+      }
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T3_2D_Omega2_T10_a05_b05",
+      "variant_id": "primary",
+      "table_ref": "Table 10",
+      "figure_ref": "Fig. 12",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega2",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "8 (p. 19); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.056529,
+        0.0043533,
+        0.0011759,
+        0.00030461
+      ],
+      "benchmark_co_values": [
+        null,
+        3.6988,
+        1.8883,
+        1.9488
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: Fig. 12 shows dark band at y~0 (2-block split candidate and/or nodal zero-line); seed points, block topology, interface coupling, and FBM norm/M-vs-(M+1) conventions unresolved (area ~1.884)",
+      "save_fields_for_degrees": [
+        32
+      ],
+      "field_keys": {
+        "32": "T3_2D_Omega2_default_reconstructed_a05_b05_M32"
+      }
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T3_2D_Omega2_T10_a03_b06",
+      "variant_id": "primary",
+      "table_ref": "Table 10",
+      "figure_ref": "None",
+      "test_id": "test3_2d",
+      "alpha": 0.3,
+      "beta": 0.6,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega2",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "8 (p. 19); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.065336,
+        0.0061629,
+        0.0016732,
+        0.00043449
+      ],
+      "benchmark_co_values": [
+        null,
+        3.4062,
+        1.881,
+        1.9452
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: Fig. 12 shows dark band at y~0 (2-block split candidate and/or nodal zero-line); seed points, block topology, interface coupling, and FBM norm/M-vs-(M+1) conventions unresolved (area ~1.884)"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T3_2D_Omega3_T11_a05_b075",
+      "variant_id": "primary",
+      "table_ref": "Table 11",
+      "figure_ref": "None",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.75,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "8 (p. 19); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0027972,
+        0.00082357,
+        0.00022199,
+        5.7473e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        1.764,
+        1.8914,
+        1.9495
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: Fig. 13 dark lines at x=0.5, y=0.5 (where v!=0) confirm 3 blocks of 0.5x0.5, but seed points, interface-coupling scheme (coupled vs decoupled), and FBM norm/M-vs-(M+1) conventions remain unresolved"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T3_2D_Omega3_T11_a025_b075",
+      "variant_id": "primary",
+      "table_ref": "Table 11",
+      "figure_ref": "Fig. 13",
+      "test_id": "test3_2d",
+      "alpha": 0.25,
+      "beta": 0.75,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "8 (p. 19); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.0042874,
+        0.0012807,
+        0.00034764,
+        9.0304e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        1.7432,
+        1.8812,
+        1.9447
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: Fig. 13 dark lines at x=0.5, y=0.5 (where v!=0) confirm 3 blocks of 0.5x0.5, but seed points, interface-coupling scheme (coupled vs decoupled), and FBM norm/M-vs-(M+1) conventions remain unresolved",
+      "save_fields_for_degrees": [
+        32
+      ],
+      "field_keys": {
+        "32": "T3_2D_Omega3_default_reconstructed_a025_b075_M32"
+      }
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T3_2D_Omega4_T12_a015_b045",
+      "variant_id": "primary",
+      "table_ref": "Table 12",
+      "figure_ref": "None",
+      "test_id": "test3_2d",
+      "alpha": 0.15,
+      "beta": 0.45,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega4",
+        "variant": "8_block_octant"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "8 (p. 19); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.025718,
+        0.0010486,
+        0.00027871,
+        7.253e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        4.6163,
+        1.9116,
+        1.9421
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: Fig. 14 shows dark spokes on x=0, y=0 axes separating 8 lobes (4-block quarter-annulus or 8-block candidate); seed points, interface-coupling scheme, and FBM norm/M-vs-(M+1) conventions unresolved"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T3_2D_Omega4_T12_a05_b025",
+      "variant_id": "primary",
+      "table_ref": "Table 12",
+      "figure_ref": "Fig. 14",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.25,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega4",
+        "variant": "8_block_octant"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "tau_values_manifest": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "8 (p. 19); 10 (p. 20)",
+      "newton_norm": "inf_abs",
+      "use_sparse": false,
+      "benchmark_l2_errors": [
+        0.024095,
+        0.00062705,
+        0.00016106,
+        4.1717e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        5.264,
+        1.961,
+        1.9489
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: Fig. 14 shows dark spokes on x=0, y=0 axes separating 8 lobes (4-block quarter-annulus or 8-block candidate); seed points, interface-coupling scheme, and FBM norm/M-vs-(M+1) conventions unresolved",
+      "save_fields_for_degrees": [
+        32
+      ],
+      "field_keys": {
+        "32": "T3_2D_Omega4_8_block_octant_a05_b025_M32"
+      }
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T4_3D_Omega5_T13_a02_b08",
+      "variant_id": "primary",
+      "table_ref": "Table 13",
+      "figure_ref": "Fig. 15",
+      "test_id": "test4_3d",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_hollow_fig15_inferred"
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "5 (p. 20 left); 10 (p. 20 right)",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0076163,
+        0.00046317,
+        0.00021735,
+        0.00012551
+      ],
+      "benchmark_co_values": [
+        null,
+        4.0395,
+        1.866,
+        1.9087
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: stated solid Omega_5 (v in [0,1]) contradicts Fig. 15 negative colour bar (inferred hollow annulus); 3D conventions, seed points, block topology, and Fig. 15 M unresolved",
+      "save_fields_for_degrees": [
+        10,
+        15,
+        20
+      ],
+      "field_key_prefix": "T4_3D_omega5_hollow_fig15_inferred_a02_b08"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T4_3D_Omega5_T13_a075_b075",
+      "variant_id": "primary",
+      "table_ref": "Table 13",
+      "figure_ref": "None",
+      "test_id": "test4_3d",
+      "alpha": 0.75,
+      "beta": 0.75,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_hollow_fig15_inferred"
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "5 (p. 20 left); 10 (p. 20 right)",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0062954,
+        0.00013545,
+        6.2932e-05,
+        3.6192e-05
+      ],
+      "benchmark_co_values": [
+        null,
+        5.5385,
+        1.8905,
+        1.923
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: stated solid Omega_5 (v in [0,1]) contradicts Fig. 15 negative colour bar (inferred hollow annulus); 3D conventions, seed points, and block topology unresolved"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "primary",
+      "table_ref": "Table 14",
+      "figure_ref": "Fig. 16",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "5 (p. 20 left); 10 (p. 20 right)",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0042293,
+        0.0012265,
+        0.00057316,
+        0.00033023
+      ],
+      "benchmark_co_values": [
+        null,
+        1.7859,
+        1.8762,
+        1.9166
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: 3D conventions, seed points, block topology (inferred single 20-node block from Fig. 16, not stated), and Fig. 16 M unresolved",
+      "save_fields_for_degrees": [
+        10,
+        15,
+        20
+      ],
+      "field_key_prefix": "T4_3D_omega6_single_block_inferred_a05_b08"
+    },
+    {
+      "record_kind": "paper_primary",
+      "experiment_id": "T4_3D_Omega6_T14_a04_b04",
+      "variant_id": "primary",
+      "table_ref": "Table 14",
+      "figure_ref": "None",
+      "test_id": "test4_3d",
+      "alpha": 0.4,
+      "beta": 0.4,
+      "t_final": 1.0,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "tau_values_manifest": [
+        0.2,
+        0.1,
+        0.066667,
+        0.05
+      ],
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_max_iter_manifest_note": "5 (p. 20 left); 10 (p. 20 right)",
+      "newton_norm": "inf_abs",
+      "use_sparse": true,
+      "benchmark_l2_errors": [
+        0.0052536,
+        0.0015376,
+        0.00071967,
+        0.00041495
+      ],
+      "benchmark_co_values": [
+        null,
+        1.7726,
+        1.8725,
+        1.914
+      ],
+      "benchmark_cpu_seconds_note": "Not reported",
+      "reproducibility_status": "blocked_unresolved",
+      "manifest_reproducibility_note": "BLOCKED: 3D conventions, seed points, and block topology (inferred single 20-node block from Fig. 16, not stated) unresolved"
+    }
+  ],
+  "diagnostics": [
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_2D_T7_a03_b03",
+      "variant_id": "forcing_lhs_phi",
+      "table_ref": "Table 7",
+      "test_id": "test2_2d",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        10,
+        20
+      ],
+      "N_values": [
+        10,
+        20
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_printed",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_2D_T7_a03_b03",
+      "variant_id": "forcing_rhs_phi_printed",
+      "table_ref": "Table 7",
+      "test_id": "test2_2d",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        10,
+        20
+      ],
+      "N_values": [
+        10,
+        20
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_consistent",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_2D_T7_a03_b03",
+      "variant_id": "forcing_rhs_phi_consistent",
+      "table_ref": "Table 7",
+      "test_id": "test2_2d",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        10,
+        20
+      ],
+      "N_values": [
+        10,
+        20
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "forcing_lhs_phi",
+      "table_ref": "Table 8",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_printed",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "forcing_rhs_phi_printed",
+      "table_ref": "Table 8",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_consistent",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "forcing_rhs_phi_consistent",
+      "table_ref": "Table 8",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "variant_id": "forcing_lhs_phi",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_printed",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "variant_id": "forcing_rhs_phi_printed",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_consistent",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "variant_id": "forcing_rhs_phi_consistent",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega3_T11_a05_b075",
+      "variant_id": "forcing_lhs_phi",
+      "table_ref": "Table 11",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.75,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_printed",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega3_T11_a05_b075",
+      "variant_id": "forcing_rhs_phi_printed",
+      "table_ref": "Table 11",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.75,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_consistent",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega3_T11_a05_b075",
+      "variant_id": "forcing_rhs_phi_consistent",
+      "table_ref": "Table 11",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.75,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega5_T13_a02_b08",
+      "variant_id": "forcing_lhs_phi",
+      "table_ref": "Table 13",
+      "test_id": "test4_3d",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_hollow_fig15_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_printed",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega5_T13_a02_b08",
+      "variant_id": "forcing_rhs_phi_printed",
+      "table_ref": "Table 13",
+      "test_id": "test4_3d",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_hollow_fig15_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_consistent",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega5_T13_a02_b08",
+      "variant_id": "forcing_rhs_phi_consistent",
+      "table_ref": "Table 13",
+      "test_id": "test4_3d",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_hollow_fig15_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "forcing_lhs_phi",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_printed",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "forcing_rhs_phi_printed",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "rhs_phi_consistent",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "forcing_rhs_phi_consistent",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_2D_T3_a05_b05",
+      "variant_id": "step1_linear_full_weight",
+      "table_ref": "Table 3",
+      "test_id": "test1_2d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8
+      ],
+      "N_values": [
+        4,
+        8
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a05_b05",
+      "variant_id": "step1_linear_full_weight",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a025_b025",
+      "variant_id": "step1_linear_full_weight",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.25,
+      "beta": 0.25,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "printed_half_weight_cn_midpoint",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_2D_T3_a05_b05",
+      "variant_id": "step1_printed_half_weight_cn_midpoint",
+      "table_ref": "Table 3",
+      "test_id": "test1_2d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8
+      ],
+      "N_values": [
+        4,
+        8
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "printed_half_weight_cn_midpoint",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a05_b05",
+      "variant_id": "step1_printed_half_weight_cn_midpoint",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "printed_half_weight_cn_midpoint",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a025_b025",
+      "variant_id": "step1_printed_half_weight_cn_midpoint",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.25,
+      "beta": 0.25,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "printed_half_weight_cn_avg",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_2D_T3_a05_b05",
+      "variant_id": "step1_printed_half_weight_cn_avg",
+      "table_ref": "Table 3",
+      "test_id": "test1_2d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        4,
+        8
+      ],
+      "N_values": [
+        4,
+        8
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "printed_half_weight_cn_avg",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a05_b05",
+      "variant_id": "step1_printed_half_weight_cn_avg",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "printed_half_weight_cn_avg",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a025_b025",
+      "variant_id": "step1_printed_half_weight_cn_avg",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.25,
+      "beta": 0.25,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_2D_T7_a03_b03",
+      "variant_id": "step1_linear_full_weight",
+      "table_ref": "Table 7",
+      "test_id": "test2_2d",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        10
+      ],
+      "N_values": [
+        10
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "implicit_newton_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_2D_T7_a03_b03",
+      "variant_id": "step1_implicit_newton_full_weight",
+      "table_ref": "Table 7",
+      "test_id": "test2_2d",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        10
+      ],
+      "N_values": [
+        10
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a025_b025",
+      "variant_id": "nodes_M",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.25,
+      "beta": 0.25,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "n_nodes_per_axis_mode": "M",
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a025_b025",
+      "variant_id": "nodes_Mp1",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.25,
+      "beta": 0.25,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "n_nodes_per_axis_mode": "M+1",
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a05_b05",
+      "variant_id": "nodes_M",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "n_nodes_per_axis_mode": "M",
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T1_3D_T5_a05_b05",
+      "variant_id": "nodes_Mp1",
+      "table_ref": "Table 5",
+      "test_id": "test1_3d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "n_nodes_per_axis_mode": "M+1",
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "nodes_M",
+      "table_ref": "Table 8",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "n_nodes_per_axis_mode": "M",
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "nodes_Mp1",
+      "table_ref": "Table 8",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "n_nodes_per_axis_mode": "M+1",
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a02_b05",
+      "variant_id": "nodes_M",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.2,
+      "beta": 0.5,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16
+      ],
+      "N_values": [
+        4,
+        8,
+        16
+      ],
+      "n_nodes_per_axis_mode": "M",
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a02_b05",
+      "variant_id": "nodes_Mp1",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.2,
+      "beta": 0.5,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16
+      ],
+      "N_values": [
+        4,
+        8,
+        16
+      ],
+      "n_nodes_per_axis_mode": "M+1",
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega3_T11_a05_b075",
+      "variant_id": "nodes_M",
+      "table_ref": "Table 11",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.75,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16
+      ],
+      "N_values": [
+        4,
+        8,
+        16
+      ],
+      "n_nodes_per_axis_mode": "M",
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega3_T11_a05_b075",
+      "variant_id": "nodes_Mp1",
+      "table_ref": "Table 11",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.75,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16
+      ],
+      "N_values": [
+        4,
+        8,
+        16
+      ],
+      "n_nodes_per_axis_mode": "M+1",
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "nodes_M",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "n_nodes_per_axis_mode": "M",
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "nodes_Mp1",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "n_nodes_per_axis_mode": "M+1",
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 7,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "newton_N7_inf_abs",
+      "table_ref": "Table 8",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "newton_N10_inf_abs",
+      "table_ref": "Table 8",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_rel",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "variant_id": "newton_N10_inf_rel",
+      "table_ref": "Table 8",
+      "test_id": "test2_3d",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_0pi",
+        "bounds": [
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ],
+          [
+            0.0,
+            "pi"
+          ]
+        ]
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 8,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "variant_id": "newton_N8_inf_abs",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "variant_id": "newton_N10_inf_abs",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_rel",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "variant_id": "newton_N10_inf_rel",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        8,
+        16
+      ],
+      "N_values": [
+        8,
+        16
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 5,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "newton_N5_inf_abs",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "newton_N10_inf_abs",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_rel",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "newton_N10_inf_rel",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a02_b05",
+      "variant_id": "topology_single_block",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.2,
+      "beta": 0.5,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "single_block"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "variant_id": "topology_single_block",
+      "table_ref": "Table 9",
+      "test_id": "test3_2d",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega1",
+        "variant": "single_block"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "use_sparse": false,
+      "save_fields_for_degrees": [
+        32
+      ],
+      "field_keys": {
+        "32": "T3_2D_Omega1_single_block_a04_b08_M32"
+      }
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega2_T10_a05_b05",
+      "variant_id": "topology_single_block",
+      "table_ref": "Table 10",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega2",
+        "variant": "single_block"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "use_sparse": false
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "decoupled_exact_dirichlet",
+      "experiment_id": "T3_2D_Omega3_T11_a025_b075",
+      "variant_id": "coupling_decoupled_exact_dirichlet",
+      "table_ref": "Table 11",
+      "test_id": "test3_2d",
+      "alpha": 0.25,
+      "beta": 0.75,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "use_sparse": false,
+      "save_fields_for_degrees": [
+        32
+      ],
+      "field_keys": {
+        "32": "T3_2D_Omega3_decoupled_a025_b075_M32"
+      }
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T3_2D_Omega4_T12_a05_b025",
+      "variant_id": "topology_4_block_quadrant",
+      "table_ref": "Table 12",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.25,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega4",
+        "variant": "4_block_quadrant"
+      },
+      "M_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "N_values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "use_sparse": false,
+      "save_fields_for_degrees": [
+        32
+      ],
+      "field_keys": {
+        "32": "T3_2D_Omega4_4_block_quadrant_a05_b025_M32"
+      }
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega5_T13_a02_b08",
+      "variant_id": "topology_omega5_solid_stated",
+      "table_ref": "Table 13",
+      "test_id": "test4_3d",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_solid_stated"
+      },
+      "M_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "N_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "use_sparse": true,
+      "save_fields_for_degrees": [
+        10,
+        15,
+        20
+      ],
+      "field_key_prefix": "T4_3D_omega5_solid_stated_a02_b08"
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega5_T13_a075_b075",
+      "variant_id": "topology_omega5_solid_stated",
+      "table_ref": "Table 13",
+      "test_id": "test4_3d",
+      "alpha": 0.75,
+      "beta": 0.75,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_solid_stated"
+      },
+      "M_values": [
+        5,
+        10,
+        15
+      ],
+      "N_values": [
+        5,
+        10,
+        15
+      ],
+      "use_sparse": true
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "variant_id": "topology_omega6_7block_cubed_sphere",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_7block_cubed_sphere"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true,
+      "save_fields_for_degrees": [
+        10
+      ],
+      "field_keys": {
+        "10": "T4_3D_omega6_7block_cubed_sphere_a05_b08_M10"
+      }
+    },
+    {
+      "record_kind": "diagnostic",
+      "reproducibility_status": "diagnostic",
+      "forcing_convention": "lhs_phi",
+      "step1_scheme": "linear_full_weight",
+      "newton_tol": 1e-12,
+      "newton_max_iter": 10,
+      "newton_norm": "inf_abs",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "experiment_id": "T4_3D_Omega6_T14_a04_b04",
+      "variant_id": "topology_omega6_7block_cubed_sphere",
+      "table_ref": "Table 14",
+      "test_id": "test4_3d",
+      "alpha": 0.4,
+      "beta": 0.4,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_7block_cubed_sphere"
+      },
+      "M_values": [
+        5,
+        10
+      ],
+      "N_values": [
+        5,
+        10
+      ],
+      "use_sparse": true
+    }
+  ]
+}

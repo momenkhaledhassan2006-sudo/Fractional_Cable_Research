@@ -1,0 +1,601 @@
+{
+  "generated_utc": "2026-11-27T17:02:54.299978+00:00",
+  "results_dir": "results",
+  "figures_dir": "figures",
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "n_figures": 21,
+  "figures": [
+    {
+      "figure_id": "Fig01",
+      "paper_fig": "Fig. 1",
+      "category": "schematic",
+      "table_ref": null,
+      "experiment_id": null,
+      "domain": "[-1,1]^2 and [-1,1]^3",
+      "alpha": null,
+      "beta": null,
+      "resolution_M": null,
+      "provenance": "exact_paper",
+      "note": "",
+      "source_files": [
+        "src/fractional_cable/fbm_2d.py",
+        "src/fractional_cable/fbm_3d.py"
+      ],
+      "output_paths": [
+        "figures\\Fig01.png",
+        "figures\\Fig01.pdf"
+      ],
+      "plotted_stats": {
+        "min_val": null,
+        "max_val": null,
+        "n_nodes_2d": 8,
+        "n_nodes_3d": 20
+      }
+    },
+    {
+      "figure_id": "Fig02",
+      "paper_fig": "Fig. 2",
+      "category": "schematic",
+      "table_ref": null,
+      "experiment_id": null,
+      "domain": "Omega_1 and Omega_2 (Sec. 3.4)",
+      "alpha": null,
+      "beta": null,
+      "resolution_M": null,
+      "provenance": "exact_paper",
+      "note": "",
+      "source_files": [
+        "paper.pdf (Sec. 3.4)"
+      ],
+      "output_paths": [
+        "figures\\Fig02.png",
+        "figures\\Fig02.pdf"
+      ],
+      "plotted_stats": {
+        "min_val": null,
+        "max_val": null,
+        "omega2_area": 1.8843197697
+      }
+    },
+    {
+      "figure_id": "Fig03",
+      "paper_fig": "Fig. 3",
+      "category": "schematic",
+      "table_ref": null,
+      "experiment_id": null,
+      "domain": "Omega_3 and Omega_4 (Sec. 3.4)",
+      "alpha": null,
+      "beta": null,
+      "resolution_M": null,
+      "provenance": "exact_paper",
+      "note": "",
+      "source_files": [
+        "paper.pdf (Sec. 3.4)"
+      ],
+      "output_paths": [
+        "figures\\Fig03.png",
+        "figures\\Fig03.pdf"
+      ],
+      "plotted_stats": {
+        "min_val": null,
+        "max_val": null
+      }
+    },
+    {
+      "figure_id": "Fig04",
+      "paper_fig": "Fig. 4",
+      "category": "schematic",
+      "table_ref": null,
+      "experiment_id": null,
+      "domain": "Omega_5 (solid 0<=r<=1) and Omega_6 (Sec. 3.4)",
+      "alpha": null,
+      "beta": null,
+      "resolution_M": null,
+      "provenance": "exact_paper",
+      "note": "Paper text/Fig. 4 states solid Omega_5; contradicts Fig. 15 hollow rendering (see Fig15/Fig15b).",
+      "source_files": [
+        "paper.pdf (Sec. 3.4)"
+      ],
+      "output_paths": [
+        "figures\\Fig04.png",
+        "figures\\Fig04.pdf"
+      ],
+      "plotted_stats": {
+        "min_val": null,
+        "max_val": null
+      }
+    },
+    {
+      "figure_id": "Fig05",
+      "paper_fig": "Fig. 5",
+      "category": "computed_2d_rect",
+      "table_ref": "Table 3",
+      "experiment_id": "T1_2D_T3_a05_b05",
+      "domain": "[0,1]^2",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "resolution_M": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "provenance": "calibrated_inference",
+      "note": "",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T1_2D_T3_a05_b05_M32.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig05.png",
+        "figures\\Fig05.pdf"
+      ],
+      "plotted_stats": {
+        "error_min": 5.069723454849748e-05,
+        "error_max": 0.0035266918993827803,
+        "field_min": 0.0,
+        "field_max": 0.00013047001360400046
+      }
+    },
+    {
+      "figure_id": "Fig06",
+      "paper_fig": "Fig. 6",
+      "category": "computed_2d_rect",
+      "table_ref": "Table 3",
+      "experiment_id": "T1_2D_T3_a05_b05",
+      "domain": "[0,1]^2",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "resolution_M": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "provenance": "calibrated_inference",
+      "note": "CPU(s) is measured on local hardware; surface labeled accurately as V^N(x,y,T).",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T1_2D_T3_a05_b05_M32.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig06.png",
+        "figures\\Fig06.pdf"
+      ],
+      "plotted_stats": {
+        "cpu_min": 0.0025793999993766192,
+        "cpu_max": 0.9879168999977992,
+        "field_min": 1.0,
+        "field_max": 7.38905609893065
+      }
+    },
+    {
+      "figure_id": "Fig07",
+      "paper_fig": "Fig. 7",
+      "category": "computed_3d_rect",
+      "table_ref": "Table 6",
+      "experiment_id": "T1_3D_T6_a06_b09",
+      "domain": "[0,1]^3",
+      "alpha": 0.6,
+      "beta": 0.9,
+      "resolution_M": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "provenance": "exact_paper_domain_blocked_norm",
+      "note": "3D discrete norm BLOCKED; right-panel M=20 explicitly labeled (unstated in paper).",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T1_3D_T6_a06_b09_M20.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig07.png",
+        "figures\\Fig07.pdf"
+      ],
+      "plotted_stats": {
+        "error_min": 9.453983216097617e-05,
+        "error_max": 0.002893918385366928,
+        "field_min": 1.0,
+        "field_max": 20.085536923187668
+      }
+    },
+    {
+      "figure_id": "Fig08",
+      "paper_fig": "Fig. 8",
+      "category": "computed_3d_rect",
+      "table_ref": "Table 6",
+      "experiment_id": "T1_3D_T6_a06_b09",
+      "domain": "[0,1]^3",
+      "alpha": 0.6,
+      "beta": 0.9,
+      "resolution_M": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "provenance": "exact_paper_domain_blocked_norm",
+      "note": "Hardware-dependent CPU(s); right-panel M=20 explicitly labeled (unstated in paper).",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T1_3D_T6_a06_b09_M20.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig08.png",
+        "figures\\Fig08.pdf"
+      ],
+      "plotted_stats": {
+        "cpu_min": 0.003973000002588378,
+        "cpu_max": 11.439093100001628,
+        "field_min": 1.0,
+        "field_max": 20.085536923187668
+      }
+    },
+    {
+      "figure_id": "Fig09",
+      "paper_fig": "Fig. 9",
+      "category": "computed_2d_rect",
+      "table_ref": "Table 7",
+      "experiment_id": "T2_2D_T7_a03_b03",
+      "domain": "[0,pi]^2",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "resolution_M": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "provenance": "calibrated_inference",
+      "note": "",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T2_2D_T7_a03_b03_M40.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig09.png",
+        "figures\\Fig09.pdf"
+      ],
+      "plotted_stats": {
+        "error_min": 0.0002527215748467287,
+        "error_max": 0.003682805764974757,
+        "field_min": -9.513656920021768,
+        "field_max": 9.513656920021768
+      }
+    },
+    {
+      "figure_id": "Fig10",
+      "paper_fig": "Fig. 10",
+      "category": "computed_3d_rect",
+      "table_ref": "Table 8",
+      "experiment_id": "T2_3D_T8_a01_b03",
+      "domain": "[0,pi]^3",
+      "alpha": 0.1,
+      "beta": 0.3,
+      "resolution_M": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "provenance": "exact_paper_domain_blocked_norm",
+      "note": "3D discrete norm BLOCKED; right-panel M=20 explicitly labeled (unstated in paper).",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T2_3D_T8_a01_b03_M20.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig10.png",
+        "figures\\Fig10.pdf"
+      ],
+      "plotted_stats": {
+        "error_min": 0.0013912578083075278,
+        "error_max": 0.17156978519420107,
+        "field_min": -9.513656920021768,
+        "field_max": 9.513656920021768
+      }
+    },
+    {
+      "figure_id": "Fig11",
+      "paper_fig": "Fig. 11",
+      "category": "computed_2d_fbm",
+      "table_ref": "Table 9",
+      "experiment_id": "T3_2D_Omega1_T9_a04_b08",
+      "domain": "Omega_1 (4-block 2x2 trapezoid)",
+      "alpha": 0.4,
+      "beta": 0.8,
+      "resolution_M": 32,
+      "provenance": "reconstructed_blocked",
+      "note": "",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T3_2D_Omega1_default_reconstructed_a04_b08_M32.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig11.png",
+        "figures\\Fig11.pdf"
+      ],
+      "plotted_stats": {
+        "error_min": 0.0,
+        "error_max": 0.0009621743934844496,
+        "field_min": -1.0000532833843745,
+        "field_max": 1.000037533455518
+      }
+    },
+    {
+      "figure_id": "Fig12",
+      "paper_fig": "Fig. 12",
+      "category": "computed_2d_fbm",
+      "table_ref": "Table 10",
+      "experiment_id": "T3_2D_Omega2_T10_a05_b05",
+      "domain": "Omega_2 (2-block curvilinear quad)",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "resolution_M": 32,
+      "provenance": "reconstructed_blocked",
+      "note": "",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T3_2D_Omega2_default_reconstructed_a05_b05_M32.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig12.png",
+        "figures\\Fig12.pdf"
+      ],
+      "plotted_stats": {
+        "error_min": 0.0,
+        "error_max": 0.0008339414998771444,
+        "field_min": -0.9985763924053104,
+        "field_max": 0.9994010960292541
+      }
+    },
+    {
+      "figure_id": "Fig13",
+      "paper_fig": "Fig. 13",
+      "category": "computed_2d_fbm",
+      "table_ref": "Table 11",
+      "experiment_id": "T3_2D_Omega3_T11_a025_b075",
+      "domain": "Omega_3 (3-block coupled L-shape)",
+      "alpha": 0.25,
+      "beta": 0.75,
+      "resolution_M": 32,
+      "provenance": "reconstructed_blocked",
+      "note": "",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T3_2D_Omega3_default_reconstructed_a025_b075_M32.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig13.png",
+        "figures\\Fig13.pdf"
+      ],
+      "plotted_stats": {
+        "error_min": 0.0,
+        "error_max": 0.0006205461528726586,
+        "field_min": -7.65702353299316e-16,
+        "field_max": 1.0000281442075682
+      }
+    },
+    {
+      "figure_id": "Fig14",
+      "paper_fig": "Fig. 14",
+      "category": "computed_2d_fbm",
+      "table_ref": "Table 12",
+      "experiment_id": "T3_2D_Omega4_T12_a05_b025",
+      "domain": "Omega_4 (8-block octant ring)",
+      "alpha": 0.5,
+      "beta": 0.25,
+      "resolution_M": 32,
+      "provenance": "reconstructed_blocked",
+      "note": "",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T3_2D_Omega4_8_block_octant_a05_b025_M32.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig14.png",
+        "figures\\Fig14.pdf"
+      ],
+      "plotted_stats": {
+        "error_min": 0.0,
+        "error_max": 0.0001314127069288462,
+        "field_min": -0.8665581978625563,
+        "field_max": 0.8665581978625564
+      }
+    },
+    {
+      "figure_id": "Fig15",
+      "paper_fig": "Fig. 15",
+      "category": "computed_3d_fbm",
+      "table_ref": "Table 13",
+      "experiment_id": "T4_3D_Omega5_T13_a02_b08",
+      "domain": "Omega_5 (hollow quarter-annulus inferred from Fig. 15)",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "resolution_M": 20,
+      "provenance": "reconstructed_blocked",
+      "note": "Inferred hollow geometry matching Fig. 15 negative colorbar; M=20 unstated in paper. See Fig15b for stated solid geometry.",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T4_3D_omega5_hollow_fig15_inferred_a02_b08_M20.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig15.png",
+        "figures\\Fig15.pdf"
+      ],
+      "plotted_stats": {
+        "n_isosurface_triangles": 6304,
+        "isovalue": 0.09245,
+        "field_min": -0.8643973686364378,
+        "field_max": 0.6331360776447056,
+        "boundary_min": -0.8643973686364378,
+        "boundary_max": 0.6331360776447056
+      }
+    },
+    {
+      "figure_id": "Fig15b_omega5_solid_stated",
+      "paper_fig": "Fig. 15 (Contradiction Companion)",
+      "category": "companion_3d_fbm",
+      "table_ref": "Table 13 (Diagnostic)",
+      "experiment_id": "T4_3D_Omega5_T13_a02_b08",
+      "domain": "Omega_5 (stated solid quarter-cylinder 0<=r<=1, Sec. 3.4/Fig. 4)",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "resolution_M": 20,
+      "provenance": "reconstructed_blocked",
+      "note": "Documents paper contradiction: v >= 0 everywhere on stated solid Omega_5, incompatible with Fig. 15 negative colorbar.",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T4_3D_omega5_solid_stated_a02_b08_M20.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig15b_omega5_solid_stated.png",
+        "figures\\Fig15b_omega5_solid_stated.pdf"
+      ],
+      "plotted_stats": {
+        "n_isosurface_triangles": 20756,
+        "isovalue": 0.09245,
+        "field_min": -1.1451468888206465e-15,
+        "field_max": 1.002915685979591,
+        "boundary_min": -1.1451468888206465e-15,
+        "boundary_max": 1.002915685979591
+      }
+    },
+    {
+      "figure_id": "Fig16",
+      "paper_fig": "Fig. 16",
+      "category": "computed_3d_fbm",
+      "table_ref": "Table 14",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "domain": "Omega_6 (single-block inferred sphere)",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "resolution_M": 20,
+      "provenance": "reconstructed_blocked",
+      "note": "Single 20-node block inferred from Fig. 16 corner seam; M=20 unstated in paper. See Fig16b for 7-block comparison.",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T4_3D_omega6_single_block_inferred_a05_b08_M20.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig16.png",
+        "figures\\Fig16.pdf"
+      ],
+      "plotted_stats": {
+        "n_isosurface_triangles": 1344,
+        "isovalue": 0.7879,
+        "field_min": 0.19715006646059338,
+        "field_max": 1.0015409178475458,
+        "boundary_min": 0.19715006646059338,
+        "boundary_max": 1.0015409178475458
+      }
+    },
+    {
+      "figure_id": "Fig16b_omega6_7block_M10",
+      "paper_fig": "Fig. 16 (7-Block Companion)",
+      "category": "companion_3d_fbm",
+      "table_ref": "Table 14 (Diagnostic)",
+      "experiment_id": "T4_3D_Omega6_T14_a05_b08",
+      "domain": "Omega_6 (7-block cubed-sphere, independent reconstruction)",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "resolution_M": 10,
+      "provenance": "reconstructed_blocked",
+      "note": "Independent 7-block cubed-sphere (NOT from paper.pdf) at M=10 showing improved sphere boundary fidelity.",
+      "source_files": [
+        "paper_tables_summary.json",
+        "fields/T4_3D_omega6_7block_cubed_sphere_a05_b08_M10.npz"
+      ],
+      "output_paths": [
+        "figures\\Fig16b_omega6_7block_M10.png",
+        "figures\\Fig16b_omega6_7block_M10.pdf"
+      ],
+      "plotted_stats": {
+        "n_isosurface_triangles": 3792,
+        "isovalue": 0.7879,
+        "field_min": 0.04339061697095227,
+        "field_max": 1.0066874219523207,
+        "boundary_min": 0.04339061697095227,
+        "boundary_max": 1.0066874219523207
+      }
+    },
+    {
+      "figure_id": "FigS1_temporal_convergence",
+      "paper_fig": "Supplementary S1",
+      "category": "supplementary",
+      "table_ref": null,
+      "experiment_id": null,
+      "domain": "rect_2d_01, rect_2d_0pi, omega3, rect_3d_01, omega5_hollow",
+      "alpha": "mixed",
+      "beta": "mixed",
+      "resolution_M": "fixed high M",
+      "provenance": "computed_convergence_study",
+      "note": "",
+      "source_files": [
+        "convergence_studies.json"
+      ],
+      "output_paths": [
+        "figures\\FigS1_temporal_convergence.png",
+        "figures\\FigS1_temporal_convergence.pdf"
+      ],
+      "plotted_stats": {
+        "min_val": 1.2033142429667522e-05,
+        "max_val": 0.009403177032248428
+      }
+    },
+    {
+      "figure_id": "FigS2_spatial_convergence",
+      "paper_fig": "Supplementary S2",
+      "category": "supplementary",
+      "table_ref": null,
+      "experiment_id": null,
+      "domain": "rect_2d_0pi, omega2, rect_3d_01, omega5_hollow, omega6_single",
+      "alpha": "mixed",
+      "beta": "mixed",
+      "resolution_M": "2..12 (2D) / 2..8 (3D)",
+      "provenance": "computed_convergence_study",
+      "note": "",
+      "source_files": [
+        "convergence_studies.json"
+      ],
+      "output_paths": [
+        "figures\\FigS2_spatial_convergence.png",
+        "figures\\FigS2_spatial_convergence.pdf"
+      ],
+      "plotted_stats": {
+        "min_val": 1.1860517136295893e-33,
+        "max_val": 0.1508612701283519
+      }
+    },
+    {
+      "figure_id": "FigS3_forcing_diagnostics",
+      "paper_fig": "Supplementary S3",
+      "category": "supplementary",
+      "table_ref": null,
+      "experiment_id": null,
+      "domain": "2D/3D rectangular and FBM nonlinear tests",
+      "alpha": "mixed",
+      "beta": "mixed",
+      "resolution_M": "diagnostic",
+      "provenance": "computed_diagnostic",
+      "note": "",
+      "source_files": [
+        "diagnostics_summary.json"
+      ],
+      "output_paths": [
+        "figures\\FigS3_forcing_diagnostics.png",
+        "figures\\FigS3_forcing_diagnostics.pdf"
+      ],
+      "plotted_stats": {
+        "min_val": 0.00048546868936503985,
+        "max_val": 352.8977556862431,
+        "max_rhs_printed_residual": 1703.1285445995638
+      }
+    }
+  ]
+}

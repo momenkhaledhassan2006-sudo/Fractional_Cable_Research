@@ -71,3 +71,35 @@
 - **Decision:**
   1. Aligned `reports/deviations.md` (`DEV-06`) and `reports/geometry_status.md` wording strictly with `research/equation_audit.md:233`: classified the p. 6 Section 3.3 continuity-order text as garbled in text extraction and uncertain (only visually resembling $C^1$), while noting mathematically that quadratic 8-node and 20-node isoparametric serendipity mappings provide only $C^0$ geometric continuity.
   2. Extended `tests/test_milestone0_contract.py::test_clean_import_without_sympy_or_prohibited_packages` to AST-scan all `.py` files under `src/fractional_cable/` for prohibited imports and verify `"sympy" not in sys.modules` in a clean subprocess import.
+
+---
+
+## D-006: Milestone 4 `solver.py` Pre-Condensation, LU Caching (`dense_free_threshold=23000`), and Preconditioned GMRES Newton (2026-11-27)
+- **Context:** Profiling on `i5-14400F` (`31.8 GB` RAM) revealed that unoptimized `solver.py` timed out (`>60s` per solve) on 3D `M=20` due to SuperLU's default `COLAMD` fill-in (`>50M` nnz) and spent `10x-100x` extra time rebuilding `lil_matrix` boundary/interface rows and re-factorizing Jacobians on every Newton iteration.
+- **Decision:**
+  1. Implemented static exterior-Dirichlet and interface pre-condensation (`_PreparedSystem`) once per linear system (`a1` for Step 1, `a_bdf2` for $n \ge 2$), replacing `sp.lil_matrix` row loops with vectorized COO/CSR assembly and vectorized flux-matrix extraction (`_compute_flux_matrix`).
+  2. Cached a single LU factorization of the condensed `(n_free, n_free)` matrix `A_free`:
+     - Uses multi-threaded BLAS3 `scipy.linalg.lu_factor` for `n_free <= 23000` (`_DENSE_FREE_THRESHOLD = 23000`), and `scipy.sparse.linalg.splu(..., permc_spec="MMD_AT_PLUS_A")` otherwise (`COLAMD` eliminated everywhere).
+     - **Empirical Benchmark Justification (`omega5_solid_stated` at `M=20`):** Measured `n_dof = 27,783`, `n_free = 22,800`, `nnz = 22,801,834` in `A_free`. On this `31.8 GB` RAM host, dense `la.lu_factor` (`~4.16 GB` array, zero OOM) completed in `54.94s` (`lu_solve = 0.6765s`), outperforming sparse `splu(MMD_AT_PLUS_A)` on dense curved 3D blocks.
+  3. Solved Newton updates for `n_free > 300` via **right-preconditioned GMRES** (`(A_free + diag_add) A_free^{-1} y = neg_res`, `delta = A_free^{-1} y`, `scipy.sparse.linalg.gmres(..., rtol=1e-13, atol=1e-14, restart=30, maxiter=4)`), clustering eigenvalues near `1` without `O(M^4 * eps)` matrix-vector roundoff on flux rows, using `la.lu_factor(..., overwrite_a=True)` on sparse-assembled systems to halve peak memory (`~4.2 GiB` vs `~8.9 GiB` at `n_free=22,800`), with automatic direct LU fallback when `info != 0`.
+- **Verification:** All 116 existing tests pass with `~3.2x` suite speedup (`81.68s` vs `262.19s`), and dedicated parity tests in `tests/test_experiments.py` confirm `atol=1e-11` agreement and identical `newton_iters_per_step` against step-by-step uncondensed direct `np.linalg.solve`.
+
+---
+
+## D-007: Milestone 4 Experiment Manifest, 3D FBM Feasibility Boundary, Diagnostics & Convergence Configs (2026-11-27)
+- **Context:** Requirements R3, R4, R5, and Milestone 4 execution (`configs/experiments_paper.json`, `configs/convergence_studies.json`).
+- **Decision:**
+  1. **`omega6_7block_cubed_sphere` Feasibility Boundary (`M=5, 10` vs. `M=15, 20`):** The 7-block cubed-sphere reconstruction produces `28,672` DOFs (`14.21M` nnz) at `M=15` and `64,827` DOFs (`61.40M` nnz, `>25 GB` dense) at `M=20`, exceeding direct-LU memory/time limits on standard 8–32 GB workstations. Milestone 4 runs `omega6_7block_cubed_sphere` at `M=5` (`1,512` DOFs) and `M=10` (`9,317` DOFs) while running `omega6_single_block_inferred` across full `M=5, 10, 15, 20` (`<= 9,261` DOFs, `n_free <= 6,859`).
+  2. **30-Row Manifest & Governance Labels (`configs/experiments_paper.json`):** Preserved all 30 manifest rows (`N=M`) from `research/experiment_manifest.csv`, tagging Tables 3, 4, 7 as `calibrated_pass` and Tables 5, 6, 8–14 as `blocked_unresolved` while recording all four discrete norms (`rms`, `l2_lgl`, `l2_area_normalized`, `linf`) and saving `.npz` field snapshots for all figure-linked runs (Figs. 5–16).
+  3. **Diagnostic Suite (`diagnostics`):** Included explicit runs for `forcing_convention` (`lhs_phi`, `rhs_phi_printed`, `rhs_phi_consistent` with continuous residuals), `step1_scheme` (`DEV-02`), `M` vs. `M+1` node counts on 3D/FBM (`Q4`), `newton_max_iter` / `inf_abs` vs. `inf_rel` (`DEV-07`), and topology/coupling comparisons across `omega1`–`omega6` (including both `omega5_hollow_fig15_inferred` and `omega5_solid_stated`).
+  4. **Separate Convergence Studies (`configs/convergence_studies.json`):** Configured 5 temporal-only and 5 spatial-only refinement studies across 2D & 3D rectangular and nonrectangular domains (`omega2`, `omega3`, `omega5_hollow_fig15_inferred`, `omega6_single_block_inferred`) with documented fixed complementary resolutions.
+
+---
+
+## D-008: Milestone 5 Figure Rendering Architecture, Pure-NumPy Isosurfaces & Contradiction Companions (2026-11-27)
+- **Context:** Requirement R5, `research/figure_manifest.csv`, `DEV-04`, `DEV-09`, and Clean-Room Import Rule.
+- **Decision:**
+  1. **Pure-NumPy Marching Tetrahedra (`marching_tetrahedra_isosurface`):** Implemented 6-tetrahedra Kuhn decomposition per `(nx-1) x (ny-1) x (nz-1)` curvilinear hexahedral cell with exact linear interpolation and two-sided directional shading via Matplotlib `projection="3d"` `plot_trisurf` (zero `mpl_toolkits` direct imports) for Figs. 15, 15b, 16, and 16b—avoiding prohibited/external 3D meshing libraries (`skimage`, `pyvista`, `vtk`).
+  2. **Strict Data Provenance & Zero Hardcoding:** Figs. 1–4 render directly from `REFERENCE_SEEDS_2D`, `REFERENCE_SEEDS_3D`, and Sec. 3.4 analytic equations. Figs. 5–16, companions, and supplementary plots load exclusively from `results/` (`paper_tables_summary.json`, `diagnostics_summary.json`, `convergence_studies.json`, and `results/fields/*.npz`), with zero hardcoded paper benchmark errors, CPU times, or coordinates.
+  3. **Transparent Unresolved/Contradictory Metadata:** Explicitly labeled hardware-dependent `CPU(s)` (Figs. 6, 8), `BLOCKED` 3D discrete norms (Figs. 7, 10, plotting both `RMS` and `L2_LGL`), unstated resolution `M=20` (Figs. 7, 8, 10, 15, 16), accurate $V^N$ labeling (replacing paper's $U$ on Fig. 6), and `reconstructed_blocked` provenance (Figs. 11–16).
+  4. **Contradiction & Supplementary Companions:** Generated `Fig15b_omega5_solid_stated` (showing $V^N \ge 0$ on the stated solid $\Omega_5$ vs. `Fig15` hollow negative colorbar), `Fig16b_omega6_7block_M10` (independent 7-block cubed-sphere comparison), and `FigS1`–`FigS3` covering separate temporal-only, spatial-only, and forcing-convention (`DEV-01`) diagnostics, all exported in 300-DPI `.png` and vector `.pdf` alongside `figures/figures_manifest_report.json`.

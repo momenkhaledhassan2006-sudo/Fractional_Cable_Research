@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "description": "Separate temporal-only (fixed high spatial M) and spatial-only (fixed small temporal tau) convergence studies per Requirement R3.",
+  "studies": [
+    {
+      "experiment_id": "conv_t_2d_rect_t1",
+      "study_mode": "temporal",
+      "test_id": "test1_2d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_01",
+        "bounds": [[0.0, 1.0], [0.0, 1.0]]
+      },
+      "M_values": [12, 12, 12, 12, 12],
+      "N_values": [4, 8, 16, 32, 64],
+      "use_sparse": false,
+      "fixed_parameter": "M = 12 (13x13 LGL nodes)",
+      "justification": "At M=12, spectral spatial error of exp(x+y) on [0,1]^2 is ~1e-13 << 1.2e-5 temporal error at N=64."
+    },
+    {
+      "experiment_id": "conv_t_2d_rect_t2",
+      "study_mode": "temporal",
+      "test_id": "test2_2d",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [[0.0, "pi"], [0.0, "pi"]]
+      },
+      "M_values": [16, 16, 16, 16],
+      "N_values": [10, 20, 40, 80],
+      "use_sparse": false,
+      "fixed_parameter": "M = 16 (17x17 LGL nodes)",
+      "justification": "At M=16, spectral spatial error of cos(x)*cos(y) on [0,pi]^2 is ~1e-11 << ~6e-5 temporal error at N=80."
+    },
+    {
+      "experiment_id": "conv_t_2d_nonrect_o3",
+      "study_mode": "temporal",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.75,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega3",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [14, 14, 14, 14, 14],
+      "N_values": [4, 8, 16, 32, 64],
+      "use_sparse": false,
+      "fixed_parameter": "M = 14 (three 15x15 affine 0.5x0.5 blocks)",
+      "justification": "On 0.5x0.5 affine blocks at M=14, spatial error of sin(pi*x)*sin(pi*y) is < 1e-12 << ~1e-5 temporal error at N=64."
+    },
+    {
+      "experiment_id": "conv_t_3d_rect_t1",
+      "study_mode": "temporal",
+      "test_id": "test1_3d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]
+      },
+      "M_values": [10, 10, 10, 10],
+      "N_values": [5, 10, 20, 40],
+      "use_sparse": true,
+      "fixed_parameter": "M = 10 (11x11x11 LGL nodes)",
+      "justification": "At M=10, spectral spatial error of exp(x+y+z) on [0,1]^3 is ~1e-11 << 2.7e-5 temporal error at N=40."
+    },
+    {
+      "experiment_id": "conv_t_3d_nonrect_o5h",
+      "study_mode": "temporal",
+      "test_id": "test4_3d",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_hollow_fig15_inferred"
+      },
+      "M_values": [10, 10, 10, 10],
+      "N_values": [5, 10, 20, 40],
+      "use_sparse": true,
+      "fixed_parameter": "M = 10 (2 curved blocks, 11x11x11 each)",
+      "justification": "On the curved 2-block hollow annulus at M=10, spatial error of sin(pi*x)*sin(pi*y)*sin(pi*z) is ~1e-8 << ~1e-4 temporal error at N=40."
+    },
+    {
+      "experiment_id": "conv_p_2d_rect_t2",
+      "study_mode": "spatial",
+      "test_id": "test2_2d",
+      "alpha": 0.3,
+      "beta": 0.3,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_2d_0pi",
+        "bounds": [[0.0, "pi"], [0.0, "pi"]]
+      },
+      "M_values": [2, 4, 6, 8, 10, 12],
+      "N_values": [400, 400, 400, 400, 400, 400],
+      "use_sparse": false,
+      "fixed_parameter": "N = 400 (tau = 0.005)",
+      "justification": "Fixed tau=0.005 keeps BDF2-WSGD temporal floor at ~2.4e-6, cleanly exposing spectral spatial decay across M=2..8 before hitting the temporal floor."
+    },
+    {
+      "experiment_id": "conv_p_2d_nonrect_o2",
+      "study_mode": "spatial",
+      "test_id": "test3_2d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "fbm_2d",
+        "domain_id": "omega2",
+        "variant": "default_reconstructed"
+      },
+      "M_values": [2, 4, 6, 8, 10, 12],
+      "N_values": [200, 200, 200, 200, 200, 200],
+      "use_sparse": false,
+      "fixed_parameter": "N = 200 (tau = 0.005)",
+      "justification": "Fixed tau=0.005 keeps temporal floor at ~4e-6, exposing curved isoparametric spectral decay on 2-block Omega_2 across M=2..10."
+    },
+    {
+      "experiment_id": "conv_p_3d_rect_t1",
+      "study_mode": "spatial",
+      "test_id": "test1_3d",
+      "alpha": 0.5,
+      "beta": 0.5,
+      "domain": {
+        "kind": "rectangular",
+        "domain_id": "rect_3d_01",
+        "bounds": [[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]
+      },
+      "M_values": [2, 3, 4, 5, 6, 8],
+      "N_values": [200, 200, 200, 200, 200, 200],
+      "use_sparse": true,
+      "fixed_parameter": "N = 200 (tau = 0.005)",
+      "justification": "Fixed tau=0.005 keeps temporal floor at ~1.0e-6 while running in <1s, exposing 3D spectral convergence from M=2..6."
+    },
+    {
+      "experiment_id": "conv_p_3d_nonrect_o5h",
+      "study_mode": "spatial",
+      "test_id": "test4_3d",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega5_hollow_fig15_inferred"
+      },
+      "M_values": [2, 3, 4, 5, 6, 8],
+      "N_values": [80, 80, 80, 80, 80, 80],
+      "use_sparse": true,
+      "fixed_parameter": "N = 80 (tau = 0.0125)",
+      "justification": "Fixed tau=0.0125 keeps temporal floor at ~2e-5, cleanly resolving 3D curved multi-block spatial spectral decay across M=2..8."
+    },
+    {
+      "experiment_id": "conv_p_3d_nonrect_o6",
+      "study_mode": "spatial",
+      "test_id": "test4_3d",
+      "alpha": 0.5,
+      "beta": 0.8,
+      "domain": {
+        "kind": "fbm_3d",
+        "domain_id": "omega6_single_block_inferred"
+      },
+      "M_values": [2, 3, 4, 5, 6, 8],
+      "N_values": [80, 80, 80, 80, 80, 80],
+      "use_sparse": true,
+      "fixed_parameter": "N = 80 (tau = 0.0125)",
+      "justification": "Fixed tau=0.0125 keeps temporal floor at ~2e-5, exposing 3D curved single-block sphere spectral decay across M=2..8."
+    }
+  ]
+}

@@ -1,0 +1,3257 @@
+{
+  "schema_version": "1.0",
+  "governance_rule": "Requirement R4: Exact paper reproduction is BLOCKED wherever seed points, block counts/connectivity, or algebraic interface equations are absent from paper.pdf. Every geometry in this file is an independent Milestone 3 reconstruction tagged geometry_status='reconstructed_blocked' and is_reconstructed=True.",
+  "reference_degrees": {
+    "2d": 8,
+    "3d": 5
+  },
+  "reference_seeds": {
+    "2d": [
+      [
+        -1.0,
+        -1.0
+      ],
+      [
+        1.0,
+        -1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        -1.0,
+        0.0
+      ]
+    ],
+    "3d": [
+      [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        1.0,
+        1.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      [
+        1.0,
+        -1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        -1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        1.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        1.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        0.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        -1.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "domains_2d": {
+    "omega1": {
+      "default_reconstructed": {
+        "domain_id": "omega1",
+        "variant": "default_reconstructed",
+        "dim": 2,
+        "n_blocks": 4,
+        "geometry_status": "reconstructed_blocked",
+        "is_reconstructed": true,
+        "exact_paper_reproduction": "BLOCKED",
+        "coupling_mode": "c0_value_and_normal_flux",
+        "paper_definition": "{(x,y) in R^2 | y/4 <= x <= -y/4 + 2, 0 <= y <= 2}",
+        "expected_exact_area": 3.0,
+        "blocks_seeds": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.25,
+              1.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              1.0,
+              0.5
+            ],
+            [
+              0.625,
+              1.0
+            ],
+            [
+              0.125,
+              0.5
+            ]
+          ],
+          [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0
+            ],
+            [
+              1.75,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.5,
+              0.0
+            ],
+            [
+              1.875,
+              0.5
+            ],
+            [
+              1.375,
+              1.0
+            ],
+            [
+              1.0,
+              0.5
+            ]
+          ],
+          [
+            [
+              0.25,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              2.0
+            ],
+            [
+              0.5,
+              2.0
+            ],
+            [
+              0.625,
+              1.0
+            ],
+            [
+              1.0,
+              1.5
+            ],
+            [
+              0.75,
+              2.0
+            ],
+            [
+              0.375,
+              1.5
+            ]
+          ],
+          [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.75,
+              1.0
+            ],
+            [
+              1.5,
+              2.0
+            ],
+            [
+              1.0,
+              2.0
+            ],
+            [
+              1.375,
+              1.0
+            ],
+            [
+              1.625,
+              1.5
+            ],
+            [
+              1.25,
+              2.0
+            ],
+            [
+              1.0,
+              1.5
+            ]
+          ]
+        ],
+        "assumptions": [
+          "Reconstructed 2x2 4-block trapezoid split meeting at (1.0, 1.0) matching Fig. 11's cross pattern (also coinciding with sin(pi*x)*sin(pi*y)=0 lines).",
+          "Straight-edge midpoints along y=0, y=2, x=y/4, x=-y/4+2, x=1, y=1.",
+          "Conforming C0 value and normal-flux interface coupling assumed."
+        ],
+        "provenance_note": "BLOCKED for exact paper reproduction (seed points and block count omitted from paper.pdf). Reconstructed 4-block 2x2 trapezoid Omega_1.",
+        "measured_metrics": {
+          "reference_degree": 8,
+          "n_nodes_per_axis": 9,
+          "n_blocks": 4,
+          "block_shapes": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "total_dof": 324,
+          "exterior_boundary_nodes": 68,
+          "n_interface_pairs": 4,
+          "total_paired_interface_nodes": 36,
+          "n_junction_paired_nodes": 8,
+          "min_jacobian_det": 0.12499999999999989,
+          "max_jacobian_det": 0.25000000000000006,
+          "all_jacobian_positive": true,
+          "measured_area": 3.0,
+          "bounding_box_min": [
+            0.0,
+            0.0
+          ],
+          "bounding_box_max": [
+            2.0,
+            2.0
+          ]
+        }
+      },
+      "single_block": {
+        "domain_id": "omega1",
+        "variant": "single_block",
+        "dim": 2,
+        "n_blocks": 1,
+        "geometry_status": "reconstructed_blocked",
+        "is_reconstructed": true,
+        "exact_paper_reproduction": "BLOCKED",
+        "coupling_mode": "none_single_block",
+        "paper_definition": "{(x,y) in R^2 | y/4 <= x <= -y/4 + 2, 0 <= y <= 2}",
+        "expected_exact_area": 3.0,
+        "blocks_seeds": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0
+            ],
+            [
+              0.5,
+              2.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.75,
+              1.0
+            ],
+            [
+              1.0,
+              2.0
+            ],
+            [
+              0.25,
+              1.0
+            ]
+          ]
+        ],
+        "assumptions": [
+          "Single natural 8-node quadratic block on trapezoid vertices (0,0), (2,0), (1.5,2), (0.5,2) with straight mid-edges."
+        ],
+        "provenance_note": "BLOCKED for exact paper reproduction. Reconstructed 1-block baseline for Omega_1.",
+        "measured_metrics": {
+          "reference_degree": 8,
+          "n_nodes_per_axis": 9,
+          "n_blocks": 1,
+          "block_shapes": [
+            [
+              9,
+              9
+            ]
+          ],
+          "total_dof": 81,
+          "exterior_boundary_nodes": 32,
+          "n_interface_pairs": 0,
+          "total_paired_interface_nodes": 0,
+          "n_junction_paired_nodes": 0,
+          "min_jacobian_det": 0.49999999999999967,
+          "max_jacobian_det": 1.0,
+          "all_jacobian_positive": true,
+          "measured_area": 3.0,
+          "bounding_box_min": [
+            0.0,
+            0.0
+          ],
+          "bounding_box_max": [
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    "omega2": {
+      "default_reconstructed": {
+        "domain_id": "omega2",
+        "variant": "default_reconstructed",
+        "dim": 2,
+        "n_blocks": 2,
+        "geometry_status": "reconstructed_blocked",
+        "is_reconstructed": true,
+        "exact_paper_reproduction": "BLOCKED",
+        "coupling_mode": "c0_value_and_normal_flux",
+        "paper_definition": "{(x,y) in R^2 | y^2/8 + 1 <= x <= y^2/8 + 2, -1 <= y <= -4x/25 + 57/50}",
+        "expected_exact_area": 1.884319769668,
+        "blocks_seeds": [
+          [
+            [
+              1.125,
+              -1.0
+            ],
+            [
+              2.125,
+              -1.0
+            ],
+            [
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.625,
+              -1.0
+            ],
+            [
+              2.03125,
+              -0.5
+            ],
+            [
+              1.5,
+              0.0
+            ],
+            [
+              1.03125,
+              -0.5
+            ]
+          ],
+          [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0
+            ],
+            [
+              2.081401242950748,
+              0.80697580112788
+            ],
+            [
+              1.115562678160381,
+              0.9615099714943405
+            ],
+            [
+              1.5,
+              0.0
+            ],
+            [
+              2.020350310737687,
+              0.40348790056394
+            ],
+            [
+              1.5984819605555645,
+              0.8842428863111103
+            ],
+            [
+              1.0288906695400952,
+              0.48075498574717024
+            ]
+          ]
+        ],
+        "assumptions": [
+          "Reconstructed 2-block horizontal split along y=0 matching Fig. 12's band.",
+          "Exact parabolic mid-edge coordinates x = y^2/8 + {1, 2} at linear y midpoints.",
+          "Exact boundary corners computed by quadratic intersection with y=-4x/25+57/50."
+        ],
+        "provenance_note": "BLOCKED for exact paper reproduction (corners, block count, and seeds omitted from paper.pdf). Reconstructed 2-block curvilinear quad Omega_2.",
+        "measured_metrics": {
+          "reference_degree": 8,
+          "n_nodes_per_axis": 9,
+          "n_blocks": 2,
+          "block_shapes": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "total_dof": 162,
+          "exterior_boundary_nodes": 50,
+          "n_interface_pairs": 1,
+          "total_paired_interface_nodes": 9,
+          "n_junction_paired_nodes": 2,
+          "min_jacobian_det": 0.2011417241685734,
+          "max_jacobian_det": 0.2500000000000002,
+          "all_jacobian_positive": true,
+          "measured_area": 1.8843197696680227,
+          "bounding_box_min": [
+            1.0,
+            -1.0
+          ],
+          "bounding_box_max": [
+            2.125,
+            0.9615099714943405
+          ]
+        }
+      },
+      "single_block": {
+        "domain_id": "omega2",
+        "variant": "single_block",
+        "dim": 2,
+        "n_blocks": 1,
+        "geometry_status": "reconstructed_blocked",
+        "is_reconstructed": true,
+        "exact_paper_reproduction": "BLOCKED",
+        "coupling_mode": "none_single_block",
+        "paper_definition": "{(x,y) in R^2 | y^2/8 + 1 <= x <= y^2/8 + 2, -1 <= y <= -4x/25 + 57/50}",
+        "expected_exact_area": 1.884319769668,
+        "blocks_seeds": [
+          [
+            [
+              1.125,
+              -1.0
+            ],
+            [
+              2.125,
+              -1.0
+            ],
+            [
+              2.081401242950748,
+              0.80697580112788
+            ],
+            [
+              1.115562678160381,
+              0.9615099714943405
+            ],
+            [
+              1.625,
+              -1.0
+            ],
+            [
+              2.0011643231671945,
+              -0.09651209943605998
+            ],
+            [
+              1.5984819605555645,
+              0.8842428863111103
+            ],
+            [
+              1.000046296321699,
+              -0.019245014252829762
+            ]
+          ]
+        ],
+        "assumptions": [
+          "Single 8-node block on exact Omega_2 corners with exact parabolic mid-edges."
+        ],
+        "provenance_note": "BLOCKED for exact paper reproduction. Reconstructed 1-block baseline for Omega_2.",
+        "measured_metrics": {
+          "reference_degree": 8,
+          "n_nodes_per_axis": 9,
+          "n_blocks": 1,
+          "block_shapes": [
+            [
+              9,
+              9
+            ]
+          ],
+          "total_dof": 81,
+          "exterior_boundary_nodes": 32,
+          "n_interface_pairs": 0,
+          "total_paired_interface_nodes": 0,
+          "n_junction_paired_nodes": 0,
+          "min_jacobian_det": 0.4503954488619843,
+          "max_jacobian_det": 0.49184131932893965,
+          "all_jacobian_positive": true,
+          "measured_area": 1.884319769668023,
+          "bounding_box_min": [
+            1.000046296321699,
+            -1.0
+          ],
+          "bounding_box_max": [
+            2.125,
+            0.9615099714943405
+          ]
+        }
+      }
+    },
+    "omega3": {
+      "default_reconstructed": {
+        "domain_id": "omega3",
+        "variant": "default_reconstructed",
+        "dim": 2,
+        "n_blocks": 3,
+        "geometry_status": "reconstructed_blocked",
+        "is_reconstructed": true,
+        "exact_paper_reproduction": "BLOCKED",
+        "coupling_mode": "c0_value_and_normal_flux",
+        "paper_definition": "[0, 1]^2 \\ ([0, 1/2] x [1/2, 1])",
+        "expected_exact_area": 0.75,
+        "blocks_seeds": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.0,
+              0.5
+            ],
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.5,
+              0.25
+            ],
+            [
+              0.25,
+              0.5
+            ],
+            [
+              0.0,
+              0.25
+            ]
+          ],
+          [
+            [
+              0.5,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.75,
+              0.0
+            ],
+            [
+              1.0,
+              0.25
+            ],
+            [
+              0.75,
+              0.5
+            ],
+            [
+              0.5,
+              0.25
+            ]
+          ],
+          [
+            [
+              0.5,
+              0.5
+            ],
+            [
+              1.0,
+              0.5
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.5,
+              1.0
+            ],
+            [
+              0.75,
+              0.5
+            ],
+            [
+              1.0,
+              0.75
+            ],
+            [
+              0.75,
+              1.0
+            ],
+            [
+              0.5,
+              0.75
+            ]
+          ]
+        ],
+        "assumptions": [
+          "Reconstructed 3-block 0.5x0.5 square partition of [0,1]^2 \\ ([0,0.5]x[0.5,1]) matching Fig. 13 internal interface lines at x=0.5 and y=0.5.",
+          "Conforming C0 value and normal-flux coupling assumed (decoupled internal Dirichlet remains a separate diagnostic solver option)."
+        ],
+        "provenance_note": "BLOCKED for exact paper reproduction (seed points and coupling scheme omitted from paper.pdf). Reconstructed 3-block L-shaped domain Omega_3.",
+        "measured_metrics": {
+          "reference_degree": 8,
+          "n_nodes_per_axis": 9,
+          "n_blocks": 3,
+          "block_shapes": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "total_dof": 243,
+          "exterior_boundary_nodes": 68,
+          "n_interface_pairs": 2,
+          "total_paired_interface_nodes": 18,
+          "n_junction_paired_nodes": 4,
+          "min_jacobian_det": 0.06249999999999992,
+          "max_jacobian_det": 0.06250000000000007,
+          "all_jacobian_positive": true,
+          "measured_area": 0.75,
+          "bounding_box_min": [
+            0.0,
+            0.0
+          ],
+          "bounding_box_max": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "omega4": {
+      "default_reconstructed": {
+        "domain_id": "omega4",
+        "variant": "default_reconstructed",
+        "dim": 2,
+        "n_blocks": 8,
+        "geometry_status": "reconstructed_blocked",
+        "is_reconstructed": true,
+        "exact_paper_reproduction": "BLOCKED",
+        "coupling_mode": "c0_value_and_normal_flux",
+        "paper_definition": "{(x,y) in R^2 | 1 <= x^2 + y^2 <= 2}",
+        "expected_exact_area": 3.141592653589793,
+        "blocks_seeds": [
+          [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.4142135623730951,
+              0.0
+            ],
+            [
+              1.0000000000000002,
+              1.0000000000000002
+            ],
+            [
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            [
+              1.2071067811865475,
+              0.0
+            ],
+            [
+              1.3065629648763766,
+              0.541196100146197
+            ],
+            [
+              0.8535533905932737,
+              0.8535533905932737
+            ],
+            [
+              0.9238795325112867,
+              0.3826834323650898
+            ]
+          ],
+          [
+            [
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            [
+              1.0000000000000002,
+              1.0000000000000002
+            ],
+            [
+              8.659560562354934e-17,
+              1.4142135623730951
+            ],
+            [
+              6.123233995736766e-17,
+              1.0
+            ],
+            [
+              0.8535533905932737,
+              0.8535533905932737
+            ],
+            [
+              0.5411961001461971,
+              1.3065629648763766
+            ],
+            [
+              7.391397279045849e-17,
+              1.2071067811865475
+            ],
+            [
+              0.38268343236508984,
+              0.9238795325112867
+            ]
+          ],
+          [
+            [
+              6.123233995736766e-17,
+              1.0
+            ],
+            [
+              8.659560562354934e-17,
+              1.4142135623730951
+            ],
+            [
+              -1.0,
+              1.0000000000000002
+            ],
+            [
+              -0.7071067811865475,
+              0.7071067811865476
+            ],
+            [
+              7.391397279045849e-17,
+              1.2071067811865475
+            ],
+            [
+              -0.541196100146197,
+              1.3065629648763766
+            ],
+            [
+              -0.8535533905932736,
+              0.8535533905932737
+            ],
+            [
+              -0.3826834323650897,
+              0.9238795325112867
+            ]
+          ],
+          [
+            [
+              -0.7071067811865475,
+              0.7071067811865476
+            ],
+            [
+              -1.0,
+              1.0000000000000002
+            ],
+            [
+              -1.4142135623730951,
+              1.7319121124709868e-16
+            ],
+            [
+              -1.0,
+              1.2246467991473532e-16
+            ],
+            [
+              -0.8535533905932736,
+              0.8535533905932737
+            ],
+            [
+              -1.3065629648763766,
+              0.5411961001461972
+            ],
+            [
+              -1.2071067811865475,
+              1.4782794558091698e-16
+            ],
+            [
+              -0.9238795325112867,
+              0.3826834323650899
+            ]
+          ],
+          [
+            [
+              -1.0,
+              1.2246467991473532e-16
+            ],
+            [
+              -1.4142135623730951,
+              1.7319121124709868e-16
+            ],
+            [
+              -1.0000000000000002,
+              -1.0
+            ],
+            [
+              -0.7071067811865477,
+              -0.7071067811865475
+            ],
+            [
+              -1.2071067811865475,
+              1.4782794558091698e-16
+            ],
+            [
+              -1.3065629648763768,
+              -0.5411961001461969
+            ],
+            [
+              -0.853553390593274,
+              -0.8535533905932736
+            ],
+            [
+              -0.9238795325112868,
+              -0.38268343236508967
+            ]
+          ],
+          [
+            [
+              -0.7071067811865477,
+              -0.7071067811865475
+            ],
+            [
+              -1.0000000000000002,
+              -1.0
+            ],
+            [
+              -2.59786816870648e-16,
+              -1.4142135623730951
+            ],
+            [
+              -1.8369701987210297e-16,
+              -1.0
+            ],
+            [
+              -0.853553390593274,
+              -0.8535533905932736
+            ],
+            [
+              -0.5411961001461978,
+              -1.3065629648763764
+            ],
+            [
+              -2.2174191837137546e-16,
+              -1.2071067811865475
+            ],
+            [
+              -0.38268343236509034,
+              -0.9238795325112865
+            ]
+          ],
+          [
+            [
+              -1.8369701987210297e-16,
+              -1.0
+            ],
+            [
+              -2.59786816870648e-16,
+              -1.4142135623730951
+            ],
+            [
+              0.9999999999999998,
+              -1.0000000000000002
+            ],
+            [
+              0.7071067811865474,
+              -0.7071067811865477
+            ],
+            [
+              -2.2174191837137546e-16,
+              -1.2071067811865475
+            ],
+            [
+              0.5411961001461973,
+              -1.3065629648763764
+            ],
+            [
+              0.8535533905932735,
+              -0.853553390593274
+            ],
+            [
+              0.38268343236509,
+              -0.9238795325112866
+            ]
+          ],
+          [
+            [
+              0.7071067811865474,
+              -0.7071067811865477
+            ],
+            [
+              0.9999999999999998,
+              -1.0000000000000002
+            ],
+            [
+              1.4142135623730951,
+              -3.4638242249419736e-16
+            ],
+            [
+              1.0,
+              -2.4492935982947064e-16
+            ],
+            [
+              0.8535533905932735,
+              -0.853553390593274
+            ],
+            [
+              1.3065629648763764,
+              -0.5411961001461979
+            ],
+            [
+              1.2071067811865475,
+              -2.9565589116183395e-16
+            ],
+            [
+              0.9238795325112865,
+              -0.3826834323650904
+            ]
+          ]
+        ],
+        "assumptions": [
+          "Reconstructed 8-block octant annular ring (45 deg sectors) matching Fig. 14's 8-lobe symmetry across axes and diagonals.",
+          "Quadratic isoparametric arc approximation using exact endpoints and arc midpoints on r_in=1 and r_out=sqrt(2)."
+        ],
+        "provenance_note": "BLOCKED for exact paper reproduction (block count, seed points, and coupling omitted from paper.pdf). Reconstructed 8-block annular ring Omega_4.",
+        "measured_metrics": {
+          "reference_degree": 8,
+          "n_nodes_per_axis": 9,
+          "n_blocks": 8,
+          "block_shapes": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "total_dof": 648,
+          "exterior_boundary_nodes": 144,
+          "n_interface_pairs": 8,
+          "total_paired_interface_nodes": 72,
+          "n_junction_paired_nodes": 16,
+          "min_jacobian_det": 0.07925633389055345,
+          "max_jacobian_det": 0.12061737399070928,
+          "all_jacobian_positive": true,
+          "measured_area": 3.1391475703122285,
+          "bounding_box_min": [
+            -1.4142135623730951,
+            -1.4142135623730951
+          ],
+          "bounding_box_max": [
+            1.4142135623730951,
+            1.4142135623730951
+          ]
+        }
+      },
+      "8_block_octant": {
+        "domain_id": "omega4",
+        "variant": "8_block_octant",
+        "dim": 2,
+        "n_blocks": 8,
+        "geometry_status": "reconstructed_blocked",
+        "is_reconstructed": true,
+        "exact_paper_reproduction": "BLOCKED",
+        "coupling_mode": "c0_value_and_normal_flux",
+        "paper_definition": "{(x,y) in R^2 | 1 <= x^2 + y^2 <= 2}",
+        "expected_exact_area": 3.141592653589793,
+        "blocks_seeds": [
+          [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.4142135623730951,
+              0.0
+            ],
+            [
+              1.0000000000000002,
+              1.0000000000000002
+            ],
+            [
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            [
+              1.2071067811865475,
+              0.0
+            ],
+            [
+              1.3065629648763766,
+              0.541196100146197
+            ],
+            [
+              0.8535533905932737,
+              0.8535533905932737
+            ],
+            [
+              0.9238795325112867,
+              0.3826834323650898
+            ]
+          ],
+          [
+            [
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            [
+              1.0000000000000002,
+              1.0000000000000002
+            ],
+            [
+              8.659560562354934e-17,
+              1.4142135623730951
+            ],
+            [
+              6.123233995736766e-17,
+              1.0
+            ],
+            [
+              0.8535533905932737,
+              0.8535533905932737
+            ],
+            [
+              0.5411961001461971,
+              1.3065629648763766
+            ],
+            [
+              7.391397279045849e-17,
+              1.2071067811865475
+            ],
+            [
+              0.38268343236508984,
+              0.9238795325112867
+            ]
+          ],
+          [
+            [
+              6.123233995736766e-17,
+              1.0
+            ],
+            [
+              8.659560562354934e-17,
+              1.4142135623730951
+            ],
+            [
+              -1.0,
+              1.0000000000000002
+            ],
+            [
+              -0.7071067811865475,
+              0.7071067811865476
+            ],
+            [
+              7.391397279045849e-17,
+              1.2071067811865475
+            ],
+            [
+              -0.541196100146197,
+              1.3065629648763766
+            ],
+            [
+              -0.8535533905932736,
+              0.8535533905932737
+            ],
+            [
+              -0.3826834323650897,
+              0.9238795325112867
+            ]
+          ],
+          [
+            [
+              -0.7071067811865475,
+              0.7071067811865476
+            ],
+            [
+              -1.0,
+              1.0000000000000002
+            ],
+            [
+              -1.4142135623730951,
+              1.7319121124709868e-16
+            ],
+            [
+              -1.0,
+              1.2246467991473532e-16
+            ],
+            [
+              -0.8535533905932736,
+              0.8535533905932737
+            ],
+            [
+              -1.3065629648763766,
+              0.5411961001461972
+            ],
+            [
+              -1.2071067811865475,
+              1.4782794558091698e-16
+            ],
+            [
+              -0.9238795325112867,
+              0.3826834323650899
+            ]
+          ],
+          [
+            [
+              -1.0,
+              1.2246467991473532e-16
+            ],
+            [
+              -1.4142135623730951,
+              1.7319121124709868e-16
+            ],
+            [
+              -1.0000000000000002,
+              -1.0
+            ],
+            [
+              -0.7071067811865477,
+              -0.7071067811865475
+            ],
+            [
+              -1.2071067811865475,
+              1.4782794558091698e-16
+            ],
+            [
+              -1.3065629648763768,
+              -0.5411961001461969
+            ],
+            [
+              -0.853553390593274,
+              -0.8535533905932736
+            ],
+            [
+              -0.9238795325112868,
+              -0.38268343236508967
+            ]
+          ],
+          [
+            [
+              -0.7071067811865477,
+              -0.7071067811865475
+            ],
+            [
+              -1.0000000000000002,
+              -1.0
+            ],
+            [
+              -2.59786816870648e-16,
+              -1.4142135623730951
+            ],
+            [
+              -1.8369701987210297e-16,
+              -1.0
+            ],
+            [
+              -0.853553390593274,
+              -0.8535533905932736
+            ],
+            [
+              -0.5411961001461978,
+              -1.3065629648763764
+            ],
+            [
+              -2.2174191837137546e-16,
+              -1.2071067811865475
+            ],
+            [
+              -0.38268343236509034,
+              -0.9238795325112865
+            ]
+          ],
+          [
+            [
+              -1.8369701987210297e-16,
+              -1.0
+            ],
+            [
+              -2.59786816870648e-16,
+              -1.4142135623730951
+            ],
+            [
+              0.9999999999999998,
+              -1.0000000000000002
+            ],
+            [
+              0.7071067811865474,
+              -0.7071067811865477
+            ],
+            [
+              -2.2174191837137546e-16,
+              -1.2071067811865475
+            ],
+            [
+              0.5411961001461973,
+              -1.3065629648763764
+            ],
+            [
+              0.8535533905932735,
+              -0.853553390593274
+            ],
+            [
+              0.38268343236509,
+              -0.9238795325112866
+            ]
+          ],
+          [
+            [
+              0.7071067811865474,
+              -0.7071067811865477
+            ],
+            [
+              0.9999999999999998,
+              -1.0000000000000002
+            ],
+            [
+              1.4142135623730951,
+              -3.4638242249419736e-16
+            ],
+            [
+              1.0,
+              -2.4492935982947064e-16
+            ],
+            [
+              0.8535533905932735,
+              -0.853553390593274
+            ],
+            [
+              1.3065629648763764,
+              -0.5411961001461979
+            ],
+            [
+              1.2071067811865475,
+              -2.9565589116183395e-16
+            ],
+            [
+              0.9238795325112865,
+              -0.3826834323650904
+            ]
+          ]
+        ],
+        "assumptions": [
+          "Reconstructed 8-block octant annular ring (45 deg sectors) matching Fig. 14's 8-lobe symmetry across axes and diagonals.",
+          "Quadratic isoparametric arc approximation using exact endpoints and arc midpoints on r_in=1 and r_out=sqrt(2)."
+        ],
+        "provenance_note": "BLOCKED for exact paper reproduction (block count, seed points, and coupling omitted from paper.pdf). Reconstructed 8-block annular ring Omega_4.",
+        "measured_metrics": {
+          "reference_degree": 8,
+          "n_nodes_per_axis": 9,
+          "n_blocks": 8,
+          "block_shapes": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "total_dof": 648,
+          "exterior_boundary_nodes": 144,
+          "n_interface_pairs": 8,
+          "total_paired_interface_nodes": 72,
+          "n_junction_paired_nodes": 16,
+          "min_jacobian_det": 0.07925633389055345,
+          "max_jacobian_det": 0.12061737399070928,
+          "all_jacobian_positive": true,
+          "measured_area": 3.1391475703122285,
+          "bounding_box_min": [
+            -1.4142135623730951,
+            -1.4142135623730951
+          ],
+          "bounding_box_max": [
+            1.4142135623730951,
+            1.4142135623730951
+          ]
+        }
+      },
+      "4_block_quadrant": {
+        "domain_id": "omega4",
+        "variant": "4_block_quadrant",
+        "dim": 2,
+        "n_blocks": 4,
+        "geometry_status": "reconstructed_blocked",
+        "is_reconstructed": true,
+        "exact_paper_reproduction": "BLOCKED",
+        "coupling_mode": "c0_value_and_normal_flux",
+        "paper_definition": "{(x,y) in R^2 | 1 <= x^2 + y^2 <= 2}",
+        "expected_exact_area": 3.141592653589793,
+        "blocks_seeds": [
+          [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.4142135623730951,
+              0.0
+            ],
+            [
+              8.659560562354934e-17,
+              1.4142135623730951
+            ],
+            [
+              6.123233995736766e-17,
+              1.0
+            ],
+            [
+              1.2071067811865475,
+              0.0
+            ],
+            [
+              1.0000000000000002,
+              1.0000000000000002
+            ],
+            [
+              7.391397279045849e-17,
+              1.2071067811865475
+            ],
+            [
+              0.7071067811865476,
+              0.7071067811865476
+            ]
+          ],
+          [
+            [
+              6.123233995736766e-17,
+              1.0
+            ],
+            [
+              8.659560562354934e-17,
+              1.4142135623730951
+            ],
+            [
+              -1.4142135623730951,
+              1.7319121124709868e-16
+            ],
+            [
+              -1.0,
+              1.2246467991473532e-16
+            ],
+            [
+              7.391397279045849e-17,
+              1.2071067811865475
+            ],
+            [
+              -1.0,
+              1.0000000000000002
+            ],
+            [
+              -1.2071067811865475,
+              1.4782794558091698e-16
+            ],
+            [
+              -0.7071067811865475,
+              0.7071067811865476
+            ]
+          ],
+          [
+            [
+              -1.0,
+              1.2246467991473532e-16
+            ],
+            [
+              -1.4142135623730951,
+              1.7319121124709868e-16
+            ],
+            [
+              -2.59786816870648e-16,
+              -1.4142135623730951
+            ],
+            [
+              -1.8369701987210297e-16,
+              -1.0
+            ],
+            [
+              -1.2071067811865475,
+              1.4782794558091698e-16
+            ],
+            [
+              -1.0000000000000002,
+              -1.0
+            ],
+            [
+              -2.2174191837137546e-16,
+              -1.2071067811865475
+            ],
+            [
+              -0.7071067811865477,
+              -0.7071067811865475
+            ]
+          ],
+          [
+            [
+              -1.8369701987210297e-16,
+              -1.0
+            ],
+            [
+              -2.59786816870648e-16,
+              -1.4142135623730951
+            ],
+            [
+              1.4142135623730951,
+              -3.4638242249419736e-16
+            ],
+            [
+              1.0,
+              -2.4492935982947064e-16
+            ],
+            [
+              -2.2174191837137546e-16,
+              -1.2071067811865475
+            ],
+            [
+              0.9999999999999998,
+              -1.0000000000000002
+            ],
+            [
+              1.2071067811865475,
+              -2.9565589116183395e-16
+            ],
+            [
+              0.7071067811865474,
+              -0.7071067811865477
+            ]
+          ]
+        ],
+        "assumptions": [
+          "Reconstructed 4-block quadrant annular ring (90 deg sectors) along x=0, y=0.",
+          "Quadratic isoparametric arc approximation on r_in=1 and r_out=sqrt(2)."
+        ],
+        "provenance_note": "BLOCKED for exact paper reproduction. Reconstructed 4-block quadrant variant for Omega_4.",
+        "measured_metrics": {
+          "reference_degree": 8,
+          "n_nodes_per_axis": 9,
+          "n_blocks": 4,
+          "block_shapes": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "total_dof": 324,
+          "exterior_boundary_nodes": 72,
+          "n_interface_pairs": 4,
+          "total_paired_interface_nodes": 36,
+          "n_junction_paired_nodes": 8,
+          "min_jacobian_det": 0.1464466094067261,
+          "max_jacobian_det": 0.26776695296636943,
+          "all_jacobian_positive": true,
+          "measured_area": 3.1045694996615882,
+          "bounding_box_min": [
+            -1.4142135623730951,
+            -1.4142135623730951
+          ],
+          "bounding_box_max": [
+            1.4142135623730951,
+            1.4142135623730951
+          ]
+        }
+      }
+    }
+  },
+  "domains_3d": {
+    "omega5_solid_stated": {
+      "domain_id": "omega5_solid_stated",
+      "dim": 3,
+      "n_blocks": 3,
+      "geometry_status": "reconstructed_blocked",
+      "is_reconstructed": true,
+      "exact_paper_reproduction": "BLOCKED",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "paper_definition": "{(x,y,z) in R_+^3 | 0 <= x^2 + y^2 <= 1, 0 <= z <= 1}",
+      "expected_exact_volume": 0.7853981633974483,
+      "blocks_seeds": [
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.42,
+            0.42,
+            0.0
+          ],
+          [
+            0.0,
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.5,
+            0.0,
+            1.0
+          ],
+          [
+            0.42,
+            0.42,
+            1.0
+          ],
+          [
+            0.0,
+            0.5,
+            1.0
+          ],
+          [
+            0.25,
+            0.0,
+            0.0
+          ],
+          [
+            0.45999999999999996,
+            0.21,
+            0.0
+          ],
+          [
+            0.21,
+            0.45999999999999996,
+            0.0
+          ],
+          [
+            0.0,
+            0.25,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5
+          ],
+          [
+            0.5,
+            0.0,
+            0.5
+          ],
+          [
+            0.42,
+            0.42,
+            0.5
+          ],
+          [
+            0.0,
+            0.5,
+            0.5
+          ],
+          [
+            0.25,
+            0.0,
+            1.0
+          ],
+          [
+            0.45999999999999996,
+            0.21,
+            1.0
+          ],
+          [
+            0.21,
+            0.45999999999999996,
+            1.0
+          ],
+          [
+            0.0,
+            0.25,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.0
+          ],
+          [
+            0.42,
+            0.42,
+            0.0
+          ],
+          [
+            0.5,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            1.0
+          ],
+          [
+            0.42,
+            0.42,
+            1.0
+          ],
+          [
+            0.75,
+            0.0,
+            0.0
+          ],
+          [
+            0.9238795325112867,
+            0.3826834323650898,
+            0.0
+          ],
+          [
+            0.5635533905932738,
+            0.5635533905932738,
+            0.0
+          ],
+          [
+            0.45999999999999996,
+            0.21,
+            0.0
+          ],
+          [
+            0.5,
+            0.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.0,
+            0.5
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.5
+          ],
+          [
+            0.42,
+            0.42,
+            0.5
+          ],
+          [
+            0.75,
+            0.0,
+            1.0
+          ],
+          [
+            0.9238795325112867,
+            0.3826834323650898,
+            1.0
+          ],
+          [
+            0.5635533905932738,
+            0.5635533905932738,
+            1.0
+          ],
+          [
+            0.45999999999999996,
+            0.21,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.42,
+            0.42,
+            0.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.5,
+            0.0
+          ],
+          [
+            0.42,
+            0.42,
+            1.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.5,
+            1.0
+          ],
+          [
+            0.5635533905932738,
+            0.5635533905932738,
+            0.0
+          ],
+          [
+            0.38268343236508984,
+            0.9238795325112867,
+            0.0
+          ],
+          [
+            0.0,
+            0.75,
+            0.0
+          ],
+          [
+            0.21,
+            0.45999999999999996,
+            0.0
+          ],
+          [
+            0.42,
+            0.42,
+            0.5
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.5
+          ],
+          [
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.5,
+            0.5
+          ],
+          [
+            0.5635533905932738,
+            0.5635533905932738,
+            1.0
+          ],
+          [
+            0.38268343236508984,
+            0.9238795325112867,
+            1.0
+          ],
+          [
+            0.0,
+            0.75,
+            1.0
+          ],
+          [
+            0.21,
+            0.45999999999999996,
+            1.0
+          ]
+        ]
+      ],
+      "assumptions": [
+        "3-block non-singular quarter-disk decomposition (inner kite + 2 outer 45-deg curved blocks)",
+        "Inner split coordinates Q=(0.5, 0), P=(0.42, 0.42), R=(0, 0.5)",
+        "Quadratic outer arc mid-edges at theta=pi/8 and 3*pi/8 on r=1",
+        "Affine extrusion in z in [0, 1]",
+        "C0 value + normal-flux interface coupling"
+      ],
+      "provenance_note": "Reconstructed 3-block quarter-disk extruded over z in [0, 1] for the paper's explicitly stated solid quarter-cylinder Omega_5 (Sec. 3.4, Fig. 4). Paper omits block count, seed points, and interface coupling (BLOCKED); also conflicts with Fig. 15 right visual hollow quarter-annulus.",
+      "measured_metrics": {
+        "reference_degree": 5,
+        "n_nodes_per_axis": 6,
+        "n_blocks": 3,
+        "block_shapes": [
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ]
+        ],
+        "total_dof": 648,
+        "exterior_boundary_nodes": 348,
+        "n_interface_pairs": 3,
+        "total_paired_interface_nodes": 108,
+        "n_junction_paired_nodes": 18,
+        "min_jacobian_det": 0.017944173824159207,
+        "max_jacobian_det": 0.051476684267113305,
+        "all_jacobian_positive": true,
+        "measured_volume": 0.7847868925780572,
+        "bounding_box_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounding_box_max": [
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000004
+        ]
+      }
+    },
+    "omega5_hollow_fig15_inferred": {
+      "domain_id": "omega5_hollow_fig15_inferred",
+      "dim": 3,
+      "n_blocks": 2,
+      "geometry_status": "reconstructed_blocked",
+      "is_reconstructed": true,
+      "exact_paper_reproduction": "BLOCKED",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "paper_definition": "Fig. 15 right visual inference: {(x,y,z) in R_+^3 | 1 <= x^2 + y^2 <= 2, 0 <= z <= 1} (contradicts Sec. 3.4 / Fig. 4 solid definition)",
+      "expected_exact_volume": 0.7853981633974483,
+      "blocks_seeds": [
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.4142135623730951,
+            0.0,
+            0.0
+          ],
+          [
+            1.0000000000000002,
+            1.0000000000000002,
+            0.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.4142135623730951,
+            0.0,
+            1.0
+          ],
+          [
+            1.0000000000000002,
+            1.0000000000000002,
+            1.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            1.0
+          ],
+          [
+            1.2071067811865475,
+            0.0,
+            0.0
+          ],
+          [
+            1.3065629648763766,
+            0.541196100146197,
+            0.0
+          ],
+          [
+            0.853553390593274,
+            0.853553390593274,
+            0.0
+          ],
+          [
+            0.9238795325112867,
+            0.3826834323650898,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.5
+          ],
+          [
+            1.4142135623730951,
+            0.0,
+            0.5
+          ],
+          [
+            1.0000000000000002,
+            1.0000000000000002,
+            0.5
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.5
+          ],
+          [
+            1.2071067811865475,
+            0.0,
+            1.0
+          ],
+          [
+            1.3065629648763766,
+            0.541196100146197,
+            1.0
+          ],
+          [
+            0.853553390593274,
+            0.853553390593274,
+            1.0
+          ],
+          [
+            0.9238795325112867,
+            0.3826834323650898,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.0
+          ],
+          [
+            1.0000000000000002,
+            1.0000000000000002,
+            0.0
+          ],
+          [
+            8.659560562354934e-17,
+            1.4142135623730951,
+            0.0
+          ],
+          [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            1.0
+          ],
+          [
+            1.0000000000000002,
+            1.0000000000000002,
+            1.0
+          ],
+          [
+            8.659560562354934e-17,
+            1.4142135623730951,
+            1.0
+          ],
+          [
+            6.123233995736766e-17,
+            1.0,
+            1.0
+          ],
+          [
+            0.853553390593274,
+            0.853553390593274,
+            0.0
+          ],
+          [
+            0.5411961001461971,
+            1.3065629648763766,
+            0.0
+          ],
+          [
+            7.39139727904585e-17,
+            1.2071067811865475,
+            0.0
+          ],
+          [
+            0.38268343236508984,
+            0.9238795325112867,
+            0.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.5
+          ],
+          [
+            1.0000000000000002,
+            1.0000000000000002,
+            0.5
+          ],
+          [
+            8.659560562354934e-17,
+            1.4142135623730951,
+            0.5
+          ],
+          [
+            6.123233995736766e-17,
+            1.0,
+            0.5
+          ],
+          [
+            0.853553390593274,
+            0.853553390593274,
+            1.0
+          ],
+          [
+            0.5411961001461971,
+            1.3065629648763766,
+            1.0
+          ],
+          [
+            7.39139727904585e-17,
+            1.2071067811865475,
+            1.0
+          ],
+          [
+            0.38268343236508984,
+            0.9238795325112867,
+            1.0
+          ]
+        ]
+      ],
+      "assumptions": [
+        "Hollow quarter-annulus 1 <= x^2 + y^2 <= 2 inferred from Fig. 15 (contradicts Sec. 3.4 text)",
+        "2-block split at theta = pi/4 (45-deg quadratic arcs per block)",
+        "Quadratic arc mid-edges at theta=pi/8 and 3*pi/8 on r=1 and r=sqrt(2)",
+        "Affine extrusion in z in [0, 1]",
+        "C0 value + normal-flux interface coupling at theta = pi/4"
+      ],
+      "provenance_note": "Reconstructed 2-block hollow quarter-annular cylinder extruded in z in [0, 1], matching Fig. 15 right visual geometry and negative colorbar [-0.8, 0.6]. Exact paper geometry, block count, seeds, and coupling are BLOCKED.",
+      "measured_metrics": {
+        "reference_degree": 5,
+        "n_nodes_per_axis": 6,
+        "n_blocks": 2,
+        "block_shapes": [
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ]
+        ],
+        "total_dof": 432,
+        "exterior_boundary_nodes": 272,
+        "n_interface_pairs": 1,
+        "total_paired_interface_nodes": 36,
+        "n_junction_paired_nodes": 0,
+        "min_jacobian_det": 0.03987358157734652,
+        "max_jacobian_det": 0.06030868699535458,
+        "all_jacobian_positive": true,
+        "measured_volume": 0.7847868925780574,
+        "bounding_box_min": [
+          6.123233995736765e-17,
+          0.0,
+          0.0
+        ],
+        "bounding_box_max": [
+          1.4142135623730954,
+          1.4142135623730954,
+          1.0000000000000004
+        ]
+      }
+    },
+    "omega6_single_block_inferred": {
+      "domain_id": "omega6_single_block_inferred",
+      "dim": 3,
+      "n_blocks": 1,
+      "geometry_status": "reconstructed_blocked",
+      "is_reconstructed": true,
+      "exact_paper_reproduction": "BLOCKED",
+      "coupling_mode": "none_single_block",
+      "paper_definition": "{(x,y,z) in R^3 | (x - 1/2)^2 + (y - 1/2)^2 + (z - 1/2)^2 <= 1/4}",
+      "expected_exact_volume": 0.5235987755982988,
+      "blocks_seeds": [
+        [
+          [
+            0.21132486540518708,
+            0.21132486540518708,
+            0.21132486540518708
+          ],
+          [
+            0.7886751345948129,
+            0.21132486540518708,
+            0.21132486540518708
+          ],
+          [
+            0.7886751345948129,
+            0.7886751345948129,
+            0.21132486540518708
+          ],
+          [
+            0.21132486540518708,
+            0.7886751345948129,
+            0.21132486540518708
+          ],
+          [
+            0.21132486540518708,
+            0.21132486540518708,
+            0.7886751345948129
+          ],
+          [
+            0.7886751345948129,
+            0.21132486540518708,
+            0.7886751345948129
+          ],
+          [
+            0.7886751345948129,
+            0.7886751345948129,
+            0.7886751345948129
+          ],
+          [
+            0.21132486540518708,
+            0.7886751345948129,
+            0.7886751345948129
+          ],
+          [
+            0.5,
+            0.14644660940672627,
+            0.14644660940672627
+          ],
+          [
+            0.8535533905932737,
+            0.5,
+            0.14644660940672627
+          ],
+          [
+            0.5,
+            0.8535533905932737,
+            0.14644660940672627
+          ],
+          [
+            0.14644660940672627,
+            0.5,
+            0.14644660940672627
+          ],
+          [
+            0.14644660940672627,
+            0.14644660940672627,
+            0.5
+          ],
+          [
+            0.8535533905932737,
+            0.14644660940672627,
+            0.5
+          ],
+          [
+            0.8535533905932737,
+            0.8535533905932737,
+            0.5
+          ],
+          [
+            0.14644660940672627,
+            0.8535533905932737,
+            0.5
+          ],
+          [
+            0.5,
+            0.14644660940672627,
+            0.8535533905932737
+          ],
+          [
+            0.8535533905932737,
+            0.5,
+            0.8535533905932737
+          ],
+          [
+            0.5,
+            0.8535533905932737,
+            0.8535533905932737
+          ],
+          [
+            0.14644660940672627,
+            0.5,
+            0.8535533905932737
+          ]
+        ]
+      ],
+      "assumptions": [
+        "Single 20-node block inferred from Fig. 16 corner seam and bounding-box evidence",
+        "8 corners radially projected onto sphere at 0.5 +/- R/sqrt(3)",
+        "12 mid-edges radially projected onto sphere at 0.5 +/- R/sqrt(2)",
+        "Inward quadratic face-centre bulge (~0.4184 vs R=0.5; mapped volume ~0.4093 vs pi/6)"
+      ],
+      "provenance_note": "Reconstructed single 20-node serendipity sphere block inferred from Fig. 16 (visible 3-edge corner seam, bounding box ~[0.0816, 0.9184], face-centre radius ~0.4184). Exact paper seed points and block topology are BLOCKED.",
+      "measured_metrics": {
+        "reference_degree": 5,
+        "n_nodes_per_axis": 6,
+        "n_blocks": 1,
+        "block_shapes": [
+          [
+            6,
+            6,
+            6
+          ]
+        ],
+        "total_dof": 216,
+        "exterior_boundary_nodes": 152,
+        "n_interface_pairs": 0,
+        "total_paired_interface_nodes": 0,
+        "n_junction_paired_nodes": 0,
+        "min_jacobian_det": 0.0051058493847349505,
+        "max_jacobian_det": 0.06771621297734412,
+        "all_jacobian_positive": true,
+        "measured_volume": 0.40926409761924637,
+        "bounding_box_min": [
+          0.09212495628961805,
+          0.09212495628961805,
+          0.09212495628961805
+        ],
+        "bounding_box_max": [
+          0.9078750437103822,
+          0.9078750437103822,
+          0.9078750437103821
+        ]
+      }
+    },
+    "omega6_7block_cubed_sphere": {
+      "domain_id": "omega6_7block_cubed_sphere",
+      "dim": 3,
+      "n_blocks": 7,
+      "geometry_status": "reconstructed_blocked",
+      "is_reconstructed": true,
+      "exact_paper_reproduction": "BLOCKED",
+      "coupling_mode": "c0_value_and_normal_flux",
+      "paper_definition": "{(x,y,z) in R^3 | (x - 1/2)^2 + (y - 1/2)^2 + (z - 1/2)^2 <= 1/4}",
+      "expected_exact_volume": 0.5235987755982988,
+      "blocks_seeds": [
+        [
+          [
+            0.32,
+            0.32,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.32,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.5,
+            0.32,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.5,
+            0.32
+          ],
+          [
+            0.5,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.32,
+            0.5,
+            0.32
+          ],
+          [
+            0.32,
+            0.32,
+            0.5
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.5
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.5
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.5
+          ],
+          [
+            0.5,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.6799999999999999,
+            0.5,
+            0.6799999999999999
+          ],
+          [
+            0.5,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.32,
+            0.5,
+            0.6799999999999999
+          ]
+        ],
+        [
+          [
+            0.6799999999999999,
+            0.32,
+            0.32
+          ],
+          [
+            0.765674,
+            0.23432599999999998,
+            0.23432599999999998
+          ],
+          [
+            0.765674,
+            0.765674,
+            0.23432599999999998
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.765674,
+            0.23432599999999998,
+            0.765674
+          ],
+          [
+            0.765674,
+            0.765674,
+            0.765674
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.722837,
+            0.277163,
+            0.277163
+          ],
+          [
+            0.875929,
+            0.5,
+            0.12407099999999999
+          ],
+          [
+            0.722837,
+            0.722837,
+            0.277163
+          ],
+          [
+            0.6799999999999999,
+            0.5,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.5
+          ],
+          [
+            0.875929,
+            0.12407099999999999,
+            0.5
+          ],
+          [
+            0.875929,
+            0.875929,
+            0.5
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.5
+          ],
+          [
+            0.722837,
+            0.277163,
+            0.722837
+          ],
+          [
+            0.875929,
+            0.5,
+            0.875929
+          ],
+          [
+            0.722837,
+            0.722837,
+            0.722837
+          ],
+          [
+            0.6799999999999999,
+            0.5,
+            0.6799999999999999
+          ]
+        ],
+        [
+          [
+            0.23432599999999998,
+            0.23432599999999998,
+            0.23432599999999998
+          ],
+          [
+            0.32,
+            0.32,
+            0.32
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.23432599999999998,
+            0.765674,
+            0.23432599999999998
+          ],
+          [
+            0.23432599999999998,
+            0.23432599999999998,
+            0.765674
+          ],
+          [
+            0.32,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.23432599999999998,
+            0.765674,
+            0.765674
+          ],
+          [
+            0.277163,
+            0.277163,
+            0.277163
+          ],
+          [
+            0.32,
+            0.5,
+            0.32
+          ],
+          [
+            0.277163,
+            0.722837,
+            0.277163
+          ],
+          [
+            0.12407099999999999,
+            0.5,
+            0.12407099999999999
+          ],
+          [
+            0.12407099999999999,
+            0.12407099999999999,
+            0.5
+          ],
+          [
+            0.32,
+            0.32,
+            0.5
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.5
+          ],
+          [
+            0.12407099999999999,
+            0.875929,
+            0.5
+          ],
+          [
+            0.277163,
+            0.277163,
+            0.722837
+          ],
+          [
+            0.32,
+            0.5,
+            0.6799999999999999
+          ],
+          [
+            0.277163,
+            0.722837,
+            0.722837
+          ],
+          [
+            0.12407099999999999,
+            0.5,
+            0.875929
+          ]
+        ],
+        [
+          [
+            0.32,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.765674,
+            0.765674,
+            0.23432599999999998
+          ],
+          [
+            0.23432599999999998,
+            0.765674,
+            0.23432599999999998
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.765674,
+            0.765674,
+            0.765674
+          ],
+          [
+            0.23432599999999998,
+            0.765674,
+            0.765674
+          ],
+          [
+            0.5,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.722837,
+            0.722837,
+            0.277163
+          ],
+          [
+            0.5,
+            0.875929,
+            0.12407099999999999
+          ],
+          [
+            0.277163,
+            0.722837,
+            0.277163
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.5
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.5
+          ],
+          [
+            0.875929,
+            0.875929,
+            0.5
+          ],
+          [
+            0.12407099999999999,
+            0.875929,
+            0.5
+          ],
+          [
+            0.5,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.722837,
+            0.722837,
+            0.722837
+          ],
+          [
+            0.5,
+            0.875929,
+            0.875929
+          ],
+          [
+            0.277163,
+            0.722837,
+            0.722837
+          ]
+        ],
+        [
+          [
+            0.23432599999999998,
+            0.23432599999999998,
+            0.23432599999999998
+          ],
+          [
+            0.765674,
+            0.23432599999999998,
+            0.23432599999999998
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.32
+          ],
+          [
+            0.32,
+            0.32,
+            0.32
+          ],
+          [
+            0.23432599999999998,
+            0.23432599999999998,
+            0.765674
+          ],
+          [
+            0.765674,
+            0.23432599999999998,
+            0.765674
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.32,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.5,
+            0.12407099999999999,
+            0.12407099999999999
+          ],
+          [
+            0.722837,
+            0.277163,
+            0.277163
+          ],
+          [
+            0.5,
+            0.32,
+            0.32
+          ],
+          [
+            0.277163,
+            0.277163,
+            0.277163
+          ],
+          [
+            0.12407099999999999,
+            0.12407099999999999,
+            0.5
+          ],
+          [
+            0.875929,
+            0.12407099999999999,
+            0.5
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.5
+          ],
+          [
+            0.32,
+            0.32,
+            0.5
+          ],
+          [
+            0.5,
+            0.12407099999999999,
+            0.875929
+          ],
+          [
+            0.722837,
+            0.277163,
+            0.722837
+          ],
+          [
+            0.5,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.277163,
+            0.277163,
+            0.722837
+          ]
+        ],
+        [
+          [
+            0.32,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.23432599999999998,
+            0.23432599999999998,
+            0.765674
+          ],
+          [
+            0.765674,
+            0.23432599999999998,
+            0.765674
+          ],
+          [
+            0.765674,
+            0.765674,
+            0.765674
+          ],
+          [
+            0.23432599999999998,
+            0.765674,
+            0.765674
+          ],
+          [
+            0.5,
+            0.32,
+            0.6799999999999999
+          ],
+          [
+            0.6799999999999999,
+            0.5,
+            0.6799999999999999
+          ],
+          [
+            0.5,
+            0.6799999999999999,
+            0.6799999999999999
+          ],
+          [
+            0.32,
+            0.5,
+            0.6799999999999999
+          ],
+          [
+            0.277163,
+            0.277163,
+            0.722837
+          ],
+          [
+            0.722837,
+            0.277163,
+            0.722837
+          ],
+          [
+            0.722837,
+            0.722837,
+            0.722837
+          ],
+          [
+            0.277163,
+            0.722837,
+            0.722837
+          ],
+          [
+            0.5,
+            0.12407099999999999,
+            0.875929
+          ],
+          [
+            0.875929,
+            0.5,
+            0.875929
+          ],
+          [
+            0.5,
+            0.875929,
+            0.875929
+          ],
+          [
+            0.12407099999999999,
+            0.5,
+            0.875929
+          ]
+        ],
+        [
+          [
+            0.23432599999999998,
+            0.23432599999999998,
+            0.23432599999999998
+          ],
+          [
+            0.765674,
+            0.23432599999999998,
+            0.23432599999999998
+          ],
+          [
+            0.765674,
+            0.765674,
+            0.23432599999999998
+          ],
+          [
+            0.23432599999999998,
+            0.765674,
+            0.23432599999999998
+          ],
+          [
+            0.32,
+            0.32,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.32,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.32,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.5,
+            0.12407099999999999,
+            0.12407099999999999
+          ],
+          [
+            0.875929,
+            0.5,
+            0.12407099999999999
+          ],
+          [
+            0.5,
+            0.875929,
+            0.12407099999999999
+          ],
+          [
+            0.12407099999999999,
+            0.5,
+            0.12407099999999999
+          ],
+          [
+            0.277163,
+            0.277163,
+            0.277163
+          ],
+          [
+            0.722837,
+            0.277163,
+            0.277163
+          ],
+          [
+            0.722837,
+            0.722837,
+            0.277163
+          ],
+          [
+            0.277163,
+            0.722837,
+            0.277163
+          ],
+          [
+            0.5,
+            0.32,
+            0.32
+          ],
+          [
+            0.6799999999999999,
+            0.5,
+            0.32
+          ],
+          [
+            0.5,
+            0.6799999999999999,
+            0.32
+          ],
+          [
+            0.32,
+            0.5,
+            0.32
+          ]
+        ]
+      ],
+      "assumptions": [
+        "7-block cubed-sphere decomposition (central cube half-side s=0.18 + 6 frustum caps)",
+        "L2-optimal outer serendipity face parameters rc=0.265674, rm=0.375929 minimizing radial error to R=0.5",
+        "Straight radial mid-edges connecting inner cube corners to outer cap corners",
+        "C0 value + normal-flux interface coupling across all 18 shared faces"
+      ],
+      "provenance_note": "Independent 7-block cubed-sphere reconstruction (1 central cube + 6 curved frustum caps) for Omega_6 with L2-optimal outer serendipity face fit (volume ~0.5207 vs pi/6 ~0.5236). NOT from paper.pdf; exact paper block topology and seeds are BLOCKED.",
+      "measured_metrics": {
+        "reference_degree": 5,
+        "n_nodes_per_axis": 6,
+        "n_blocks": 7,
+        "block_shapes": [
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ]
+        ],
+        "total_dof": 1512,
+        "exterior_boundary_nodes": 216,
+        "n_interface_pairs": 18,
+        "total_paired_interface_nodes": 648,
+        "n_junction_paired_nodes": 312,
+        "min_jacobian_det": 0.0013879187999999995,
+        "max_jacobian_det": 0.020651892724508947,
+        "all_jacobian_positive": true,
+        "measured_volume": 0.5207160858548661,
+        "bounding_box_min": [
+          0.03175603603782352,
+          0.03175603603782352,
+          0.03175603603782352
+        ],
+        "bounding_box_max": [
+          0.9682439639621765,
+          0.9682439639621765,
+          0.9682439639621765
+        ]
+      }
+    }
+  }
+}
