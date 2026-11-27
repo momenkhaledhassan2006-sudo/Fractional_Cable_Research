@@ -1,0 +1,11 @@
+# Core runtime and test dependencies (observed live Python 3.14.6 environment)
+# Note: sympy is intentionally excluded from runtime dependencies (see requirements-dev.txt).
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.1.1
+
+# Optional supporting utilities present in the verified environment (not required by core solver):
+# pandas==3.0.6
+# pillow==12.3.0
+# PyYAML==6.0.3
