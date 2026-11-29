@@ -14,6 +14,7 @@ Start with the three main technical and audit documents in [`reports/`](reports/
 2. **[Paper Errata & Reproducibility Findings (`reports/paper_errata_and_reproducibility_findings.md`)](reports/paper_errata_and_reproducibility_findings.md)** — 20-entry scientific issue register (`ERR-A01`–`ERR-E04`) documenting confirmed mathematical errors, notational slips, the nonlinear $\Phi(v)$ forcing contradiction, the $n=1$ starter discrepancy, the $\Omega_5$ solid-vs-hollow domain contradiction, and missing implementation details in the published article.
 3. **[Verification & Reproducibility Report (`reports/03_verification_and_reproducibility_report.md`)](reports/03_verification_and_reproducibility_report.md)** — Consolidated isolated-environment test logs (`126 passed`), live PDE solver re-execution results, raw `.npz`/CSV provenance checks, and exact reproduction commands.
 4. **[Figure Provenance & Verification (`reports/figure_provenance_and_verification.md`)](reports/figure_provenance_and_verification.md)** — 21-figure lineage audit, fresh clean-directory regeneration proof, and `21 / 21` byte-for-byte PNG SHA-256 hash comparisons.
+5. **[Cold Reproduction & Pre-Publication Audit (`reports/cold_reproduction_audit.md`)](reports/cold_reproduction_audit.md)** — Complete cold-start execution of all `305` solver records (`757.01 s`), independent stdlib+NumPy recalculation, 21-figure regeneration, and clean-clone packaging verification.
 
 ---
 
@@ -65,7 +66,7 @@ Fractional_Cable_Research/
 ├── scripts/                                         # Reproducible CLI entry points
 │   ├── run_experiments.py                           # Run PDE benchmarks, diagnostics & conv. studies
 │   ├── generate_figures.py                          # Generate all 21 figures (PNG + PDF + manifest)
-│   └── run_all.py                                   # End-to-end pipeline (pytest -> solves -> figures)
+│   └── run_all.py                                   # End-to-end pipeline (solves -> figures -> pytest)
 ├── tests/                                           # 11 automated test modules (126 tests total)
 ├── results/                                         # 19 CSV/JSON summary tables + 27 .npz fields
 ├── figures/                                         # 21 PNGs (300 DPI) + 21 vector PDFs + manifest
@@ -132,6 +133,11 @@ python -B scripts/generate_figures.py --results-dir results --figures-dir figure
 
 # Or update figures/ in place:
 python -B scripts/generate_figures.py --results-dir results --figures-dir figures --log-dir logs
+```
+
+### 4. Full End-to-End Cold Reproduction (`experiments -> figures -> pytest`)
+```powershell
+python -B scripts/run_all.py
 ```
 
 ---

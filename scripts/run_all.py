@@ -1,4 +1,4 @@
-"""Full clean-environment reproduction entry point (tests -> experiments -> figures)."""
+"""Full clean-environment reproduction entry point (experiments -> figures -> tests)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="End-to-end clean reproduction: pytest, experiments, and figures."
+        description="End-to-end clean reproduction: experiments, figures, and pytest."
     )
     parser.add_argument(
         "--skip-tests",
@@ -83,14 +83,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     py = sys.executable
 
-    if not args.skip_tests:
-        rc = _run_step(
-            "pytest",
-            [py, "-B", "-m", "pytest", "-p", "no:cacheprovider", "-v", "tests/"],
-        )
-        if rc != 0:
-            return rc
-
     if not args.skip_experiments:
         exp_cmd = [
             py,
@@ -124,6 +116,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.only_figures:
             fig_cmd.extend(["--only", args.only_figures])
         rc = _run_step("generate_figures", fig_cmd)
+        if rc != 0:
+            return rc
+
+    if not args.skip_tests:
+        rc = _run_step(
+            "pytest",
+            [py, "-B", "-m", "pytest", "-p", "no:cacheprovider", "-v", "tests/"],
+        )
         if rc != 0:
             return rc
 

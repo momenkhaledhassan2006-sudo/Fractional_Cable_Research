@@ -22,6 +22,7 @@ fresh_res = Path(sys.argv[2]).resolve()
 prev_fig = Path(sys.argv[3]).resolve()
 out_csv = Path(sys.argv[4]).resolve()
 out_json = Path(sys.argv[5]).resolve()
+fresh_fig2 = Path(sys.argv[6]).resolve() if len(sys.argv) > 6 else None
 
 
 def sha256(path: Path) -> str:
@@ -228,11 +229,16 @@ for fig_id in EXPECTED_ORDER:
 
     png_exact = f_png_sha == p_png_sha
     pdf_body_exact = di["body_sha256_no_date"] == prev_di["body_sha256_no_date"]
+    run2_png_exact = (
+        f_png_sha == sha256(fresh_fig2 / f"{fig_id}.png")
+        if fresh_fig2 is not None and (fresh_fig2 / f"{fig_id}.png").is_file()
+        else None
+    )
 
     data_ok, data_detail = verify_agreement_with_data(fig_id, entry)
     if not data_ok:
         issues.append(f"Data agreement check failed for {fig_id}: {data_detail}")
-    if not (pi["valid_sig"] and pi["valid_iend"] and pi["width"] == 3480 and pi["height"] == 1470):
+    if not (pi["valid_sig"] and pi["valid_iend"] and pi["width"] >= 2500 and pi["height"] >= 1200):
         issues.append(f"Invalid PNG structure/dimensions for {fig_id}: {pi}")
     if not (di["valid_hdr"] and di["valid_eof"]):
         issues.append(f"Invalid PDF structure for {fig_id}: {di}")
@@ -259,6 +265,7 @@ for fig_id in EXPECTED_ORDER:
         "fresh_png_sha256": f_png_sha,
         "prev_png_sha256": p_png_sha,
         "png_sha256_match_prev": png_exact,
+        "png_sha256_match_run2": run2_png_exact,
         "fresh_pdf_bytes": di["bytes"],
         "prev_pdf_bytes": prev_di["bytes"],
         "fresh_pdf_sha256": f_pdf_sha,

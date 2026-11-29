@@ -320,3 +320,99 @@
 2026-11-27 21:59:02,378Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/topology_single_block M=16 N=16 status=converged rms=1.1619e-03 res_rhs_pr=3.949e+00 cpu=1.049s
 2026-11-27 21:59:02,378Z | INFO |   [diag] T3_2D_Omega1_T9_a04_b08/topology_single_block M=32 N=32 status=converged rms=3.0087e-04 res_rhs_pr=3.957e+00 cpu=0.731s
 2026-11-27 21:59:02,378Z | INFO | Running diagnostic T3_2D_Omega2_T10_a05_b05 [topology_single_block]
+2026-11-27 21:59:03,795Z | INFO |   [diag] T3_2D_Omega2_T10_a05_b05/topology_single_block M=4 N=4 status=converged rms=1.0764e-02 res_rhs_pr=3.853e+00 cpu=0.001s
+2026-11-27 21:59:03,795Z | INFO |   [diag] T3_2D_Omega2_T10_a05_b05/topology_single_block M=8 N=8 status=converged rms=4.3563e-03 res_rhs_pr=3.762e+00 cpu=0.002s
+2026-11-27 21:59:03,795Z | INFO |   [diag] T3_2D_Omega2_T10_a05_b05/topology_single_block M=16 N=16 status=converged rms=1.1674e-03 res_rhs_pr=3.913e+00 cpu=0.749s
+2026-11-27 21:59:03,795Z | INFO |   [diag] T3_2D_Omega2_T10_a05_b05/topology_single_block M=32 N=32 status=converged rms=3.0191e-04 res_rhs_pr=3.953e+00 cpu=0.578s
+2026-11-27 21:59:03,795Z | INFO | Running diagnostic T3_2D_Omega3_T11_a025_b075 [coupling_decoupled_exact_dirichlet]
+2026-11-27 21:59:10,627Z | INFO |   [diag] T3_2D_Omega3_T11_a025_b075/coupling_decoupled_exact_dirichlet M=4 N=4 status=converged rms=4.4382e-03 res_rhs_pr=5.000e-01 cpu=0.001s
+2026-11-27 21:59:10,628Z | INFO |   [diag] T3_2D_Omega3_T11_a025_b075/coupling_decoupled_exact_dirichlet M=8 N=8 status=converged rms=1.2925e-03 res_rhs_pr=5.000e-01 cpu=0.297s
+2026-11-27 21:59:10,628Z | INFO |   [diag] T3_2D_Omega3_T11_a025_b075/coupling_decoupled_exact_dirichlet M=16 N=16 status=converged rms=3.4839e-04 res_rhs_pr=5.000e-01 cpu=0.460s
+2026-11-27 21:59:10,628Z | INFO |   [diag] T3_2D_Omega3_T11_a025_b075/coupling_decoupled_exact_dirichlet M=32 N=32 status=converged rms=9.0351e-05 res_rhs_pr=5.000e-01 cpu=5.679s
+2026-11-27 21:59:10,628Z | INFO | Running diagnostic T3_2D_Omega4_T12_a05_b025 [topology_4_block_quadrant]
+2026-11-27 21:59:22,803Z | INFO |   [diag] T3_2D_Omega4_T12_a05_b025/topology_4_block_quadrant M=4 N=4 status=converged rms=1.4251e-02 res_rhs_pr=3.085e+00 cpu=0.001s
+2026-11-27 21:59:22,803Z | INFO |   [diag] T3_2D_Omega4_T12_a05_b025/topology_4_block_quadrant M=8 N=8 status=converged rms=6.2112e-04 res_rhs_pr=3.026e+00 cpu=0.388s
+2026-11-27 21:59:22,803Z | INFO |   [diag] T3_2D_Omega4_T12_a05_b025/topology_4_block_quadrant M=16 N=16 status=converged rms=1.6080e-04 res_rhs_pr=2.973e+00 cpu=0.456s
+2026-11-27 21:59:22,803Z | INFO |   [diag] T3_2D_Omega4_T12_a05_b025/topology_4_block_quadrant M=32 N=32 status=converged rms=4.1580e-05 res_rhs_pr=3.110e+00 cpu=10.883s
+2026-11-27 21:59:22,803Z | INFO | Running diagnostic T4_3D_Omega5_T13_a02_b08 [topology_omega5_solid_stated]
+2026-11-27 22:02:33,858Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/topology_omega5_solid_stated M=5 N=5 status=converged rms=1.2468e-02 res_rhs_pr=1.442e+00 cpu=0.348s
+2026-11-27 22:02:33,859Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/topology_omega5_solid_stated M=10 N=10 status=converged rms=3.4471e-03 res_rhs_pr=1.982e+00 cpu=1.392s
+2026-11-27 22:02:33,859Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/topology_omega5_solid_stated M=15 N=15 status=converged rms=1.5841e-03 res_rhs_pr=1.923e+00 cpu=21.371s
+2026-11-27 22:02:33,859Z | INFO |   [diag] T4_3D_Omega5_T13_a02_b08/topology_omega5_solid_stated M=20 N=20 status=converged rms=9.0579e-04 res_rhs_pr=2.000e+00 cpu=163.669s
+2026-11-27 22:02:33,859Z | INFO | Running diagnostic T4_3D_Omega5_T13_a075_b075 [topology_omega5_solid_stated]
+2026-11-27 22:02:53,690Z | INFO |   [diag] T4_3D_Omega5_T13_a075_b075/topology_omega5_solid_stated M=5 N=5 status=converged rms=3.7097e-03 res_rhs_pr=1.442e+00 cpu=0.198s
+2026-11-27 22:02:53,690Z | INFO |   [diag] T4_3D_Omega5_T13_a075_b075/topology_omega5_solid_stated M=10 N=10 status=converged rms=9.9046e-04 res_rhs_pr=1.982e+00 cpu=1.051s
+2026-11-27 22:02:53,690Z | INFO |   [diag] T4_3D_Omega5_T13_a075_b075/topology_omega5_solid_stated M=15 N=15 status=converged rms=4.5144e-04 res_rhs_pr=1.923e+00 cpu=17.722s
+2026-11-27 22:02:53,690Z | INFO | Running diagnostic T4_3D_Omega6_T14_a05_b08 [topology_omega6_7block_cubed_sphere]
+2026-11-27 22:03:05,322Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/topology_omega6_7block_cubed_sphere M=5 N=5 status=converged rms=1.2205e-02 res_rhs_pr=1.778e+00 cpu=0.138s
+2026-11-27 22:03:05,322Z | INFO |   [diag] T4_3D_Omega6_T14_a05_b08/topology_omega6_7block_cubed_sphere M=10 N=10 status=converged rms=3.1567e-03 res_rhs_pr=2.000e+00 cpu=11.107s
+2026-11-27 22:03:05,322Z | INFO | Running diagnostic T4_3D_Omega6_T14_a04_b04 [topology_omega6_7block_cubed_sphere]
+2026-11-27 22:03:17,158Z | INFO |   [diag] T4_3D_Omega6_T14_a04_b04/topology_omega6_7block_cubed_sphere M=5 N=5 status=converged rms=1.5120e-02 res_rhs_pr=1.778e+00 cpu=0.188s
+2026-11-27 22:03:17,158Z | INFO |   [diag] T4_3D_Omega6_T14_a04_b04/topology_omega6_7block_cubed_sphere M=10 N=10 status=converged rms=3.9561e-03 res_rhs_pr=2.000e+00 cpu=11.273s
+2026-11-27 22:03:17,203Z | INFO | Paper manifest complete: 120 primary rows, 133 diagnostic rows
+2026-11-27 22:03:17,204Z | INFO | Running temporal convergence study conv_t_2d_rect_t1 (test1_2d): At M=12, spectral spatial error of exp(x+y) on [0,1]^2 is ~1e-13 << 1.2e-5 temporal error at N=64.
+2026-11-27 22:03:17,225Z | INFO |   [temporal] conv_t_2d_rect_t1 M=12 N=4 rms=3.8266e-03 co_rms=- l2=5.5960e-03 cpu=0.001s
+2026-11-27 22:03:17,225Z | INFO |   [temporal] conv_t_2d_rect_t1 M=12 N=8 rms=8.6804e-04 co_rms=2.1402 l2=1.2694e-03 cpu=0.001s
+2026-11-27 22:03:17,225Z | INFO |   [temporal] conv_t_2d_rect_t1 M=12 N=16 rms=2.0487e-04 co_rms=2.0830 l2=2.9961e-04 cpu=0.002s
+2026-11-27 22:03:17,225Z | INFO |   [temporal] conv_t_2d_rect_t1 M=12 N=32 rms=4.9358e-05 co_rms=2.0534 l2=7.2182e-05 cpu=0.003s
+2026-11-27 22:03:17,225Z | INFO |   [temporal] conv_t_2d_rect_t1 M=12 N=64 rms=1.2033e-05 co_rms=2.0363 l2=1.7597e-05 cpu=0.008s
+2026-11-27 22:03:17,225Z | INFO | Running temporal convergence study conv_t_2d_rect_t2 (test2_2d): At M=16, spectral spatial error of cos(x)*cos(y) on [0,pi]^2 is ~1e-11 << ~6e-5 temporal error at N=80.
+2026-11-27 22:03:20,227Z | INFO |   [temporal] conv_t_2d_rect_t2 M=16 N=10 rms=3.7982e-03 co_rms=- l2=1.5599e-02 cpu=0.354s
+2026-11-27 22:03:20,227Z | INFO |   [temporal] conv_t_2d_rect_t2 M=16 N=20 rms=9.7641e-04 co_rms=1.9598 l2=4.0201e-03 cpu=0.412s
+2026-11-27 22:03:20,227Z | INFO |   [temporal] conv_t_2d_rect_t2 M=16 N=40 rms=2.4776e-04 co_rms=1.9786 l2=1.0208e-03 cpu=0.730s
+2026-11-27 22:03:20,227Z | INFO |   [temporal] conv_t_2d_rect_t2 M=16 N=80 rms=6.2449e-05 co_rms=1.9882 l2=2.5735e-04 cpu=1.494s
+2026-11-27 22:03:20,227Z | INFO | Running temporal convergence study conv_t_2d_nonrect_o3 (test3_2d): On 0.5x0.5 affine blocks at M=14, spatial error of sin(pi*x)*sin(pi*y) is < 1e-12 << ~1e-5 temporal error at N=64.
+2026-11-27 22:03:20,941Z | INFO |   [temporal] conv_t_2d_nonrect_o3 M=14 N=4 rms=9.4032e-03 co_rms=- l2=9.4742e-03 cpu=0.052s
+2026-11-27 22:03:20,941Z | INFO |   [temporal] conv_t_2d_nonrect_o3 M=14 N=8 rms=2.5420e-03 co_rms=1.8872 l2=2.5612e-03 cpu=0.149s
+2026-11-27 22:03:20,941Z | INFO |   [temporal] conv_t_2d_nonrect_o3 M=14 N=16 rms=6.5900e-04 co_rms=1.9476 l2=6.6397e-04 cpu=0.121s
+2026-11-27 22:03:20,941Z | INFO |   [temporal] conv_t_2d_nonrect_o3 M=14 N=32 rms=1.6766e-04 co_rms=1.9748 l2=1.6892e-04 cpu=0.131s
+2026-11-27 22:03:20,941Z | INFO |   [temporal] conv_t_2d_nonrect_o3 M=14 N=64 rms=4.2276e-05 co_rms=1.9876 l2=4.2595e-05 cpu=0.203s
+2026-11-27 22:03:20,941Z | INFO | Running temporal convergence study conv_t_3d_rect_t1 (test1_3d): At M=10, spectral spatial error of exp(x+y+z) on [0,1]^3 is ~1e-11 << 2.7e-5 temporal error at N=40.
+2026-11-27 22:03:21,175Z | INFO |   [temporal] conv_t_3d_rect_t1 M=10 N=5 rms=1.8883e-03 co_rms=- l2=3.3232e-03 cpu=0.100s
+2026-11-27 22:03:21,175Z | INFO |   [temporal] conv_t_3d_rect_t1 M=10 N=10 rms=4.5114e-04 co_rms=2.0654 l2=7.9399e-04 cpu=0.033s
+2026-11-27 22:03:21,175Z | INFO |   [temporal] conv_t_3d_rect_t1 M=10 N=20 rms=1.0982e-04 co_rms=2.0384 l2=1.9327e-04 cpu=0.040s
+2026-11-27 22:03:21,175Z | INFO |   [temporal] conv_t_3d_rect_t1 M=10 N=40 rms=2.7060e-05 co_rms=2.0209 l2=4.7621e-05 cpu=0.042s
+2026-11-27 22:03:21,176Z | INFO | Running temporal convergence study conv_t_3d_nonrect_o5h (test4_3d): On the curved 2-block hollow annulus at M=10, spatial error of sin(pi*x)*sin(pi*y)*sin(pi*z) is ~1e-8 << ~1e-4 temporal error at N=40.
+2026-11-27 22:03:23,637Z | INFO |   [temporal] conv_t_3d_nonrect_o5h M=10 N=5 rms=1.8046e-03 co_rms=- l2=2.8022e-03 cpu=0.354s
+2026-11-27 22:03:23,637Z | INFO |   [temporal] conv_t_3d_nonrect_o5h M=10 N=10 rms=4.8547e-04 co_rms=1.8942 l2=7.5378e-04 cpu=0.312s
+2026-11-27 22:03:23,637Z | INFO |   [temporal] conv_t_3d_nonrect_o5h M=10 N=20 rms=1.2572e-04 co_rms=1.9491 l2=1.9514e-04 cpu=0.700s
+2026-11-27 22:03:23,637Z | INFO |   [temporal] conv_t_3d_nonrect_o5h M=10 N=40 rms=3.2027e-05 co_rms=1.9729 l2=4.9642e-05 cpu=0.786s
+2026-11-27 22:03:23,637Z | INFO | Running spatial convergence study conv_p_2d_rect_t2 (test2_2d): Fixed tau=0.005 keeps BDF2-WSGD temporal floor at ~2.4e-6, cleanly exposing spectral spatial decay across M=2..8 before hitting the temporal floor.
+2026-11-27 22:03:27,791Z | INFO |   [spatial] conv_p_2d_rect_t2 M=2 N=400 rms=1.1861e-33 co_rms=- l2=7.4522e-33 cpu=0.115s
+2026-11-27 22:03:27,791Z | INFO |   [spatial] conv_p_2d_rect_t2 M=4 N=400 rms=1.6344e-04 co_rms=-96.7985 l2=6.9888e-04 cpu=0.126s
+2026-11-27 22:03:27,791Z | INFO |   [spatial] conv_p_2d_rect_t2 M=6 N=400 rms=2.5891e-06 co_rms=10.2231 l2=8.8734e-06 cpu=0.135s
+2026-11-27 22:03:27,791Z | INFO |   [spatial] conv_p_2d_rect_t2 M=8 N=400 rms=2.2679e-06 co_rms=0.4604 l2=9.5870e-06 cpu=0.148s
+2026-11-27 22:03:27,791Z | INFO |   [spatial] conv_p_2d_rect_t2 M=10 N=400 rms=2.4401e-06 co_rms=-0.3279 l2=1.0239e-05 cpu=0.181s
+2026-11-27 22:03:27,791Z | INFO |   [spatial] conv_p_2d_rect_t2 M=12 N=400 rms=2.4844e-06 co_rms=-0.0985 l2=1.0350e-05 cpu=3.444s
+2026-11-27 22:03:27,791Z | INFO | Running spatial convergence study conv_p_2d_nonrect_o2 (test3_2d): Fixed tau=0.005 keeps temporal floor at ~4e-6, exposing curved isoparametric spectral decay on 2-block Omega_2 across M=2..10.
+2026-11-27 22:03:42,440Z | INFO |   [spatial] conv_p_2d_nonrect_o2 M=2 N=200 rms=6.0996e-02 co_rms=- l2=1.6629e-01 cpu=0.050s
+2026-11-27 22:03:42,440Z | INFO |   [spatial] conv_p_2d_nonrect_o2 M=4 N=200 rms=1.0708e-03 co_rms=5.8319 l2=1.5817e-03 cpu=0.054s
+2026-11-27 22:03:42,440Z | INFO |   [spatial] conv_p_2d_nonrect_o2 M=6 N=200 rms=8.6628e-05 co_rms=6.2017 l2=1.1385e-04 cpu=0.064s
+2026-11-27 22:03:42,440Z | INFO |   [spatial] conv_p_2d_nonrect_o2 M=8 N=200 rms=7.9062e-06 co_rms=8.3216 l2=1.5469e-05 cpu=1.529s
+2026-11-27 22:03:42,440Z | INFO |   [spatial] conv_p_2d_nonrect_o2 M=10 N=200 rms=7.1242e-06 co_rms=0.4667 l2=1.4787e-05 cpu=3.167s
+2026-11-27 22:03:42,440Z | INFO |   [spatial] conv_p_2d_nonrect_o2 M=12 N=200 rms=7.1864e-06 co_rms=-0.0476 l2=1.4786e-05 cpu=9.768s
+2026-11-27 22:03:42,440Z | INFO | Running spatial convergence study conv_p_3d_rect_t1 (test1_3d): Fixed tau=0.005 keeps temporal floor at ~1.0e-6 while running in <1s, exposing 3D spectral convergence from M=2..6.
+2026-11-27 22:03:42,814Z | INFO |   [spatial] conv_p_3d_rect_t1 M=2 N=200 rms=2.0277e-03 co_rms=- l2=5.7351e-03 cpu=0.036s
+2026-11-27 22:03:42,814Z | INFO |   [spatial] conv_p_3d_rect_t1 M=3 N=200 rms=9.1064e-05 co_rms=7.6531 l2=1.9594e-04 cpu=0.037s
+2026-11-27 22:03:42,814Z | INFO |   [spatial] conv_p_3d_rect_t1 M=4 N=200 rms=3.9150e-06 co_rms=10.9383 l2=6.7606e-06 cpu=0.038s
+2026-11-27 22:03:42,814Z | INFO |   [spatial] conv_p_3d_rect_t1 M=5 N=200 rms=1.0003e-06 co_rms=6.1149 l2=1.8843e-06 cpu=0.036s
+2026-11-27 22:03:42,814Z | INFO |   [spatial] conv_p_3d_rect_t1 M=6 N=200 rms=1.0152e-06 co_rms=-0.0813 l2=1.8806e-06 cpu=0.045s
+2026-11-27 22:03:42,814Z | INFO |   [spatial] conv_p_3d_rect_t1 M=8 N=200 rms=1.0481e-06 co_rms=-0.1107 l2=1.8807e-06 cpu=0.166s
+2026-11-27 22:03:42,814Z | INFO | Running spatial convergence study conv_p_3d_nonrect_o5h (test4_3d): Fixed tau=0.0125 keeps temporal floor at ~2e-5, cleanly resolving 3D curved multi-block spatial spectral decay across M=2..8.
+2026-11-27 22:03:46,425Z | INFO |   [spatial] conv_p_3d_nonrect_o5h M=2 N=80 rms=1.5086e-01 co_rms=- l2=1.9635e-01 cpu=0.017s
+2026-11-27 22:03:46,425Z | INFO |   [spatial] conv_p_3d_nonrect_o5h M=3 N=80 rms=1.5709e-02 co_rms=5.5791 l2=1.4009e-02 cpu=0.019s
+2026-11-27 22:03:46,425Z | INFO |   [spatial] conv_p_3d_nonrect_o5h M=4 N=80 rms=8.0099e-03 co_rms=2.3413 l2=6.5955e-03 cpu=0.027s
+2026-11-27 22:03:46,425Z | INFO |   [spatial] conv_p_3d_nonrect_o5h M=5 N=80 rms=1.3831e-03 co_rms=7.8711 l2=1.0404e-03 cpu=1.361s
+2026-11-27 22:03:46,425Z | INFO |   [spatial] conv_p_3d_nonrect_o5h M=6 N=80 rms=8.2065e-05 co_rms=15.4920 l2=7.2320e-05 cpu=1.762s
+2026-11-27 22:03:46,425Z | INFO |   [spatial] conv_p_3d_nonrect_o5h M=8 N=80 rms=1.0604e-05 co_rms=7.1130 l2=1.3631e-05 cpu=0.339s
+2026-11-27 22:03:46,426Z | INFO | Running spatial convergence study conv_p_3d_nonrect_o6 (test4_3d): Fixed tau=0.0125 keeps temporal floor at ~2e-5, exposing 3D curved single-block sphere spectral decay across M=2..8.
+2026-11-27 22:03:47,571Z | INFO |   [spatial] conv_p_3d_nonrect_o6 M=2 N=80 rms=2.0517e-02 co_rms=- l2=4.4426e-02 cpu=0.014s
+2026-11-27 22:03:47,571Z | INFO |   [spatial] conv_p_3d_nonrect_o6 M=3 N=80 rms=4.0683e-03 co_rms=3.9905 l2=6.0459e-03 cpu=0.015s
+2026-11-27 22:03:47,571Z | INFO |   [spatial] conv_p_3d_nonrect_o6 M=4 N=80 rms=1.9670e-04 co_rms=10.5300 l2=3.0898e-04 cpu=0.017s
+2026-11-27 22:03:47,571Z | INFO |   [spatial] conv_p_3d_nonrect_o6 M=5 N=80 rms=7.9151e-05 co_rms=4.0796 l2=6.1747e-05 cpu=0.025s
+2026-11-27 22:03:47,571Z | INFO |   [spatial] conv_p_3d_nonrect_o6 M=6 N=80 rms=2.0636e-05 co_rms=7.3733 l2=2.7266e-05 cpu=0.904s
+2026-11-27 22:03:47,571Z | INFO |   [spatial] conv_p_3d_nonrect_o6 M=8 N=80 rms=1.9926e-05 co_rms=0.1217 l2=2.6505e-05 cpu=0.130s
+2026-11-27 22:03:47,578Z | INFO | Convergence studies complete: 22 temporal rows, 30 spatial rows
+2026-11-27 22:03:47,578Z | INFO | UTC End: 2026-11-27T22:03:47.578674+00:00 | Total wall time: 757.01s
+2026-11-27 22:03:47,578Z | INFO | === Fractional Cable Experiment Suite Finished ===
+### run_experiments.py exit=0  END 2026-11-28T00:03:47.6853974+02:00
