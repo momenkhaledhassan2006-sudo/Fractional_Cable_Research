@@ -32,8 +32,6 @@ tmp/
 temp/
 scratch/
 
-# Local handover archive bundle (generated submission package; source repo is root)
-professor_handover/
 
 # Copyrighted publisher PDF (preserve locally; do not redistribute publicly without permission)
 paper.pdf
@@ -52,3 +50,6 @@ Thumbs.db
 Desktop.ini
 *.swp
 *~
+
+# Generated run logs
+logs/

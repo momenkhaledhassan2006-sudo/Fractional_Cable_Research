@@ -230,7 +230,6 @@ Promising directions for future extension include:
 
 ### Project Documentation Map
 - **Paper Errata & Reproducibility Issue Register:** [`reports/paper_errata_and_reproducibility_findings.md`](paper_errata_and_reproducibility_findings.md)
-- **Consolidated Verification & Reproducibility Evidence:** [`reports/03_verification_and_reproducibility_report.md`](03_verification_and_reproducibility_report.md)
 - **21-Figure Provenance & Hash Verification:** [`reports/figure_provenance_and_verification.md`](figure_provenance_and_verification.md)
-- **Supporting Milestone Verification & Decision Logs:** [`reports/verification_report.md`](verification_report.md), [`reports/decision_log.md`](decision_log.md), [`reports/deviations.md`](deviations.md), [`reports/geometry_status.md`](geometry_status.md)
+- **Deviations from the paper and geometry reconstruction notes:** [`deviations.md`](deviations.md), [`geometry_status.md`](geometry_status.md)
 - **Original Baseline Research Specifications (Preserved Unmodified):** [`research/reproduction_spec.md`](../research/reproduction_spec.md), [`research/equation_audit.md`](../research/equation_audit.md), [`research/unresolved_questions.md`](../research/unresolved_questions.md), [`research/experiment_manifest.csv`](../research/experiment_manifest.csv), [`research/figure_manifest.csv`](../research/figure_manifest.csv), [`research/reproduction_checklist.md`](../research/reproduction_checklist.md)

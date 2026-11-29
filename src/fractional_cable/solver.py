@@ -40,7 +40,7 @@ from .wsgd import wsgd_history_convolution, wsgd_weights
 
 # Condensed free-system size threshold below which multi-threaded BLAS3
 # scipy.linalg.lu_factor outperforms single-threaded sparse SuperLU on dense
-# spectral blocks and 3D multi-block Laplacians (see D-006 in decision_log.md).
+# spectral blocks and 3D multi-block Laplacians.
 _DENSE_FREE_THRESHOLD = 23000
 _GMRES_FREE_THRESHOLD = 300
 

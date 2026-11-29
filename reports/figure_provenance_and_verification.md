@@ -22,7 +22,7 @@ python scripts/generate_figures.py `
   --log-dir $env:TEMP\fc_audit_env\logs_fresh
 ```
 
-A second clean run (`figures_fresh_run2`) was executed immediately afterward into a separate empty directory to test run-to-run determinism directly. Full execution logs and SHA-256 inventories are archived in `professor_handover/evidence/figure_generation_log.txt`, `professor_handover/evidence/figure_provenance.csv`, and `professor_handover/evidence/figure_hashes.csv`.
+A second clean run (`figures_fresh_run2`) was executed immediately afterward into a separate empty directory to test run-to-run determinism directly.
 
 ### Summary of Regeneration Outcomes
 

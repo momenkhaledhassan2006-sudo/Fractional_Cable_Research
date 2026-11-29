@@ -61,7 +61,6 @@ def test_governance_logs_and_packaging_files_present() -> None:
         "requirements.txt",
         "requirements-dev.txt",
         "README.md",
-        "reports/decision_log.md",
         "reports/deviations.md",
         "reports/geometry_status.md",
     ):
