@@ -36,12 +36,22 @@ REQUIRED_RESEARCH_FILES = (
     "unresolved_questions.md",
 )
 
-EXPECTED_VERSIONS = {
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "matplotlib": "3.11.2",
-    "pytest": "9.1.1",
+MIN_VERSIONS = {
+    "numpy": (2, 0),
+    "scipy": (1, 12),
+    "matplotlib": (3, 8),
+    "pytest": (8, 0),
 }
+
+
+def _parse_version_tuple(ver_str: str) -> tuple[int, ...]:
+    parts = []
+    for token in ver_str.split("."):
+        digits = "".join(ch for ch in token if ch.isdigit())
+        if not digits:
+            break
+        parts.append(int(digits))
+    return tuple(parts)
 
 
 def test_reference_files_present() -> None:
@@ -147,18 +157,23 @@ def test_clean_import_without_sympy_or_prohibited_packages() -> None:
 
 def test_python_and_core_dependency_versions() -> None:
     assert sys.version_info >= (3, 11)
-    for pkg_name, expected_ver in EXPECTED_VERSIONS.items():
-        assert md.version(pkg_name) == expected_ver
+    for pkg_name, min_ver in MIN_VERSIONS.items():
+        installed = _parse_version_tuple(md.version(pkg_name))
+        assert installed >= min_ver, f"{pkg_name} {installed} < required {min_ver}"
 
-    req_txt = (REPO_ROOT / "requirements.txt").read_text(encoding="utf-8")
-    for pkg_name, expected_ver in EXPECTED_VERSIONS.items():
-        assert f"{pkg_name}=={expected_ver}" in req_txt
-    assert "sympy==" not in [
-        line.strip() for line in req_txt.splitlines() if line.strip() and not line.strip().startswith("#")
+    req_lines = [
+        line.strip()
+        for line in (REPO_ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.strip().startswith("#")
     ]
+    for pkg_name in ("numpy", "scipy", "matplotlib"):
+        assert any(line.startswith(pkg_name) for line in req_lines), f"Missing {pkg_name} in requirements.txt"
+    assert not any(line.startswith("sympy") for line in req_lines)
+    assert not any(line.startswith("pytest") for line in req_lines)
 
     req_dev = (REPO_ROOT / "requirements-dev.txt").read_text(encoding="utf-8")
-    assert "sympy==1.14.0" in req_dev
+    assert "sympy" in req_dev
+    assert "pytest" in req_dev
 
 
 def test_matrix_like_supports_dense_and_scipy_sparse() -> None:

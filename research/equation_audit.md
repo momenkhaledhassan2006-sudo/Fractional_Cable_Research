@@ -1,6 +1,6 @@
 # Independent Mathematical & Equation Audit
 
-**Source Paper:** A. Ghoreyshi, M. Abbaszadeh, M. Dehghan, *Eng. Anal. Bound. Elem.* **194** (2027) 107117 ([paper.pdf](file:///d:/Fractional_Cable_Research/paper.pdf)).
+**Source Paper:** A. Ghoreyshi, M. Abbaszadeh, M. Dehghan, *Eng. Anal. Bound. Elem.* **194** (2027) 107117 (`paper.pdf`).
 
 > **Audit Policy:** Every formula below was derived and verified independently (analytically and via symbolic/numeric checks in SymPy/NumPy) and cross-checked against an independent verification report (including an independent prototype solver on 2D rectangular, 3D rectangular, and $\Omega_1$ cases). No expression in the paper is silently corrected: for every discrepancy, we present **(i) the paper's exact expression**, **(ii) our independent derivation**, and **(iii) the result of substituting the paper's expression back into the governing equation**.
 

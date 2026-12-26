@@ -9,15 +9,16 @@ description = "Independent numerical reproduction of the BDF2-WSGD Legendre fini
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "numpy==2.5.3",
-    "scipy==1.18.1",
-    "matplotlib==3.11.2",
+    "numpy>=2.0",
+    "scipy>=1.12",
+    "matplotlib>=3.8",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest==9.1.1",
-    "sympy==1.14.0",
+    "pytest>=8.0",
+    "sympy>=1.12",
+    "mpmath>=1.3",
 ]
 
 [tool.setuptools.packages.find]

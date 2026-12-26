@@ -17,7 +17,7 @@ To verify that every committed figure in [`figures/`](../figures/) is genuinely 
 
 ```powershell
 python scripts/generate_figures.py `
-  --results-dir d:\Fractional_Cable_Research\results `
+  --results-dir ./results `
   --figures-dir $env:TEMP\fc_audit_env\figures_fresh `
   --log-dir $env:TEMP\fc_audit_env\logs_fresh
 ```
@@ -29,7 +29,7 @@ A second clean run (`figures_fresh_run2`) was executed immediately afterward int
 | Verification Check | Result | Evidence |
 | :--- | :---: | :--- |
 | Clean output directory initially empty | **PASS** | Created fresh empty `$env:TEMP\fc_audit_env\figures_fresh` |
-| Committed `figures/` preserved untouched | **PASS** | Zero timestamps or bytes modified in `d:\Fractional_Cable_Research\figures\` |
+| Committed `figures/` preserved untouched | **PASS** | Zero timestamps or bytes modified in `figures/` |
 | Expected file count created | **PASS (`43 / 43`)** | `21` `.png` (300 DPI) + `21` `.pdf` (vector) + `1` `figures_manifest_report.json` |
 | Total wall-clock generation time | **`35.71 s`** | UTC `2026-11-27T20:59:12Z` to `2026-11-27T20:59:47Z` |
 | PNG SHA-256 exact match: Fresh Run 1 vs. Fresh Run 2 | **PASS (`21 / 21`)** | 100% byte-for-byte deterministic raster output |
@@ -68,15 +68,15 @@ All source functions reside in [`src/fractional_cable/figures_export.py`](../src
 | 6 | `Fig06.{png,pdf}` | Original paper (`Fig. 6`, p. 16) | `_render_fig06` | `paper_tables_summary.json` (`T1_2D_T3_a05_b05`), `fields/T1_2D_T3_a05_b05_M32.npz` | Computed PDE results (local CPU + $M=32$ surface $V^N$) | No | Yes (`max=7.3891`) | Yes (`SHA-256` exact) |
 | 7 | `Fig07.{png,pdf}` | Original paper (`Fig. 7`, p. 17) | `_render_fig07` | `paper_tables_summary.json` (`T1_3D_T6_a06_b09`), `fields/T1_3D_T6_a06_b09_M20.npz` | Computed PDE results (3D RMS/$L^2_{\text{LGL}}$ + $M=20$ scatter) | No | Yes (`9261` nodes) | Yes (`SHA-256` exact) |
 | 8 | `Fig08.{png,pdf}` | Original paper (`Fig. 8`, p. 17) | `_render_fig08` | `paper_tables_summary.json` (`T1_3D_T6_a06_b09`), `fields/T1_3D_T6_a06_b09_M20.npz` | Computed PDE results (local CPU + $M=20$ boundary $V^N$) | No | Yes (`[1.0, 20.086]`) | Yes (`SHA-256` exact) |
-| 9 | `Fig09.{png,pdf}` | Original paper (`Fig. 9`, p. 19) | `_render_fig09` | `paper_tables_summary.json` (`T2_2D_T7_a03_b03`), `fields/T2_2D_T7_a03_b03_M40.npz` | Computed PDE results (RMS curve + $M=40$ density $V^N$) | No | Yes (`[-8.0, +8.0]`) | Yes (`SHA-256` exact) |
-| 10 | `Fig10.{png,pdf}` | Original paper (`Fig. 10`, p. 19) | `_render_fig10` | `paper_tables_summary.json` (`T2_3D_T8_a01_b03`), `fields/T2_3D_T8_a01_b03_M20.npz` | Computed PDE results (3D RMS/$L^2_{\text{LGL}}$ + $M=20$ boundary) | No | Yes (`[-8.0, +8.0]`) | Yes (`SHA-256` exact) |
+| 9 | `Fig09.{png,pdf}` | Original paper (`Fig. 9`, p. 19) | `_render_fig09` | `paper_tables_summary.json` (`T2_2D_T7_a03_b03`), `fields/T2_2D_T7_a03_b03_M40.npz` | Computed PDE results (RMS curve + $M=40$ density $V^N$) | No | Yes (`[-9.5137, +9.5137]`) | Yes (`SHA-256` exact) |
+| 10 | `Fig10.{png,pdf}` | Original paper (`Fig. 10`, p. 19) | `_render_fig10` | `paper_tables_summary.json` (`T2_3D_T8_a01_b03`), `fields/T2_3D_T8_a01_b03_M20.npz` | Computed PDE results (3D RMS/$L^2_{\text{LGL}}$ + $M=20$ boundary) | No | Yes (`[-9.5137, +9.5137]`) | Yes (`SHA-256` exact) |
 | 11 | `Fig11.{png,pdf}` | Original paper (`Fig. 11`, p. 20) | `_render_2d_fbm_pair` | `fields/T3_2D_Omega1_default_reconstructed_a04_b08_M32.npz` | Computed 2D FBM PDE results ($\Omega_1$ 4-block, $M=32$) | No | Yes (`err<=9.622e-4`) | Yes (`SHA-256` exact) |
 | 12 | `Fig12.{png,pdf}` | Original paper (`Fig. 12`, p. 20) | `_render_2d_fbm_pair` | `fields/T3_2D_Omega2_default_reconstructed_a05_b05_M32.npz` | Computed 2D FBM PDE results ($\Omega_2$ 2-block, $M=32$) | No | Yes (`err<=8.339e-4`) | Yes (`SHA-256` exact) |
 | 13 | `Fig13.{png,pdf}` | Original paper (`Fig. 13`, p. 21) | `_render_2d_fbm_pair` | `fields/T3_2D_Omega3_default_reconstructed_a025_b075_M32.npz` | Computed 2D FBM PDE results ($\Omega_3$ 3-block, $M=32$) | No | Yes (`err<=6.205e-4`) | Yes (`SHA-256` exact) |
 | 14 | `Fig14.{png,pdf}` | Original paper (`Fig. 14`, p. 21) | `_render_2d_fbm_pair` | `fields/T3_2D_Omega4_8_block_octant_a05_b025_M32.npz` | Computed 2D FBM PDE results ($\Omega_4$ 8-block, $M=32$) | No | Yes (`err<=1.314e-4`) | Yes (`SHA-256` exact) |
-| 15 | `Fig15.{png,pdf}` | Original paper (`Fig. 15`, p. 22) | `_render_3d_fbm_pair` | `fields/T4_3D_omega5_hollow_fig15_inferred_a02_b08_M20.npz` | Computed 3D FBM isosurface & boundary ($\Omega_5$ hollow, $M=20$) | No | Yes (`[-0.858, +0.638]`) | Yes (`SHA-256` exact) |
+| 15 | `Fig15.{png,pdf}` | Original paper (`Fig. 15`, p. 22) | `_render_3d_fbm_pair` | `fields/T4_3D_omega5_hollow_fig15_inferred_a02_b08_M20.npz` | Computed 3D FBM isosurface & boundary ($\Omega_5$ hollow, $M=20$) | No | Yes (`[-0.8644, +0.6331]`) | Yes (`SHA-256` exact) |
 | 16 | `Fig15b_omega5_solid_stated.{png,pdf}` | Companion figure (to `Fig. 15`) | `_render_3d_fbm_pair` | `fields/T4_3D_omega5_solid_stated_a02_b08_M20.npz` | Computed 3D FBM isosurface & boundary ($\Omega_5$ solid, $M=20$) | No | Yes (`[0.0, 1.0029]`)* | Yes (`SHA-256` exact) |
-| 17 | `Fig16.{png,pdf}` | Original paper (`Fig. 16`, p. 22) | `_render_3d_fbm_pair` | `fields/T4_3D_omega6_single_block_inferred_a05_b08_M20.npz` | Computed 3D FBM isosurface & boundary ($\Omega_6$ 1-block, $M=20$) | No | Yes (`[0.180, 1.0015]`) | Yes (`SHA-256` exact) |
+| 17 | `Fig16.{png,pdf}` | Original paper (`Fig. 16`, p. 22) | `_render_3d_fbm_pair` | `fields/T4_3D_omega6_single_block_inferred_a05_b08_M20.npz` | Computed 3D FBM isosurface & boundary ($\Omega_6$ 1-block, $M=20$) | No | Yes (`[0.1972, 1.0015]`) | Yes (`SHA-256` exact) |
 | 18 | `Fig16b_omega6_7block_M10.{png,pdf}` | Companion figure (to `Fig. 16`) | `_render_3d_fbm_pair` | `fields/T4_3D_omega6_7block_cubed_sphere_a05_b08_M10.npz` | Computed 3D FBM isosurface & boundary ($\Omega_6$ 7-block, $M=10$) | No | Yes (`[0.043, 1.0067]`) | Yes (`SHA-256` exact) |
 | 19 | `FigS1_temporal_convergence.{png,pdf}` | Supplementary (`S1`) | `_render_figs1` | `results/convergence_studies.json` (`temporal_rows`, 22 rows) | Computed decoupled temporal convergence & CO plot | No | Yes (`1.203e-5..9.403e-3`) | Yes (`SHA-256` exact) |
 | 20 | `FigS2_spatial_convergence.{png,pdf}` | Supplementary (`S2`) | `_render_figs2` | `results/convergence_studies.json` (`spatial_rows`, 30 rows) | Computed decoupled spatial $p$-refinement plot | No | Yes (`1.186e-33..1.509e-1`) | Yes (`SHA-256` exact) |
