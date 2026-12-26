@@ -2,7 +2,7 @@
 
 **Audit Date (Local):** 2026-11-29  
 **Audited Pipeline Script:** [`generate_all_figures_and_tables.py`](../colab_delivery/generate_all_figures_and_tables.py)  
-**Audited Colab Output Archive:** [`Fractional_Cable_Generated_Results.zip`](file:///D:/Fractional_Cable_Generated_Results.zip) (`21,783,836` bytes, `98` entries, `FULL_REPRODUCTION` mode executed UTC `2026-11-29T18:16:23Z`–`2026-11-29T18:34:27Z` in `/content/work_staging/results_stage`)  
+**Audited Colab Output Archive:** `Fractional_Cable_Generated_Results.zip` (`21,783,836` bytes, `98` entries, `FULL_REPRODUCTION` mode executed UTC `2026-11-29T18:16:23Z`–`2026-11-29T18:34:27Z` in `/content/work_staging/results_stage`)  
 **Primary Reference Paper:** A. Ghoreyshi, M. Abbaszadeh, and M. Dehghan, *"A BDF–WSGD Legendre finite block method for time-fractional cable equations on rectangular and nonrectangular domains,"* *Engineering Analysis with Boundary Elements*, vol. 194, article 107117, pp. 1–24, 2027 ([`paper.pdf`](../paper.pdf))  
 **Non-Modification Guarantee:** Zero existing files in the repository (`src/`, `configs/`, `results/`, `figures/`, `research/`, `reports/`, `colab_delivery/`) or the Colab ZIP archive were altered during this audit.
 
@@ -15,7 +15,7 @@
 To avoid conflating software correctness with historical paper gaps, this audit explicitly separates three distinct dimensions:
 
 1. **Reproducibility (Pipeline Integrity & Fresh Colab Execution) — `PASS`:**  
-   Every table, Excel worksheet, and figure inside [`Fractional_Cable_Generated_Results.zip`](file:///D:/Fractional_Cable_Generated_Results.zip) is genuinely derived from a fresh Linux Google Colab `FULL_REPRODUCTION` solver run (`1014.076 s` wall time, `8202.88 MB` peak RSS, `305 / 305` solver records logged live in `Numerical_Results/full_reproduction.log`, zero copied outputs). All `98` ZIP entries pass `testzip()`, all manifest SHA-256 checksums (`16` CSVs, `21` PNGs, `21` PDFs, `3` JSONs) match byte-for-byte, and all `21,065` data cells across the `17`-sheet Excel workbook match the CSVs (`max rel_diff = 4.95e-12` from `.12g` CSV rounding) and raw float64 JSONs (`max rel_diff = 5.17e-16`).
+   Every table, Excel worksheet, and figure inside `Fractional_Cable_Generated_Results.zip` is genuinely derived from a fresh Linux Google Colab `FULL_REPRODUCTION` solver run (`1014.076 s` wall time, `8202.88 MB` peak RSS, `305 / 305` solver records logged live in `Numerical_Results/full_reproduction.log`, zero copied outputs). All `98` ZIP entries pass `testzip()`, all manifest SHA-256 checksums (`16` CSVs, `21` PNGs, `21` PDFs, `3` JSONs) match byte-for-byte, and all `21,065` data cells across the `17`-sheet Excel workbook match the CSVs (`max rel_diff = 4.95e-12` from `.12g` CSV rounding) and raw float64 JSONs (`max rel_diff = 5.17e-16`).
 
 2. **Independent Mathematical & Numerical Accuracy — `PASS`:**  
    Zero-import, clean-room mathematical verification (SymPy symbolic differentiation, 50-digit `mpmath` Riemann–Liouville quadrature and Legendre-Gauss-Lobatto root-finding, and an independent standalone BDF2–WSGD + LGL + Newton solver) confirms that:
@@ -34,7 +34,7 @@ To avoid conflating software correctness with historical paper gaps, this audit 
 
 ## 2. Verification Methodology
 
-All verification scripts were executed in read-only mode against [`Fractional_Cable_Generated_Results.zip`](file:///D:/Fractional_Cable_Generated_Results.zip), [`paper.pdf`](../paper.pdf), and [`src/fractional_cable/`](../src/fractional_cable/__init__.py) using isolated scratch scripts outside the repository:
+All verification scripts were executed in read-only mode against `Fractional_Cable_Generated_Results.zip`, [`paper.pdf`](../paper.pdf), and [`src/fractional_cable/`](../src/fractional_cable/__init__.py) using isolated scratch scripts outside the repository:
 
 1. **Archive & Freshness Forensics:** Verified `ZipFile.testzip()`, entry inventory (`98` items), manifest SHA-256 digests, UTC timeline consistency across `run_metadata.json`, `full_reproduction.log`, summary JSONs, and `figures_manifest_report.json`, and Linux-vs-Windows cross-run comparison against [`results/`](../results/paper_tables_summary.csv).
 2. **Independent Table & OOXML Excel Verification:** Parsed all `16` CSV files directly from the ZIP; verified dimensions, exact `49`-column schema, data types, and structural blanks; verified `paper_tables_summary.csv` aggregation and JSON-to-CSV parity; built a pure-Python OOXML XML parser (`xl/workbook.xml`, `xl/_rels/workbook.xml.rels`, `xl/worksheets/sheet*.xml`) to audit all `17` worksheets cell-by-cell against both CSVs and raw float64 JSONs.
