@@ -1,9 +1,9 @@
 # Independent Scientific Accuracy Audit of `colab_delivery/generate_all_figures_and_tables.py` and Generated Colab Deliverables
 
 **Audit Date (Local):** 2026-11-29  
-**Audited Pipeline Script:** [`generate_all_figures_and_tables.py`](file:///d:/Fractional_Cable_Research/colab_delivery/generate_all_figures_and_tables.py)  
-**Audited Colab Output Archive:** [`Fractional_Cable_Generated_Results.zip`](file:///D:/Fractional_Cable_Generated_Results.zip) (`21,783,836` bytes, `98` entries, `FULL_REPRODUCTION` mode executed UTC `2026-11-29T18:16:23Z`–`2026-11-29T18:34:27Z` in `/content/work_staging/results_stage`)  
-**Primary Reference Paper:** A. Ghoreyshi, M. Abbaszadeh, and M. Dehghan, *"A BDF–WSGD Legendre finite block method for time-fractional cable equations on rectangular and nonrectangular domains,"* *Engineering Analysis with Boundary Elements*, vol. 194, article 107117, pp. 1–24, 2027 ([`paper.pdf`](file:///d:/Fractional_Cable_Research/paper.pdf))  
+**Audited Pipeline Script:** [`generate_all_figures_and_tables.py`](../colab_delivery/generate_all_figures_and_tables.py)  
+**Audited Colab Output Archive:** `Fractional_Cable_Generated_Results.zip` (`21,783,836` bytes, `98` entries, `FULL_REPRODUCTION` mode executed UTC `2026-11-29T18:16:23Z`–`2026-11-29T18:34:27Z` in `/content/work_staging/results_stage`)  
+**Primary Reference Paper:** A. Ghoreyshi, M. Abbaszadeh, and M. Dehghan, *"A BDF–WSGD Legendre finite block method for time-fractional cable equations on rectangular and nonrectangular domains,"* *Engineering Analysis with Boundary Elements*, vol. 194, article 107117, pp. 1–24, 2027 ([`paper.pdf`](../paper.pdf))  
 **Non-Modification Guarantee:** Zero existing files in the repository (`src/`, `configs/`, `results/`, `figures/`, `research/`, `reports/`, `colab_delivery/`) or the Colab ZIP archive were altered during this audit.
 
 ---
@@ -15,7 +15,7 @@
 To avoid conflating software correctness with historical paper gaps, this audit explicitly separates three distinct dimensions:
 
 1. **Reproducibility (Pipeline Integrity & Fresh Colab Execution) — `PASS`:**  
-   Every table, Excel worksheet, and figure inside [`Fractional_Cable_Generated_Results.zip`](file:///D:/Fractional_Cable_Generated_Results.zip) is genuinely derived from a fresh Linux Google Colab `FULL_REPRODUCTION` solver run (`1014.076 s` wall time, `8202.88 MB` peak RSS, `305 / 305` solver records logged live in `Numerical_Results/full_reproduction.log`, zero copied outputs). All `98` ZIP entries pass `testzip()`, all manifest SHA-256 checksums (`16` CSVs, `21` PNGs, `21` PDFs, `3` JSONs) match byte-for-byte, and all `21,065` data cells across the `17`-sheet Excel workbook match the CSVs (`max rel_diff = 4.95e-12` from `.12g` CSV rounding) and raw float64 JSONs (`max rel_diff = 5.17e-16`).
+   Every table, Excel worksheet, and figure inside `Fractional_Cable_Generated_Results.zip` is genuinely derived from a fresh Linux Google Colab `FULL_REPRODUCTION` solver run (`1014.076 s` wall time, `8202.88 MB` peak RSS, `305 / 305` solver records logged live in `Numerical_Results/full_reproduction.log`, zero copied outputs). All `98` ZIP entries pass `testzip()`, all manifest SHA-256 checksums (`16` CSVs, `21` PNGs, `21` PDFs, `3` JSONs) match byte-for-byte, and all `21,065` data cells across the `17`-sheet Excel workbook match the CSVs (`max rel_diff = 4.95e-12` from `.12g` CSV rounding) and raw float64 JSONs (`max rel_diff = 5.17e-16`).
 
 2. **Independent Mathematical & Numerical Accuracy — `PASS`:**  
    Zero-import, clean-room mathematical verification (SymPy symbolic differentiation, 50-digit `mpmath` Riemann–Liouville quadrature and Legendre-Gauss-Lobatto root-finding, and an independent standalone BDF2–WSGD + LGL + Newton solver) confirms that:
@@ -26,7 +26,7 @@ To avoid conflating software correctness with historical paper gaps, this audit 
    - Every Matplotlib line, bar, `QuadMesh`, 3D scatter array, and marching-tetrahedra isosurface in all `21` figures traces identically (`0.0` data-array discrepancy) to the archive's `Numerical_Results/` or analytic geometry definitions.
 
 3. **Original Paper Benchmark Parity — `PARTIAL` / `BLOCKED` (Preserving Documented Gaps):**  
-   - **Tables 3, 4, 7 (`Fig05`, `Fig06`, `Fig09`):** `PASS (Calibrated Inference)` — all `36` rows match [`paper.pdf`](file:///d:/Fractional_Cable_Research/paper.pdf) pp. 16–17 to `max rel_diff = 3.306e-05` (`rms` vs. paper $\mathcal{L}^2$) and `max |diff| = 4.624e-05` (`CO`), requiring the calibrated `lhs_phi` sign and `linear_full_weight` Step-1 conventions (`ERR-A01`, `ERR-B01`).
+   - **Tables 3, 4, 7 (`Fig05`, `Fig06`, `Fig09`):** `PASS (Calibrated Inference)` — all `36` rows match [`paper.pdf`](../paper.pdf) pp. 16–17 to `max rel_diff = 3.306e-05` (`rms` vs. paper $\mathcal{L}^2$) and `max |diff| = 4.624e-05` (`CO`), requiring the calibrated `lhs_phi` sign and `linear_full_weight` Step-1 conventions (`ERR-A01`, `ERR-B01`).
    - **Tables 5, 6, 8 (`Fig07`, `Fig08`, `Fig10`):** `BLOCKED` — exact 3D rectangular operators converge cleanly at $\mathcal{O}(\tau^2)$ (`CO ~ 1.84–2.01`), but exact benchmark parity is blocked by an unspecified 3D discrete error norm/node count in `paper.pdf` (`ERR-E01`).
    - **Tables 9–14 (`Fig11`–`Fig16`, `Fig15b`, `Fig16b`):** `BLOCKED (Reconstructed)` — block counts, seed coordinates, and interface equations are omitted from `paper.pdf` (`ERR-D03`), and $\Omega_5$ exhibits a mathematical contradiction between the stated solid quarter-cylinder ($v \ge 0$) and Fig. 15's negative-valued hollow quarter-annulus (`ERR-D04`).
 
@@ -34,14 +34,14 @@ To avoid conflating software correctness with historical paper gaps, this audit 
 
 ## 2. Verification Methodology
 
-All verification scripts were executed in read-only mode against [`Fractional_Cable_Generated_Results.zip`](file:///D:/Fractional_Cable_Generated_Results.zip), [`paper.pdf`](file:///d:/Fractional_Cable_Research/paper.pdf), and [`src/fractional_cable/`](file:///d:/Fractional_Cable_Research/src/fractional_cable/__init__.py) using isolated scratch scripts outside the repository:
+All verification scripts were executed in read-only mode against `Fractional_Cable_Generated_Results.zip`, [`paper.pdf`](../paper.pdf), and [`src/fractional_cable/`](../src/fractional_cable/__init__.py) using isolated scratch scripts outside the repository:
 
-1. **Archive & Freshness Forensics:** Verified `ZipFile.testzip()`, entry inventory (`98` items), manifest SHA-256 digests, UTC timeline consistency across `run_metadata.json`, `full_reproduction.log`, summary JSONs, and `figures_manifest_report.json`, and Linux-vs-Windows cross-run comparison against [`results/`](file:///d:/Fractional_Cable_Research/results/paper_tables_summary.csv).
+1. **Archive & Freshness Forensics:** Verified `ZipFile.testzip()`, entry inventory (`98` items), manifest SHA-256 digests, UTC timeline consistency across `run_metadata.json`, `full_reproduction.log`, summary JSONs, and `figures_manifest_report.json`, and Linux-vs-Windows cross-run comparison against [`results/`](../results/paper_tables_summary.csv).
 2. **Independent Table & OOXML Excel Verification:** Parsed all `16` CSV files directly from the ZIP; verified dimensions, exact `49`-column schema, data types, and structural blanks; verified `paper_tables_summary.csv` aggregation and JSON-to-CSV parity; built a pure-Python OOXML XML parser (`xl/workbook.xml`, `xl/_rels/workbook.xml.rels`, `xl/worksheets/sheet*.xml`) to audit all `17` worksheets cell-by-cell against both CSVs and raw float64 JSONs.
 3. **Zero-Import NPZ & CO Recalculation:** Implemented independent LGL nodes/weights (`scipy.special.eval_legendre` + Newton polishing), independent analytical exact solutions $v_{\text{exact}}(\mathbf{x}, T)$, and independent error-norm/CO evaluators without importing `fractional_cable`, testing all `27` `.npz` archives and all `729` convergence-order cells.
-4. **Matplotlib Artist-Level Figure Audit:** Loaded the ZIP's extracted `Numerical_Results/` into [`figures_export.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/figures_export.py) renderers and inspected live Matplotlib `Line2D`, `Patch` (bars), `QuadMesh`, `PathCollection`, `Poly3DCollection`, colorbar limits, and `marching_tetrahedra_isosurface` triangle meshes against the raw CSV/NPZ sources, followed by direct PNG image inspection.
+4. **Matplotlib Artist-Level Figure Audit:** Loaded the ZIP's extracted `Numerical_Results/` into [`figures_export.py`](../src/fractional_cable/figures_export.py) renderers and inspected live Matplotlib `Line2D`, `Patch` (bars), `QuadMesh`, `PathCollection`, `Poly3DCollection`, colorbar limits, and `marching_tetrahedra_isosurface` triangle meshes against the raw CSV/NPZ sources, followed by direct PNG image inspection.
 5. **Independent Mathematical Checks & Clean-Room Solver:** Verified continuous calculus, fractional RL derivatives, WSGD generating series, Lemma 3 Toeplitz positivity, BDF2 truncation error, 50-digit `mpmath` LGL quadrature/differentiation, Proposition 1 asymmetry, Theorem 1 Eq. (4.13), 2D/3D serendipity patch tests, and a standalone clean-room BDF2–WSGD + LGL + Newton solver across representative 2D/3D linear/nonlinear cases and Step-1 variants.
-6. **Direct Paper Comparison:** Transcribed and cross-checked all `120` benchmark error entries and `90` `CO` entries directly from [`paper.pdf`](file:///d:/Fractional_Cable_Research/paper.pdf) pp. 16–21 (Tables 3–14).
+6. **Direct Paper Comparison:** Transcribed and cross-checked all `120` benchmark error entries and `90` `CO` entries directly from [`paper.pdf`](../paper.pdf) pp. 16–21 (Tables 3–14).
 
 ---
 
@@ -49,7 +49,7 @@ All verification scripts were executed in read-only mode against [`Fractional_Ca
 
 ### 3.1 Schema, Dimensions, Types, Missing Values, and Convergence Orders (`16 / 16` CSVs)
 
-Every CSV in `Tables/CSV/` inside the ZIP has the exact `49`-column schema (`RECORD_FIELDNAMES` in [`experiments.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/experiments.py)), zero unexpected `NaN`/`Inf` values, zero type violations, and `0` mismatches in `tau == t_final / n_steps`. All blank cells are structurally expected:
+Every CSV in `Tables/CSV/` inside the ZIP has the exact `49`-column schema (`RECORD_FIELDNAMES` in [`experiments.py`](../src/fractional_cable/experiments.py)), zero unexpected `NaN`/`Inf` values, zero type violations, and `0` mismatches in `tau == t_final / n_steps`. All blank cells are structurally expected:
 - `co_rms`, `co_l2_lgl`, `co_l2_area_normalized` are blank exclusively on index `0` of each `(record_kind, experiment_id, variant_id)` sweep (`30` sweeps in `paper_tables_summary.csv`, `59` groups in `diagnostics_summary.csv`, `5` in `convergence_temporal.csv`, `5` in `convergence_spatial.csv`).
 - `benchmark_l2_error`, `benchmark_co`, `rel_diff_rms_vs_benchmark`, `rel_diff_l2_vs_benchmark` are populated on primary paper tables (`Tables 3–14`) and blank on all `185` diagnostic/convergence rows (no fabricated benchmarks).
 - `field_npz_path` is populated exclusively on the `27` snapshot rows (`20` primary + `7` diagnostics).
@@ -120,11 +120,11 @@ Our independent OOXML XML parser confirmed that `Tables/Fractional_Cable_All_Tab
 
 ## 4. Figure-by-Figure Data Provenance Verification (`21 / 21` Figures)
 
-Every figure exists in both `Figures/PNG/` (300 DPI RGB raster) and `Figures/PDF/` (valid `%PDF`..`%%EOF` vector PDF). Re-executing the [`figures_export.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/figures_export.py) renderers directly against the ZIP's extracted `Numerical_Results/` yielded **exact `plotted_stats` agreement (`21 / 21`)** with `Validation/figures_manifest_report.json` and **exact `0.0` artist-data array parity** on all tested line, bar, `QuadMesh`, and scatter artists:
+Every figure exists in both `Figures/PNG/` (300 DPI RGB raster) and `Figures/PDF/` (valid `%PDF`..`%%EOF` vector PDF). Re-executing the [`figures_export.py`](../src/fractional_cable/figures_export.py) renderers directly against the ZIP's extracted `Numerical_Results/` yielded **exact `plotted_stats` agreement (`21 / 21`)** with `Validation/figures_manifest_report.json` and **exact `0.0` artist-data array parity** on all tested line, bar, `QuadMesh`, and scatter artists:
 
 | Figure Filename (`.png`/`.pdf`) | Experiment / Mathematical Quantity | Source CSV / JSON / Definition | Source Columns / Arrays | Transformation Before Plotting | Expected Axes, Labels & Units | Independently Verified Numerical Checks |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Fig01.{png,pdf}` | Paper Fig. 1: 2D 8-node & 3D 20-node serendipity reference elements | [`fbm_2d.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/fbm_2d.py), [`fbm_3d.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/fbm_3d.py) | `REFERENCE_SEEDS_2D` `(8,2)`, `REFERENCE_SEEDS_3D` `(20,3)` | 3D oblique projection $p_x = \xi + 0.44\eta,\ p_y = \zeta + 0.40\eta$ | Reference $(\xi,\eta)$ and $(\xi,\eta,\zeta)$ axes (dimensionless) | Exact `8` & `20` seed coordinates; PNG `3056x1385`; `plotted_stats` match |
+| `Fig01.{png,pdf}` | Paper Fig. 1: 2D 8-node & 3D 20-node serendipity reference elements | [`fbm_2d.py`](../src/fractional_cable/fbm_2d.py), [`fbm_3d.py`](../src/fractional_cable/fbm_3d.py) | `REFERENCE_SEEDS_2D` `(8,2)`, `REFERENCE_SEEDS_3D` `(20,3)` | 3D oblique projection $p_x = \xi + 0.44\eta,\ p_y = \zeta + 0.40\eta$ | Reference $(\xi,\eta)$ and $(\xi,\eta,\zeta)$ axes (dimensionless) | Exact `8` & `20` seed coordinates; PNG `3056x1385`; `plotted_stats` match |
 | `Fig02.{png,pdf}` | Paper Fig. 2: $\Omega_1$ trapezoid & $\Omega_2$ curvilinear quad | Analytic Sec. 3.4 boundary equations | Boundary curves in $(x,y)$ | Analytic polygon / 150-pt boundary sampling | Physical $(x,y)$ axes & analytic boundary annotations | Independent `scipy.integrate.quad` $\Omega_2$ area = `1.884319769668` (`diff = 3.20e-11`); PNG `2881x1382` |
 | `Fig03.{png,pdf}` | Paper Fig. 3: $\Omega_3$ L-shape & $\Omega_4$ annular ring | Analytic Sec. 3.4 boundary equations | L-polygon & $r\in\{1,\sqrt{2}\}$ circles | 361-pt outer/inner `PathPatch` annulus | Physical $(x,y)$ axes with $1/2, 1, \sqrt{2}$ ticks | Exact bounds $[0,1]^2 \setminus [0,0.5]^2$ & $1 \le r^2 \le 2$; PNG `3056x1385` |
 | `Fig04.{png,pdf}` | Paper Fig. 4: Stated solid $\Omega_5$ & sphere $\Omega_6$ | Analytic Sec. 3.4 boundary equations | Quarter-disk $r\le 1, z\in[0,1]$ & sphere $R=0.5$ | 3D oblique projection $0.94x - 0.62y,\ 0.16x - 0.56y + z$ | Physical $(x,y,z)$ axes; $\Omega_5$ contradiction noted in title | Exact bounds matching Sec. 3.4; PNG `2971x1374` |
@@ -155,7 +155,7 @@ Every figure exists in both `Figures/PNG/` (300 DPI RGB raster) and `Figures/PDF
 1. **Manufactured Solutions & Continuous Residuals:**
    - SymPy verified exact Laplacian eigenvalues for all 6 tests ($\Delta e^{x+y} = 2e^{x+y}$, $\Delta e^{x+y+z} = 3e^{x+y+z}$, $\Delta \cos(x)\cos(y) = -2\cos(x)\cos(y)$, $\Delta \cos(x)\cos(y)\cos(z) = -3\cos(x)\cos(y)\cos(z)$, $\Delta \sin(\pi x)\sin(\pi y) = -2\pi^2 \sin(\pi x)\sin(\pi y)$, $\Delta \sin(\pi x)\sin(\pi y)\sin(\pi z) = -3\pi^2 \sin(\pi x)\sin(\pi y)\sin(\pi z)$).
    - Independent 50-digit `mpmath` quadrature of Eq. (1.6) (using regularizing substitution $s = t - u^{1/(1-\gamma)}$) matched $\frac{\Gamma(p+1)}{\Gamma(p+1-\gamma)}t^{p-\gamma}$ to `0.0`–`5.35e-51` across representative `(p, alpha, beta, t)` cases.
-   - Continuous residuals in [`manufactured.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/manufactured.py): `0.0` for `lhs_phi`, `<= 3.22e-15` for `rhs_phi_consistent`, and exact `|-2*Phi(v)|` (`diff <= 3.22e-15`) for `rhs_phi_printed`.
+   - Continuous residuals in [`manufactured.py`](../src/fractional_cable/manufactured.py): `0.0` for `lhs_phi`, `<= 3.22e-15` for `rhs_phi_consistent`, and exact `|-2*Phi(v)|` (`diff <= 3.22e-15`) for `rhs_phi_printed`.
    - Theorem 1 Eq. (4.13) on Table 7 ($M=10$, $\tau=0.2$, $\beta=0.3$): bound $\frac{3}{2}+\tau^\beta w_0^{(1-\beta)} = 2.3330$; under `lhs_phi` ($\Phi_{\text{eff}} = v - v^3$, $L=1$), $\tau L = 0.2 < 2.3330$ (**satisfied**); under literal RHS ($\Phi = v^3-v$, $L_R = 270.53$), $\tau L_R = 54.106$ (**violated by `23.19x`**).
 
 2. **WSGD Fractional Operators & BDF2 Time Discretization:**
@@ -165,7 +165,7 @@ Every figure exists in both `Figures/PNG/` (300 DPI RGB raster) and `Figures/PDF
    - SymPy BDF2 expansion confirmed leading truncation term $-\frac{\tau^2}{3}v'''(t_n) + \mathcal{O}(\tau^3)$.
 
 3. **LGL Nodes, Weights, Differentiation Matrix & Proposition 1:**
-   - Compared [`lgl.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/lgl.py) against 50-digit `mpmath` Newton-polished Jacobi(1,1) roots for $M \in \{4, 8, 16, 32\}$: max node diff `1.11e-16`, max weight diff `1.67e-16`, max $D$-matrix diff `0.0`–`4.44e-16`? (checked against independent `ind_lgl`: `< 1e-13`), quadrature exactness $\le 4.44\times 10^{-16}$ for degrees $< 2M$, and spectral differentiation exactness $\le 3.98\times 10^{-13}$ for degrees $\le M$.
+   - Compared [`lgl.py`](../src/fractional_cable/lgl.py) against 50-digit `mpmath` Newton-polished Jacobi(1,1) roots for $M \in \{4, 8, 16, 32\}$: max node diff `1.11e-16`, max weight diff `1.67e-16`, max $D$-matrix diff `0.0`–`4.44e-16`? (checked against independent `ind_lgl`: `< 1e-13`), quadrature exactness $\le 4.44\times 10^{-16}$ for degrees $< 2M$, and spectral differentiation exactness $\le 3.98\times 10^{-13}$ for degrees $\le M$.
    - Proposition 1 at $M=6$ interior $-D_{\text{int}}^2$: $\|A - A^T\|_2 = 7.9163$ (non-symmetric), yet all eigenvalues are real (`max |imag| = 0.0`) and positive (`min eig = 2.4674`, symmetric part `min eig = 2.3781`).
 
 ### 5.2 Clean-Room Standalone Solver vs. Colab ZIP (2D & 3D Rectangular + Step-1 CN)
@@ -179,7 +179,7 @@ A completely standalone BDF2–WSGD + LGL + Newton solver (zero imports from `fr
 | `T1_2D_T3_a05_b05` (2D Rect Linear) | `16` | `2.070925e-04` | `2.070925e-04` | `4.40e-11` | `4.71e-11` | `1.87e-11` |
 | `T2_2D_T7_a03_b03` (2D Rect Nonlinear) | `10` | `3.682806e-03` | `3.682806e-03` | `2.48e-13` | `1.41e-13` | `2.56e-13` |
 | `T2_2D_T7_a03_b03` (2D Rect Nonlinear) | `20` | `9.829515e-04` | `9.829515e-04` | `9.60e-13` | `1.46e-12` | `4.33e-12` |
-| `T1_3D_T5_a05_b05` (3D Rect Linear) | `5` | `1.095006e-03` | `1.095006e-03` | `1.00e-12` | `8.05e-13` | `1.02e-12` |
+| `T1_3D_T5_a05_b05` (3D Rect Linear) | `5` | `1.751041e-03` | `1.751041e-03` | `1.00e-12` | `8.05e-13` | `1.02e-12` |
 | `T1_3D_T5_a05_b05` (3D Rect Linear) | `10` | `4.511379e-04` | `4.511379e-04` | `1.23e-11` | `1.23e-11` | `1.91e-11` |
 | `T2_3D_T8_a01_b03` (3D Rect Nonlinear) | `5` | `1.531390e-02` | `1.531390e-02` | `2.77e-15` | `1.62e-16` | `8.53e-14` |
 | `T2_3D_T8_a01_b03` (3D Rect Nonlinear) | `10` | `5.044530e-03` | `5.044530e-03` | `3.04e-14` | `1.81e-14` | `1.08e-12` |
@@ -208,7 +208,7 @@ A completely standalone BDF2–WSGD + LGL + Newton solver (zero imports from `fr
 
 ## 6. Comparison Against the Original Paper (`paper.pdf` pp. 16–21)
 
-Direct verification against the printed tables in [`paper.pdf`](file:///d:/Fractional_Cable_Research/paper.pdf) pp. 16–21 confirms **`0` transcription errors** across all `120` `benchmark_l2_error` and `90` `benchmark_co` fields, and **`0` internal `CO` arithmetic errors** (`> 5e-4`) within `paper.pdf` itself.
+Direct verification against the printed tables in [`paper.pdf`](../paper.pdf) pp. 16–21 confirms **`0` transcription errors** across all `120` `benchmark_l2_error` and `90` `benchmark_co` fields, and **`0` internal `CO` arithmetic errors** (`> 5e-4`) within `paper.pdf` itself.
 
 ### 6.1 Calibrated Reproduction Tables (`Table 3`, `Table 4`, `Table 7` — `36 / 36` Rows Match)
 
@@ -263,7 +263,7 @@ All `84` rows in Tables 5, 6, 8, and 9–14 exhibit genuine $\mathcal{O}(\tau^2)
 1. **Gaps in Automated `validate_all_outputs()` (`generate_all_figures_and_tables.py`):**  
    The Colab validation script passes all 10 of its built-in checks, and `Validation/validation_report.md` accurately reflects those 10 checks, **but** `validate_all_outputs()` does *not* check: (a) cell-by-cell numerical equality inside `Fractional_Cable_All_Tables.xlsx` (it only checks sheet names and row counts), (b) manifest SHA-256 verification against actual files, (c) `CO` recalculation beyond the finest temporal rows, (d) independent recalculation of `rms`/`l2_lgl` from the `.npz` arrays, or (e) `plotted_stats` for figures other than `Fig05` and `Fig09`. All five of those missing checks were independently performed and passed in this audit.
 2. **`FigS2_spatial_convergence` $M=2$ Exact Cancellation & Visual Clipping:**  
-   In `conv_p_2d_rect_t2` ($\Omega=[0,\pi]^2$, $v = t^{13/4}\cos x\cos y$), at $M=2$ the sole interior LGL node is $(\pi/2, \pi/2)$ where $\cos(\pi/2)=0$, causing exact nodal cancellation to `rms = 1.186e-33` (before jumping to `1.634e-4` at $M=4$ and plateauing at `~2.4e-6`). [`figures_export.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/figures_export.py) floors values via `max(rms, 1e-12)` and sets `ylim(1e-7, 1.0)`, so the $M=2$ marker lies off-chart below the bottom axis while the connecting line enters from below `1e-7` up to `M=4`.
+   In `conv_p_2d_rect_t2` ($\Omega=[0,\pi]^2$, $v = t^{13/4}\cos x\cos y$), at $M=2$ the sole interior LGL node is $(\pi/2, \pi/2)$ where $\cos(\pi/2)=0$, causing exact nodal cancellation to `rms = 1.186e-33` (before jumping to `1.634e-4` at $M=4$ and plateauing at `~2.4e-6`). [`figures_export.py`](../src/fractional_cable/figures_export.py) floors values via `max(rms, 1e-12)` and sets `ylim(1e-7, 1.0)`, so the $M=2$ marker lies off-chart below the bottom axis while the connecting line enters from below `1e-7` up to `M=4`.
 3. **`FigS3_forcing_diagnostics` Residual Bar Flooring:**  
    On the right panel of `FigS3`, exact `0.0` continuous residuals (`lhs_phi` and `rhs_phi_consistent`) are clamped to `1e-15` with `bottom=1e-17` for log-scale visibility; the legend accurately labels them `<= 10^{-15}`.
 4. **`Fig06` Surface Colorbar Limits:**  
@@ -271,7 +271,7 @@ All `84` rows in Tables 5, 6, 8, and 9–14 exhibit genuine $\mathcal{O}(\tau^2)
 5. **Cross-Platform BLAS Divergence on Unstable Diagnostics:**  
    Four `max_iter_reached` diagnostic runs (`T2_2D_T7_a03_b03` `forcing_rhs_phi_printed` $M=10, 20$ and `forcing_rhs_phi_consistent` $M=20$; `T2_3D_T8_a01_b03` `forcing_rhs_phi_printed` $M=10$) differ by `8.1e-7` to `91.2%` between Colab Linux and the local Windows `results/` due to chaotic non-convergent Newton trajectories amplification of BLAS rounding—confirming genuine live Colab execution. All `299` converged records match the local repo within `<= 2.26e-09` relative difference.
 6. **Minor Notation Slip in Existing Report:**  
-   [`01_main_technical_report.md`](file:///d:/Fractional_Cable_Research/reports/01_main_technical_report.md) line 65 prints WSGD shifts `(p, q) = (1, 0)` instead of `(0, -1)`, whereas [`paper.pdf`](file:///d:/Fractional_Cable_Research/paper.pdf) Lemma 3 (p. 10) and [`wsgd.py`](file:///d:/Fractional_Cable_Research/src/fractional_cable/wsgd.py) line 3 correctly use `(0, -1)`.
+   [`01_main_technical_report.md`](../reports/01_main_technical_report.md) line 65 prints WSGD shifts `(p, q) = (1, 0)` instead of `(0, -1)`, whereas [`paper.pdf`](../paper.pdf) Lemma 3 (p. 10) and [`wsgd.py`](../src/fractional_cable/wsgd.py) line 3 correctly use `(0, -1)`.
 
 ---
 

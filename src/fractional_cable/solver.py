@@ -45,13 +45,6 @@ _DENSE_FREE_THRESHOLD = 23000
 _GMRES_FREE_THRESHOLD = 300
 
 
-def _extract_row_dense(mat: MatrixLike, row_idx: int) -> FloatArray:
-    """Return a dense 1D float64 copy of row ``row_idx`` from a dense or sparse matrix."""
-    if sp.issparse(mat):
-        return np.asarray(mat[row_idx, :].toarray(), dtype=np.float64).ravel()
-    return np.asarray(mat[row_idx, :], dtype=np.float64).copy()
-
-
 def _plan_interface_assignments(
     spatial: SpatialOperator,
 ) -> tuple[
@@ -687,16 +680,6 @@ def _solve_prepared_linear(
     return v_out
 
 
-def _solve_linear_system(A: MatrixLike, rhs: FloatArray, use_sparse: bool) -> FloatArray:
-    """Solve ``A x = rhs`` via dense NumPy/SciPy or sparse SciPy solver."""
-    if use_sparse or sp.issparse(A):
-        a_csc = A.tocsc() if sp.issparse(A) else sp.csc_matrix(A)
-        return np.asarray(
-            spla.spsolve(a_csc, rhs, permc_spec="MMD_AT_PLUS_A"), dtype=np.float64
-        )
-    return np.asarray(np.linalg.solve(np.asarray(A, dtype=np.float64), rhs), dtype=np.float64)
-
-
 def _run_newton_step_prepared(
     prep: _PreparedSystem,
     a_base: MatrixLike,
@@ -916,8 +899,10 @@ def solve_fractional_cable(
     max_newton_corr = 0.0
 
     # --- Step 1 (n = 1): strictly separate from BDF2 ---
-    f0 = eval_forcing(problem, spatial.coords, 0.0, cfg.forcing_convention)
-    f_half = eval_forcing(problem, spatial.coords, 0.5 * tau, cfg.forcing_convention)
+    needs_f0 = cfg.step1_scheme == "printed_half_weight_cn_avg"
+    needs_f_half = cfg.step1_scheme == "printed_half_weight_cn_midpoint"
+    f0 = eval_forcing(problem, spatial.coords, 0.0, cfg.forcing_convention) if needs_f0 else np.zeros(n_dof, dtype=np.float64)
+    f_half = eval_forcing(problem, spatial.coords, 0.5 * tau, cfg.forcing_convention) if needs_f_half else np.zeros(n_dof, dtype=np.float64)
     f1 = eval_forcing(problem, spatial.coords, tau, cfg.forcing_convention)
     phi_v0 = np.asarray(problem.phi_fn(v0), dtype=np.float64)
 
@@ -974,7 +959,7 @@ def solve_fractional_cable(
         tau_beta = tau ** problem.beta
 
         for n in range(2, n_steps_int + 1):
-            t_n = n * tau
+            t_n = float(problem.t_final) if n == n_steps_int else n * tau
             hist_alpha = wsgd_history_convolution(w_alpha, lap_v_history, n)
             hist_beta = wsgd_history_convolution(w_beta, v_history, n)
             f_n = eval_forcing(problem, spatial.coords, t_n, cfg.forcing_convention)

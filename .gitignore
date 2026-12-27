@@ -53,3 +53,6 @@ Desktop.ini
 
 # Generated run logs
 logs/
+
+# Generated ZIP archives
+*.zip

@@ -1,5 +1,6 @@
 -r requirements.txt
 
-# Symbolic verification & audit scripts only (never imported in src/fractional_cable/ runtime)
-sympy==1.14.0
-mpmath==1.3.0
+# Testing and symbolic verification only (never imported in src/fractional_cable/ runtime)
+pytest>=8.0
+sympy>=1.12
+mpmath>=1.3
